@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "dd78cb222d12ab5e62bc5bf19769662777967dff",
+    "node_id": "C_kwDOLCAjRtoAKGRkNzhjYjIyMmQxMmFiNWU2MmJjNWJmMTk3Njk2NjI3Nzc5NjdkZmY",
+    "commit": {
+      "author": {
+        "name": "zanes-ops",
+        "email": "zanes@nvidia.com",
+        "date": "2026-12-02T06:53:47Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T06:53:47Z"
+      },
+      "message": "[Fix] weight_cache: Destroy the daemon's NCCL communicators before serving (#52076)",
+      "tree": {
+        "sha": "48bd4a963e4ec79b7c1184f13564ca6173139faf",
+        "url": "https://api.github.com/repos/sgl-project/sglang/git/trees/48bd4a963e4ec79b7c1184f13564ca6173139faf"
+      },
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/commits/dd78cb222d12ab5e62bc5bf19769662777967dff",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD8B7CRC1aQ7uu5UhlAAANtYQAAnSG/Ps6m9FNVUQtHnB8vvG\nd8RNUYL5684CmVWwTOi02z7xIp+qLFpTDNfaWp4uV308F4OADy8EC2INp3Zp/Ka4\nILTBZmL0P1kWTr47jq1Z9Btu5ZhSshmAaG051wekM792/VJyS1rgoe6rJBaj1Qpw\n0Jt4m1PbqtYqX41gljxJOvpvQqZOCFNiG9S1INSepMVhxFcOgL/DoSC1u/VYHGhp\nbtmTn/fr5iQ8ZA05KaManLYMP3CC7CVZTdnVZDlohVg3OYxlLIHA0SsTCf10SWfA\nvAlsZbj9wR34DVWktfOoYSEubW+6xthnK8b3cJq8z3v6YMcFitf1JfSuV8iPv4tB\ncXUwdkn9nzdFziRUfCHz4qLdGAvtlxSt8aC9P5AnKCV5SNj8Pb5nK3MxOaEC9ePi\nvfMHIsx1FIbJYExsbW9yZ0y11Xj9uaXg9NIRAlGuMHN1v15wfMSovIwmf341ELvD\nIdSsJicwV66MPbE96Z57UD4rbaXmyviLeZvFfPqNCytgXIEzZ2TgUlDdA0+SkkA9\nQg7guZeF0IRB6wDu6+gaFHG8jxR66IeN32mhmyDnt6DHUDSFskAMkKtCWX0bzJQ4\nltcVyqeVClmAMEv3CJCUFYaH+QsnkTKGCFBeS8JeRYyvQdbJhrBsJUfsLqDfuSup\n2buydZTxkFahdwi5jjHt\n=hKEK\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 48bd4a963e4ec79b7c1184f13564ca6173139faf\nparent f7b44543ffe83f28f8a6b21ea1fd4c9c8f1a6730\nauthor zanes-ops <zanes@nvidia.com> 1796194427 +0800\ncommitter GitHub <noreply@github.com> 1796194427 +0800\n\n[Fix] weight_cache: Destroy the daemon's NCCL communicators before serving (#52076)",
+        "verified_at": "2026-12-02T06:53:47Z"
+      }
+    },
+    "url": "https://api.github.com/repos/sgl-project/sglang/commits/dd78cb222d12ab5e62bc5bf19769662777967dff",
+    "html_url": "https://github.com/sgl-project/sglang/commit/dd78cb222d12ab5e62bc5bf19769662777967dff",
+    "comments_url": "https://api.github.com/repos/sgl-project/sglang/commits/dd78cb222d12ab5e62bc5bf19769662777967dff/comments",
+    "author": {
+      "login": "zanes-ops",
+      "id": 300403239,
+      "node_id": "U_kgDOEefKJw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/300403239?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zanes-ops",
+      "html_url": "https://github.com/zanes-ops",
+      "followers_url": "https://api.github.com/users/zanes-ops/followers",
+      "following_url": "https://api.github.com/users/zanes-ops/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zanes-ops/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zanes-ops/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zanes-ops/subscriptions",
+      "organizations_url": "https://api.github.com/users/zanes-ops/orgs",
+      "repos_url": "https://api.github.com/users/zanes-ops/repos",
+      "events_url": "https://api.github.com/users/zanes-ops/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zanes-ops/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f7b44543ffe83f28f8a6b21ea1fd4c9c8f1a6730",
+        "url": "https://api.github.com/repos/sgl-project/sglang/commits/f7b44543ffe83f28f8a6b21ea1fd4c9c8f1a6730",
+        "html_url": "https://github.com/sgl-project/sglang/commit/f7b44543ffe83f28f8a6b21ea1fd4c9c8f1a6730"
+      }
+    ]
+  }
+]

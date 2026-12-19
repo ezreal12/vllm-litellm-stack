@@ -1,0 +1,41 @@
+# Temporary compose override for Stage 2 ID6 — 5x15k at GPU_MEM_UTIL=0.70.
+#
+# Applied ON TOP of infra/docker-compose.yml:
+#   docker compose -f infra/docker-compose.yml -f <this file> up -d --force-recreate vllm
+#
+# Why an override instead of editing infra/.env:
+#   * infra/.env is read-only for this task (no read/print/edit).
+#   * The first -f (infra/docker-compose.yml) fixes the compose project dir to
+#     infra/, so ${MODEL_NAME} and ${VLLM_API_KEY} still interpolate from
+#     infra/.env, and the named volume `vllm-models` is inherited unchanged.
+#   * Only the vllm `command` is overridden. Every other service, volume, port,
+#     healthcheck and env entry is inherited from the base file.
+#
+# Fixed for this experiment (do not change): model Qwen/Qwen2.5-7B-Instruct-AWQ,
+# max-model-len 32768, max-num-seqs 5, max-num-batched-tokens 2048, 16-bit KV
+# (no --kv-cache-dtype override => engine default `auto` = bf16/fp16), and
+# gpu-memory-utilization 0.70. Restore is the base file (GPU_MEM_UTIL=0.90).
+services:
+  vllm:
+    command:
+      - "--model"
+      - "Qwen/Qwen2.5-7B-Instruct-AWQ"
+      - "--served-model-name"
+      - "${MODEL_NAME}"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "5"
+      - "--max-num-batched-tokens"
+      - "2048"
+      - "--gpu-memory-utilization"
+      - "0.70"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--api-key"
+      - "${VLLM_API_KEY}"
+      - "--structured-outputs-config"
+      - '{"backend":"xgrammar"}'
+      - "--no-enable-prefix-caching"

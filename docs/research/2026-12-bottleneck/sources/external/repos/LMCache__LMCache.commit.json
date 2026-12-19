@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "e3ef45f38134cba663052fb02d7a30d3883d85a5",
+    "node_id": "C_kwDOMB5_ZNoAKGUzZWY0NWYzODEzNGNiYTY2MzA1MmZiMDJkN2EzMGQzODgzZDg1YTU",
+    "commit": {
+      "author": {
+        "name": "chunxiaozheng",
+        "email": "idellzheng@tencent.com",
+        "date": "2026-12-02T05:06:08Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T05:06:08Z"
+      },
+      "message": "[CI][vLLM] Use local prefix caching as the Kimi-Linear TP=2 baseline (#7075)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+      "tree": {
+        "sha": "9e1f77e96ad9753041475b0f17372cd1080dbb09",
+        "url": "https://api.github.com/repos/LMCache/LMCache/git/trees/9e1f77e96ad9753041475b0f17372cd1080dbb09"
+      },
+      "url": "https://api.github.com/repos/LMCache/LMCache/git/commits/e3ef45f38134cba663052fb02d7a30d3883d85a5",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD6dACRC1aQ7uu5UhlAAAvRwQAJ0LidcyWpIb4GSm9zkk8/Oq\nAK/Rlor3HYoIi4MgDxlfA475HU2LfweQfLU0WplE743/0Fhlf/3+xTau7mz/kMG0\nSQ4WATGMyY/4pKtYjzyaeUy9E5WW/9iTrES/hcKxHXVkngd9HuvE+SVh/prc5FhE\nUE7Xaxk/AHpBBVtbY0kbajQJ+1F1QRcZHEFEWWt1yHkQhEO0wxwi+NL4oSY6fFYo\nj40kiBat9ebOupNf0ZYFPG9THxw3YFmISSDRIhl+juowKj2xR23VmjaLnwoPyOK7\nZBU/ut6Vd9n++MzCrPw8fkWvCIVhNLjMky6Xz2INA585siFlEpzvJOxrUqRrSEwH\nASLnuI+pRg5oQ5Lm579T2b1DCe0HNavA4/T7HdXhmhaaCLmVutKlrOBDHh6j4urn\n+oHCQxO/jaQGvOrR9xG5vcPgRMIWUpZpLyi8hJVo5yCVQtmM4tvVREgz43KFYHLS\nSVJNLtiyZyjH2YPbvdnLcUxmIYmGWc7vJmDNrPpk/9jxDqiyiADnhkW/BEdXPRdC\nlHyzFaXBQUZoNwwyB84hZ5nfxZ138rurXkeZACTLgprX4+ZT8QGPk9KbOs4mvWds\nbhnpS/pLBC0JPC1uXBgoE5T8jRWnW8LYQtPUpqkPgl4XBM6IqVmQOlN5x2FZfeIF\nczS3imF9Zq0QUNJUcPzF\n=ZCXV\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 9e1f77e96ad9753041475b0f17372cd1080dbb09\nparent 5c6faaef91adb817484e8567587ea7d9e8836070\nauthor chunxiaozheng <idellzheng@tencent.com> 1796187968 +0800\ncommitter GitHub <noreply@github.com> 1796187968 +0000\n\n[CI][vLLM] Use local prefix caching as the Kimi-Linear TP=2 baseline (#7075)\n\nSigned-off-by: chunxiaozheng <1179548172@qq.com>",
+        "verified_at": "2026-12-02T05:06:08Z"
+      }
+    },
+    "url": "https://api.github.com/repos/LMCache/LMCache/commits/e3ef45f38134cba663052fb02d7a30d3883d85a5",
+    "html_url": "https://github.com/LMCache/LMCache/commit/e3ef45f38134cba663052fb02d7a30d3883d85a5",
+    "comments_url": "https://api.github.com/repos/LMCache/LMCache/commits/e3ef45f38134cba663052fb02d7a30d3883d85a5/comments",
+    "author": {
+      "login": "chunxiaozheng",
+      "id": 55471457,
+      "node_id": "MDQ6VXNlcjU1NDcxNDU3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/55471457?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/chunxiaozheng",
+      "html_url": "https://github.com/chunxiaozheng",
+      "followers_url": "https://api.github.com/users/chunxiaozheng/followers",
+      "following_url": "https://api.github.com/users/chunxiaozheng/following{/other_user}",
+      "gists_url": "https://api.github.com/users/chunxiaozheng/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/chunxiaozheng/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/chunxiaozheng/subscriptions",
+      "organizations_url": "https://api.github.com/users/chunxiaozheng/orgs",
+      "repos_url": "https://api.github.com/users/chunxiaozheng/repos",
+      "events_url": "https://api.github.com/users/chunxiaozheng/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/chunxiaozheng/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5c6faaef91adb817484e8567587ea7d9e8836070",
+        "url": "https://api.github.com/repos/LMCache/LMCache/commits/5c6faaef91adb817484e8567587ea7d9e8836070",
+        "html_url": "https://github.com/LMCache/LMCache/commit/5c6faaef91adb817484e8567587ea7d9e8836070"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "schema": "stage2-compaction-unit/v1",
+  "module": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\litellm\\history_compaction.py",
+  "fixture": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\docs\\research\\2026-12-bottleneck\\data\\stage2\\compaction\\fixture_22msg.json",
+  "canary": "ALPHA-7",
+  "results": [
+    {
+      "max_messages": 16,
+      "n_messages": 22,
+      "n_old_compacted": 5,
+      "summary_is_none": false,
+      "summary_len": 258,
+      "canary_in_summary": true,
+      "tool_name_in_summary": true,
+      "pass": true,
+      "summary": "[history-summary] user: Look up order 1000 with its routing note. | assistant: tool_call get_order({\"order_id\": 1000, \"note\": \"ALPHA-7\"})  ... d\": 1000, \"status\": \"shipped\"} | user: Now look up order 1001. | assistant: tool_call get_order({\"order_id\": 1001})"
+    },
+    {
+      "max_messages": 8,
+      "n_messages": 22,
+      "n_old_compacted": 13,
+      "summary_is_none": false,
+      "summary_len": 258,
+      "canary_in_summary": true,
+      "tool_name_in_summary": true,
+      "pass": true,
+      "summary": "[history-summary] user: Look up order 1000 with its routing note. | assistant: tool_call get_order({\"order_id\": 1000, \"note\": \"ALPHA-7\"})  ... _call get_order({\"order_id\": 1003}) | tool: {\"order_id\": 1003, \"status\": \"shipped\"} | user: Now look up order 1004."
+    }
+  ],
+  "pass": true
+}

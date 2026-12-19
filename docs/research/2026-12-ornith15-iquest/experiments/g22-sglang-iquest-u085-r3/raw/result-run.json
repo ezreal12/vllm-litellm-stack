@@ -1,0 +1,18 @@
+﻿{
+    "started_at":  "2026-12-09T18:08:15.5609647+09:00",
+    "prompt_tokens_nominal":  15200,
+    "warmup_done":  true,
+    "warmup_exit":  0,
+    "reps_planned":  3,
+    "reps_done":  3,
+    "aggregate_all_reps":  false,
+    "exp_down":  true,
+    "prod_start":  true,
+    "prod_healthy":  true,
+    "prod_health_code":  "200",
+    "prod_recovered":  true,
+    "finished_at":  "2026-12-09T18:18:15.2334251+09:00",
+    "notes":  [
+
+              ]
+}

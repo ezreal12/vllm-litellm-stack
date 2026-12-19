@@ -1,0 +1,18 @@
+{
+ "kind": "iquest",
+ "batched": 8192,
+ "util": 0.85,
+ "reps": 3,
+ "tag": "g12-iquest-best-b8192-u085-r3",
+ "started": "2026-12-08T01:36:41",
+ "health_s": 90.2,
+ "bench_rc": 0,
+ "valid_reps": 3,
+ "tok_total_max": 132.8179500599686,
+ "ttft_p95_max": 12142.647980000766,
+ "itl_p95_max": 28.755259998433758,
+ "free_min": 575.0,
+ "preempt_max": 0.0,
+ "prod_recovered": true,
+ "finished": "2026-12-08T01:40:38"
+}

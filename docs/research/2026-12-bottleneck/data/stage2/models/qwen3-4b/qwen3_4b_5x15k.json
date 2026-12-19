@@ -1,0 +1,103 @@
+{
+  "tool": "measure_5stream_v3",
+  "timestamp": "2026-12-03T05:07:34.033674+09:00",
+  "command": "docs/research/2026-12-bottleneck/data/stage2/models/coder3b/run_direct_vllm.py --streams 5 --prompt-tokens 15360 --max-tokens 256 --repeats 1 --no-cold-reset --vllm-container=local-llm-vllm-qwen3-4b --base-url=http://127.0.0.1:18001/v1 --vllm-base-url=http://127.0.0.1:18001 --model=local-qwen3-4b --out=docs/research/2026-12-bottleneck/data/stage2/models/qwen3-4b/qwen3_4b_5x15k.json",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\scripts\\measure_5stream_v3.py",
+  "script_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+  "config": {
+    "base_url": "http://127.0.0.1:18001/v1",
+    "vllm_base_url": "http://127.0.0.1:18001",
+    "model": "local-qwen3-4b",
+    "streams": 5,
+    "prompt_tokens_nominal": 15360,
+    "prompt_prefix_tokens_actual": 15281,
+    "max_tokens": 256,
+    "repeats": 1,
+    "cold_reset": false,
+    "timeout_s": 300
+  },
+  "applied_flags": {
+    "changed_engine_flags": [],
+    "prefix_caching": "engine default (enable_prefix_caching not set or changed)",
+    "kv_cache_dtype": "engine default (not changed)",
+    "model": "local-qwen3-4b",
+    "note": "No serving flags were modified; the cache is cleared only by restarting the vLLM container."
+  },
+  "reset": {
+    "performed": false,
+    "service": "vllm",
+    "container": "local-llm-vllm-qwen3-4b",
+    "command": "docker compose restart vllm",
+    "duration_s": null,
+    "exit_code": null,
+    "health": "healthy",
+    "error": null
+  },
+  "prewarm": {
+    "ok": true,
+    "attempt": 1,
+    "skipped": false
+  },
+  "runs": [
+    {
+      "streams": 5,
+      "success": 5,
+      "failed": 0,
+      "prompt_tokens_actual": 15308,
+      "ttft_ms_p50": 19602.445699973032,
+      "ttft_ms_p95": 33214.254880009685,
+      "itl_ms_p50": 29.499399999622256,
+      "itl_ms_p95": 30.220590019598603,
+      "tok_per_s_stream_max": 21.410967001723243,
+      "tok_per_s_stream_min": 6.058177411287914,
+      "tok_per_s_total": 30.25417053387672,
+      "request_queue_time_p95_s": 40.0,
+      "kv_cache_usage_peak": 0.32444148049349786,
+      "run_index": 0,
+      "repeats": 1,
+      "cold": true,
+      "prompt_prefix_tokens_actual": 15281,
+      "ttft_values_ms": [
+        27141.992799995933,
+        4434.184499958064,
+        19602.445699973032,
+        12014.52289998997,
+        34732.32040001312
+      ],
+      "prefix_cache_hits_delta": 61120.0,
+      "prefix_cache_queries_delta": 76578.0,
+      "prefix_cache_hit_ratio": 0.7981404580950142
+    }
+  ],
+  "aggregate": {
+    "repeats": 1,
+    "streams_total": 5,
+    "success_total": 5,
+    "failed_total": 0,
+    "success_rate": 1.0,
+    "ttft_ms_p95_min": 33214.254880009685,
+    "ttft_ms_p95_max": 33214.254880009685,
+    "itl_ms_p95_min": 30.220590019598603,
+    "itl_ms_p95_max": 30.220590019598603,
+    "request_queue_time_p95_s_max": 40.0,
+    "kv_cache_usage_peak_max": 0.32444148049349786,
+    "tok_per_s_total_min": 30.25417053387672,
+    "tok_per_s_total_max": 30.25417053387672,
+    "cold_ttft_ms_p95": 33214.254880009685,
+    "warm_ttft_ms_p95": null,
+    "ttft_improvement_pct": null,
+    "warm_prefix_cache_hits_delta": null,
+    "warm_prefix_cache_queries_delta": null,
+    "warm_prefix_cache_hit_ratio": null,
+    "thresholds": {
+      "target_size": 16384,
+      "improvement_pct_required": 7.0,
+      "warm_ttft_p95_abs_ms": 20000.0,
+      "is_threshold_size": false
+    },
+    "pass_7pct": false,
+    "pass_hits": false,
+    "pass_16k_absolute": false
+  }
+}

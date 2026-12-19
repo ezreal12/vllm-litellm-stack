@@ -1,0 +1,18 @@
+===PROD_FINAL 2026-12-04  8:23:56.68=== 
+--docker ps-- 
+local-llm-vllm | Up 58 seconds (healthy) | 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+local-llm-litellm | Up 3 hours | 0.0.0.0:14000->4000/tcp, [::]:14000->4000/tcp
+local-llm-prometheus | Up 3 hours | 0.0.0.0:19090->9090/tcp, [::]:19090->9090/tcp
+omb | Up 3 hours (healthy) | 
+caddy | Up 3 hours | 0.0.0.0:8799->8799/tcp, [::]:8799->8799/tcp
+--health 18000-- 
+http_18000_health=200 
+--models 18000 status-- 
+http_18000_models=401 
+--nvidia final-- 
+2026/12/04 08:23:56.943, NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 15062 MiB, 989 MiB, 0 %
+--vllm containers-- 
+local-llm-vllm-phi4mini Exited (0) 27 hours ago
+local-llm-vllm-qwen3-4b Exited (0) 27 hours ago
+local-llm-vllm Up 58 seconds (healthy)
+local-llm-vllm-coder3b Exited (0) 28 hours ago

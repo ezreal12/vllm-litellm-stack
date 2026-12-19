@@ -1,0 +1,19 @@
+﻿# IQuest r3 w2 preflight 2026-12-04 09:47:28
+
+## docker ps
+local-llm-vllm | Up 6 minutes (healthy) | vllm/vllm-openai:v0.11.0
+local-llm-litellm | Up 4 hours | ghcr.io/berriai/litellm:main-latest
+local-llm-prometheus | Up 4 hours | prom/prometheus:v3.0.0
+omb | Up 4 hours (healthy) | ghcr.io/milind-soni/openmausbot:latest
+caddy | Up 4 hours | caddy:2
+
+## nvidia-smi
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 15136 MiB, 915 MiB, 0 %
+
+## health 18000
+health=200
+## images
+vllm/vllm-openai:v0.19.1 2622f38a0aa6 32.4GB
+vllm/vllm-openai:v0.11.0 014a95f21c9e 38.5GB
+

@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "00dbc4199caae42b1d1e5185154728311e2791aa",
+    "node_id": "C_kwDOJv0ecdoAKDAwZGJjNDE5OWNhYWU0MmIxZDFlNTE4NTE1NDcyODMxMWUyNzkxYWE",
+    "commit": {
+      "author": {
+        "name": "silencelamb",
+        "email": "daixu0113@gmail.com",
+        "date": "2026-12-02T06:43:43Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T06:43:43Z"
+      },
+      "message": "perf(kernel): fuse adjacent mHC post and pre operations for Hopper decode (#5216)\n\n* perf(kernel): fuse mHC post and pre for GLM-5.3-Flash decode on Hopper\n\n* perf(kernel): use a model-neutral fused mHC decode option\n\n* perf(kernel): share fused mHC decode with DeepSeek-V4 Flash and Pro\n\n* test(kernel): cover RMSNorm tail features in fused mHC decode",
+      "tree": {
+        "sha": "a5141ca2e914f327859a54f5f04dd06f937e9b77",
+        "url": "https://api.github.com/repos/InternLM/lmdeploy/git/trees/a5141ca2e914f327859a54f5f04dd06f937e9b77"
+      },
+      "url": "https://api.github.com/repos/InternLM/lmdeploy/git/commits/00dbc4199caae42b1d1e5185154728311e2791aa",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD74fCRC1aQ7uu5UhlAAA/uQQAIqoJKEcM2roThhY2AOhLcae\n5C77EWyMBSUJ4WHgHR1wL8H8uI6lXArDfM9u7usMtQf7v2LQtjqK5+oSZdcvNlso\nm5qSCQkmB0aBXXEswKvlDMk6NLOO7JfUFMYnUHzRExFTwXgJ3oeJFSPuw6UQq0IM\nB+G6bQgg9mgmW/S2ATb0eSbFw7Kw1GIzBz/Vczet9nUUS9EOZNR97qk9k6Aspwau\nQpLsTH/3PsQ/d7AYM5ocMcWsJ4BDdxbIBT1IlxgYBXfk5cmO9S741HH96ntnn0ZZ\nkEvmdvNQi68xbvddI2PAzQZo7YoaPPK0VrXnGSO1ImcEA1vyYSlpkAlNxrWgADvw\nMpBHjMGT1MXq5a6m/33F5B57XkpOuxgwnQE6rA3LmDvM1JMVnRXMResfHkFW+s5D\nJjv2811Pv4R++pQei+aRXyHSYRA7a6IWYffR3W6PnBeFsfTxihxcAO2c294nTWyb\nzJwJ68XHqCO1sLjFneQ88iJW4oD9TxglJ3Xx+6dtKVRZBs5TpSkoYZ8PBlvgBKuW\nCgBMwp/RxEo2V0q/un/8AfZefJ7C/uXk8Tvu3XnWza6VVPLF99AHbUIB6rALwrih\nhjVODxYCfveWcgnDiwQ4ZqG+lynQssm0f7P2VOL3ek+nEUqDlYpjzc565zuRS+Cq\nRnuHZJZgozCq72nIMDOb\n=FnIe\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree a5141ca2e914f327859a54f5f04dd06f937e9b77\nparent f804ca794e989a7c86c8e53c9debc77199565a7d\nauthor silencelamb <daixu0113@gmail.com> 1796193823 +0800\ncommitter GitHub <noreply@github.com> 1796193823 +0800\n\nperf(kernel): fuse adjacent mHC post and pre operations for Hopper decode (#5216)\n\n* perf(kernel): fuse mHC post and pre for GLM-5.3-Flash decode on Hopper\n\n* perf(kernel): use a model-neutral fused mHC decode option\n\n* perf(kernel): share fused mHC decode with DeepSeek-V4 Flash and Pro\n\n* test(kernel): cover RMSNorm tail features in fused mHC decode",
+        "verified_at": "2026-12-02T06:43:43Z"
+      }
+    },
+    "url": "https://api.github.com/repos/InternLM/lmdeploy/commits/00dbc4199caae42b1d1e5185154728311e2791aa",
+    "html_url": "https://github.com/InternLM/lmdeploy/commit/00dbc4199caae42b1d1e5185154728311e2791aa",
+    "comments_url": "https://api.github.com/repos/InternLM/lmdeploy/commits/00dbc4199caae42b1d1e5185154728311e2791aa/comments",
+    "author": {
+      "login": "silencelamb",
+      "id": 9277155,
+      "node_id": "MDQ6VXNlcjkyNzcxNTU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9277155?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/silencelamb",
+      "html_url": "https://github.com/silencelamb",
+      "followers_url": "https://api.github.com/users/silencelamb/followers",
+      "following_url": "https://api.github.com/users/silencelamb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/silencelamb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/silencelamb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/silencelamb/subscriptions",
+      "organizations_url": "https://api.github.com/users/silencelamb/orgs",
+      "repos_url": "https://api.github.com/users/silencelamb/repos",
+      "events_url": "https://api.github.com/users/silencelamb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/silencelamb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f804ca794e989a7c86c8e53c9debc77199565a7d",
+        "url": "https://api.github.com/repos/InternLM/lmdeploy/commits/f804ca794e989a7c86c8e53c9debc77199565a7d",
+        "html_url": "https://github.com/InternLM/lmdeploy/commit/f804ca794e989a7c86c8e53c9debc77199565a7d"
+      }
+    ]
+  }
+]

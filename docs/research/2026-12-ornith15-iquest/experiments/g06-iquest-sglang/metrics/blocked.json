@@ -1,0 +1,109 @@
+{
+  "g": "G06",
+  "run": "run_inst_af82cb368efc40538611_68",
+  "task": "w3",
+  "status": "blocked",
+  "measured_reps": 0,
+  "required_reps": 3,
+  "blocker": "docker pull failed: Windows credential helper unavailable in this session",
+  "blocker_verbatim": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+  "attempts": [
+    {
+      "id": "A0",
+      "cmd": "docker manifest inspect vllm/vllm-openai:v0.20.2",
+      "exit": 0,
+      "note": "registry/이미지 존재 확인(익명). lmsysorg/sglang:v0.5.9 도 exit 0."
+    },
+    {
+      "id": "A1",
+      "cmd": "docker pull vllm/vllm-openai:v0.20.2",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`"
+    },
+    {
+      "id": "A2",
+      "cmd": "docker pull lmsysorg/sglang:v0.5.9",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`"
+    },
+    {
+      "id": "A3",
+      "cmd": "docker pull hello-world",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+      "note": "특정 이미지/태그 문제가 아님을 확인."
+    },
+    {
+      "id": "A4",
+      "cmd": "docker-credential-desktop list",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+      "note": "credential helper 자체가 실패."
+    },
+    {
+      "id": "A5",
+      "cmd": "DOCKER_CONFIG=<scope>/dockerconfig(docker --config) pull hello-world",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+      "config": {
+        "auths": {}
+      }
+    },
+    {
+      "id": "A6",
+      "cmd": "docker --config <scope>/dockerconfig pull hello-world (credsStore=\"\")",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+      "config": {
+        "auths": {},
+        "credsStore": ""
+      }
+    },
+    {
+      "id": "A7",
+      "cmd": "docker --context default pull hello-world",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`"
+    },
+    {
+      "id": "A8",
+      "cmd": "docker stop local-llm-vllm && docker desktop restart && docker start local-llm-vllm && docker pull vllm/vllm-openai:v0.20.2",
+      "exit": 1,
+      "stderr": "error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`",
+      "note": "지시 #290 절차: 프로덕션 stop -> Docker Desktop(CLI 4.100.1) 재기동 -> 엔진 ready -> 프로덕션 start(healthy 5s, /health 200) -> pull 1회 재시도. 동일 오류."
+    }
+  ],
+  "images_present": [
+    "vllm/vllm-openai:v0.19.1",
+    "vllm/vllm-openai:v0.11.0"
+  ],
+  "images_required": [
+    "lmsysorg/sglang:v0.5.9",
+    "vllm/vllm-openai:v0.20.2"
+  ],
+  "manifest_inspect_exit": {
+    "vllm/vllm-openai:v0.20.2": 0,
+    "lmsysorg/sglang:v0.5.9": 0
+  },
+  "disk_free_bytes": 502471430144,
+  "recovery": {
+    "docker_ps": [
+      "local-llm-vllm|vllm/vllm-openai:v0.11.0|Up 2 minutes (healthy)",
+      "local-llm-litellm|ghcr.io/berriai/litellm:main-latest|Up 3 minutes",
+      "local-llm-prometheus|prom/prometheus:v3.0.0|Up 3 minutes",
+      "omb|ghcr.io/milind-soni/openmausbot:latest|Up 3 minutes (healthy)",
+      "caddy|caddy:2|Up 3 minutes"
+    ],
+    "health_18000": 200,
+    "vllm_containers": 1,
+    "gpu_used_mib": 15435,
+    "gpu_free_mib": 616,
+    "gpu_total_mib": 16311,
+    "a_an_violations": 0,
+    "experiment_containers_started": 0
+  },
+  "d01": {
+    "overall": "BLOCKED",
+    "reason": "not measured - required image absent"
+  }
+}

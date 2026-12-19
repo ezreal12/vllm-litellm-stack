@@ -1,0 +1,234 @@
+{
+  "schema": "stage2-id7-qwen3-4b-summary/v1",
+  "task": "w5b · wave 6 · Stage 2 ID7 M2",
+  "run": "run_inst_af82cb368efc40538611_64",
+  "captured_at": "2026-12-03T05:10:01+0900",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_total_mib": 16311,
+    "memory_free_mib": 572,
+    "memory_used_mib": 15479,
+    "driver_version": "610.88",
+    "compute_cap": "12.0"
+  },
+  "image": {
+    "tag": "vllm/vllm-openai:v0.11.0",
+    "id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c"
+  },
+  "container": {
+    "name": "local-llm-vllm-qwen3-4b",
+    "port_host": 18001,
+    "state_after_restore": "stopped (logs preserved)",
+    "removed": false
+  },
+  "license": {
+    "model": "Qwen/Qwen3-4B",
+    "license": "Apache-2.0",
+    "commercial_use": true,
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen3-4B/raw/main/README.md (fetched 2026-12-03)",
+      "docs/research/2026-12-bottleneck/D-models.md:26"
+    ],
+    "verbatim": "license: apache-2.0"
+  },
+  "boot": {
+    "schema": "stage2-id7-qwen3-4b-boot/v1",
+    "container": "local-llm-vllm-qwen3-4b",
+    "image": "vllm/vllm-openai:v0.11.0",
+    "image_id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c",
+    "captured_at": "2026-12-03T05:01:17+0900",
+    "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+    "model": "Qwen/Qwen3-4B",
+    "served_model_name": "local-qwen3-4b",
+    "max_model_len": 32768,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 2048,
+    "gpu_memory_utilization": 0.9,
+    "gpu_memory_utilization_note": "set in the override; equals the vLLM default so it is not in non-default args",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": "True",
+    "enable_auto_tool_choice": true,
+    "tool_call_parser": "hermes",
+    "structured_outputs_backend": "xgrammar",
+    "available_kv_cache_memory": 6.56,
+    "gpu_kv_cache_tokens": 47760,
+    "max_concurrency_32k": 1.46,
+    "model_loading_gib": 7.5552,
+    "weight_download_s": 138.751116,
+    "engine_init_s": 84.32,
+    "api_key_redacted": true,
+    "non_default_args_redacted": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-02 11:56:38 [utils.py:233] non-default args: {'host': '0.0.0.0', 'api_key': ['***'], 'enable_auto_tool_choice': True, 'tool_call_parser': 'hermes', 'model': 'Qwen/Qwen3-4B', 'max_model_len': 32768, 'served_model_name': ['local-qwen3-4b'], 'max_num_batched_tokens': 2048, 'max_num_seqs': 1, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='')}",
+    "harness": {
+      "measure_5stream_v3_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+      "override_sha256": "2a1b36ab56ae8cac4fbb93b32243f6e0652b3952395991074dc24032b885498d",
+      "probe_sha256": "398d0c5289a199fc5e303962ed094be8cde56fab557136ddf67664d4b08ee3a6"
+    }
+  },
+  "measurements": {
+    "qwen3_4b_8k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 8176,
+      "prompt_tokens_actual_max": 8179,
+      "ttft_ms_values": [
+        1953.91,
+        92.55,
+        94.67,
+        90.12,
+        99.58
+      ],
+      "ttft_ms_p50": 94.67,
+      "ttft_ms_p95": 1583.04,
+      "cold_ttft_ms": 1953.91,
+      "warm_ttft_ms_p50": 93.61,
+      "warm_ttft_ms_p95": 98.84,
+      "cold_prefix_cache_hit_ratio": 0.0,
+      "warm_prefix_cache_hit_ratio": 0.9954187282389592,
+      "itl_ms_p95_max": 27.62,
+      "tok_per_s_total_min": 29.05536183671252,
+      "tok_per_s_total_max": 36.78985255377915,
+      "kv_cache_usage_peak_max": 0.1769
+    },
+    "qwen3_4b_15k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15305,
+      "prompt_tokens_actual_max": 15307,
+      "ttft_ms_values": [
+        4436.12,
+        100.99,
+        118.09,
+        118.89,
+        116.84
+      ],
+      "ttft_ms_p50": 118.09,
+      "ttft_ms_p95": 3572.67,
+      "cold_ttft_ms": 4436.12,
+      "warm_ttft_ms_p50": 117.47,
+      "warm_ttft_ms_p95": 118.77,
+      "cold_prefix_cache_hit_ratio": 0.0,
+      "warm_prefix_cache_hit_ratio": 0.9978123877624319,
+      "itl_ms_p95_max": 30.2,
+      "tok_per_s_total_min": 21.39364379793846,
+      "tok_per_s_total_max": 33.56051925835624,
+      "kv_cache_usage_peak_max": 0.3248
+    },
+    "qwen3_4b_5x15k_seqs1": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15308,
+      "prompt_tokens_actual_max": 15308,
+      "ttft_ms_values": [
+        27141.99,
+        4434.18,
+        19602.45,
+        12014.52,
+        34732.32
+      ],
+      "ttft_ms_p50": 19602.45,
+      "ttft_ms_p95": 33214.25,
+      "cold_ttft_ms": 27141.99,
+      "warm_ttft_ms_p50": null,
+      "warm_ttft_ms_p95": null,
+      "cold_prefix_cache_hit_ratio": 0.7981404580950142,
+      "warm_prefix_cache_hit_ratio": null,
+      "itl_ms_p95_max": 30.22,
+      "tok_per_s_total_min": 30.25417053387672,
+      "tok_per_s_total_max": 30.25417053387672,
+      "kv_cache_usage_peak_max": 0.3244
+    }
+  },
+  "tool_calls": {
+    "probe": "probe_native_qwen3_4b.py (adapted from .opencode/state/agentic-r8/c01/tools/probe_native.py)",
+    "model": "local-qwen3-4b",
+    "parser": "hermes",
+    "model_ids": [
+      "local-qwen3-4b"
+    ],
+    "chat_status": 200,
+    "variants": [
+      {
+        "label": "thinking_default",
+        "status": 200,
+        "native_tool_calls": 1,
+        "names": [
+          "get_weather"
+        ],
+        "content_head": "<think>\n\n</think>\n\n",
+        "error": null
+      },
+      {
+        "label": "nothink_kwarg",
+        "status": 200,
+        "native_tool_calls": 1,
+        "names": [
+          "get_weather"
+        ],
+        "content_head": "",
+        "error": null
+      }
+    ],
+    "native_tool_calls_max": 1,
+    "native_ok": true
+  },
+  "five_x_15k_feasibility": {
+    "measured_run": "qwen3_4b_5x15k.json (max-num-seqs=1, so requests serialized)",
+    "success": "5/5",
+    "ttft_ms_p95_measured": 33214.25,
+    "kv_peak_measured_pct": 0.3244,
+    "free_after_load_mib": 376,
+    "vllm_reported_max_concurrency_32k": 1.46,
+    "kv_arithmetic": {
+      "kv_per_token_kib": 144.0,
+      "five_by_15307_tokens_gib": 10.51,
+      "weights_gib": 7.5552,
+      "total_gib": 18.066,
+      "budget_gib": 14.336,
+      "fits_concurrently": false
+    },
+    "note": "144 KiB/token KV (2*36 layers*8 kv heads*128 head_dim*2 bytes) is much larger than the 7B's 56 KiB/token. 5x15k does not fit concurrently in 16-bit KV; the 5x15k run only serialized 5 requests with max-num-seqs=1."
+  },
+  "baseline_comparison": {
+    "canon_l04": {
+      "prompt_tokens": 16039,
+      "ttft_ms": 6354,
+      "source": "docs/CANON.md:39 (L-04)"
+    },
+    "coder3b_7b_direct_15k_cold_ttft_ms": 5796.010399993975,
+    "coder3b_7b_prompt_tokens": 15306,
+    "source_7b": "../coder3b/baseline7b_15k.json (APC on, cold run 0)",
+    "qwen3_4b_15k_cold_ttft_ms": 4436.12,
+    "ratio_7b_cold_over_qwen3_4b_cold": 1.307
+  },
+  "restore": {
+    "compose_ps": "compose_ps_final.log",
+    "phase2_check": "phase2_check_final.log",
+    "phase2_result": "OK (10 pass, 0 fail, 0 skip)",
+    "vllm_health": "healthy",
+    "compose_ps_services": "vllm healthy; litellm up; prometheus up"
+  },
+  "unmeasured": [
+    "5x15k concurrent execution with max-num-seqs=5 (only seqs=1 serialized run measured)",
+    "output p95 1,024 tokens (all runs used max_tokens=256)",
+    "5x32k, fp8 KV, TP=2, production model replacement (out of scope, not decided)"
+  ],
+  "security": {
+    "infra_env_printed": false,
+    "api_key_written": false,
+    "boot_log_key_redacted": true,
+    "note": "vLLM v0.11.0 prints --api-key in its non-default args line; captured logs are redacted."
+  },
+  "file_sha256": {
+    "boot_facts.json": "ee4f6c78b7294bbaf38b7cba215868839ed4f6ca0efdd9d819a3f82bb2ba0f77",
+    "free_after_5x15k.json": "000f7fdaa89d3eced62783a7fdc31b25a32508f41fb2c6832f12ade62b6fa57e",
+    "qwen3_4b_15k.json": "66d313c04bc6e34c0e521a67b6e4fb2ef8a21e568f0f63babe87710b6a3f0b86",
+    "qwen3_4b_5x15k.json": "4d2b0e972521dfbf2ee9524e120478d014432dea8b04eb551c208282cfb8926e",
+    "qwen3_4b_8k.json": "93b370cde16b17d0bb89169840ed20bda88e3982d57cd942679e6a731b7977c5",
+    "tool_calls_probe.json": "011496dc8985d991ac961a752d7eb6d908fa017bd7ab9830f065a78f41d2b993"
+  }
+}

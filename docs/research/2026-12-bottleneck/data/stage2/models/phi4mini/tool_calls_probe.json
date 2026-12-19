@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-03T05:30:10+0900",
+  "base_url": "http://127.0.0.1:18002/v1",
+  "model": "local-phi4-mini",
+  "parser": "phi4_mini_json",
+  "chat_template": "tool_chat_template_phi4_mini.jinja",
+  "models_status": 200,
+  "model_ids": [
+    "local-phi4-mini"
+  ],
+  "chat_status": 200,
+  "chat_ms": 208.3,
+  "chat_content_head": "ok",
+  "tool_variants": [
+    {
+      "label": "auto",
+      "tool_choice": "auto",
+      "status": 200,
+      "ms": 548.3,
+      "finish_reason": "tool_calls",
+      "tool_calls": 1,
+      "names": [
+        "get_weather"
+      ],
+      "arguments": [
+        "{\"city\": \"Seoul\"}"
+      ],
+      "content_head": ""
+    },
+    {
+      "label": "required",
+      "tool_choice": "required",
+      "status": 200,
+      "ms": 1538.5,
+      "finish_reason": "stop",
+      "tool_calls": 1,
+      "names": [
+        "get_weather"
+      ],
+      "arguments": [
+        "{\"city\": \"Seoul\"}"
+      ],
+      "content_head": ""
+    }
+  ],
+  "native_tool_calls_max": 1,
+  "direct_native_tools_ok": true,
+  "ready": true
+}

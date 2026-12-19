@@ -1,0 +1,41 @@
+{
+  "schema": "stage2-compaction-probe/v1",
+  "timestamp": "2026-12-02T18:11:04Z",
+  "base": "http://127.0.0.1:14000",
+  "model": "local-7b",
+  "key_present": true,
+  "command": "C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe docs\\research\\2026-12-bottleneck\\data\\stage2\\compaction\\probe_comp.py --out docs\\research\\2026-12-bottleneck\\data\\stage2\\compaction\\probe.json",
+  "nonstream_status": 200,
+  "nonstream_usage": {
+    "completion_tokens": 2,
+    "prompt_tokens": 36,
+    "total_tokens": 38
+  },
+  "nonstream_content": "ok",
+  "stream_status": 200,
+  "stream_usage": {
+    "completion_tokens": 14,
+    "prompt_tokens": 39,
+    "total_tokens": 53,
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "text_tokens": 14
+    }
+  },
+  "stream_finish": "stop",
+  "stream_lines": 16,
+  "stream_ttft_ms": 0.04,
+  "stream_content": "1, 2, 3, 4, 5",
+  "msg22_n_messages": 32,
+  "msg22_status": 200,
+  "msg22_usage": {
+    "completion_tokens": 3,
+    "prompt_tokens": 543,
+    "total_tokens": 546
+  },
+  "msg22_content": "shipped",
+  "needle_chars": 227150,
+  "needle_status": 400,
+  "needle_usage": null,
+  "needle_body_head": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, your request has 33192 input tokens. Please reduce the length of the input messages. None\\nmodel=local-7b. con"
+}

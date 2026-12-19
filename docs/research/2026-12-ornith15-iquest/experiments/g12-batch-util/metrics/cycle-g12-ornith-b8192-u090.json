@@ -1,0 +1,18 @@
+{
+ "kind": "ornith",
+ "batched": 8192,
+ "util": 0.9,
+ "reps": 2,
+ "tag": "g12-ornith-b8192-u090",
+ "started": "2026-12-08T01:03:22",
+ "health_s": 240.5,
+ "bench_rc": 0,
+ "valid_reps": 2,
+ "tok_total_max": 47.64096802723502,
+ "ttft_p95_max": 8213.472080000793,
+ "itl_p95_max": 86.39939999848139,
+ "free_min": 428.0,
+ "preempt_max": 0.0,
+ "prod_recovered": true,
+ "finished": "2026-12-08T01:10:34"
+}

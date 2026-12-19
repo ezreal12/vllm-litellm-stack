@@ -1,0 +1,3310 @@
+[
+  {
+    "concurrency": 5,
+    "rep": 1,
+    "target_prompt_tokens": 15336,
+    "requests": 5,
+    "success": 5,
+    "success_rate": 1.0,
+    "ttft_p50_ms": 38726.6,
+    "ttft_p95_ms": 58057.5,
+    "ttft_max_ms": 59736.2,
+    "ttft_min_ms": 13615.2,
+    "itl_p50_ms": 29.2,
+    "itl_p95_ms": 32.75,
+    "itl_max_ms": 23960.31,
+    "tok_s_per_stream_p50": 11.01,
+    "tok_s_per_stream_p95": 11.28,
+    "tok_s_total_wall": 46.8,
+    "total_completion_tokens": 5120,
+    "wall_s": 109.4,
+    "finish_reasons": [
+      "length"
+    ],
+    "errors": [],
+    "kv_cache_usage_perc_max": 0.9995899118310436,
+    "num_requests_waiting_max": 3.0,
+    "num_requests_running_max": 5.0,
+    "prefix_cache_queries_total": 1796345522.6394958,
+    "prefix_cache_hits_total": 1796345522.6395028,
+    "preempt_metrics": [
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 0.0,
+          "max": 0.0,
+          "min": 0.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ]
+    ],
+    "vram_used_max_mib": 15881,
+    "vram_free_min_mib": 170,
+    "vram_free_after_mib": 188
+  },
+  {
+    "concurrency": 5,
+    "rep": 2,
+    "target_prompt_tokens": 15336,
+    "requests": 5,
+    "success": 5,
+    "success_rate": 1.0,
+    "ttft_p50_ms": 38535.6,
+    "ttft_p95_ms": 57829.38,
+    "ttft_max_ms": 59501.0,
+    "ttft_min_ms": 13519.9,
+    "itl_p50_ms": 29.19,
+    "itl_p95_ms": 32.56,
+    "itl_max_ms": 23318.04,
+    "tok_s_per_stream_p50": 11.05,
+    "tok_s_per_stream_p95": 11.2,
+    "tok_s_total_wall": 46.95,
+    "total_completion_tokens": 5100,
+    "wall_s": 108.63,
+    "finish_reasons": [
+      "length",
+      "stop"
+    ],
+    "errors": [],
+    "kv_cache_usage_perc_max": 1.0,
+    "num_requests_waiting_max": 3.0,
+    "num_requests_running_max": 5.0,
+    "prefix_cache_queries_total": 1796345522.6394958,
+    "prefix_cache_hits_total": 1796345522.6395028,
+    "preempt_metrics": [
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 1.0,
+          "max": 1.0,
+          "min": 1.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ]
+    ],
+    "vram_used_max_mib": 15863,
+    "vram_free_min_mib": 188,
+    "vram_free_after_mib": 188
+  },
+  {
+    "concurrency": 5,
+    "rep": 3,
+    "target_prompt_tokens": 15336,
+    "requests": 5,
+    "success": 5,
+    "success_rate": 1.0,
+    "ttft_p50_ms": 38413.3,
+    "ttft_p95_ms": 57799.4,
+    "ttft_max_ms": 59484.6,
+    "ttft_min_ms": 13359.9,
+    "itl_p50_ms": 29.21,
+    "itl_p95_ms": 32.7,
+    "itl_max_ms": 23907.91,
+    "tok_s_per_stream_p50": 11.04,
+    "tok_s_per_stream_p95": 11.32,
+    "tok_s_total_wall": 46.97,
+    "total_completion_tokens": 5053,
+    "wall_s": 107.58,
+    "finish_reasons": [
+      "length",
+      "stop"
+    ],
+    "errors": [],
+    "kv_cache_usage_perc_max": 1.0,
+    "num_requests_waiting_max": 3.0,
+    "num_requests_running_max": 5.0,
+    "prefix_cache_queries_total": 1796345522.6394958,
+    "prefix_cache_hits_total": 1796345522.6395028,
+    "preempt_metrics": [
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 2.0,
+          "max": 2.0,
+          "min": 2.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ],
+      [
+        "vllm:num_preemptions_total",
+        {
+          "count": 1,
+          "sum": 3.0,
+          "max": 3.0,
+          "min": 3.0
+        }
+      ],
+      [
+        "vllm:num_preemptions_created",
+        {
+          "count": 1,
+          "sum": 1796345522.639523,
+          "max": 1796345522.639523,
+          "min": 1796345522.639523
+        }
+      ]
+    ],
+    "vram_used_max_mib": 15881,
+    "vram_free_min_mib": 170,
+    "vram_free_after_mib": 188
+  }
+]

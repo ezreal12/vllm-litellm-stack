@@ -1,0 +1,64 @@
+# LiteLLM gateway config — single backend: vLLM serving Qwen2.5-Coder-7B-Instruct-AWQ.
+# The public model alias stays `local-7b` so existing clients do not break.
+# Secrets are referenced from the environment only (never inline).
+
+model_list:
+  - model_name: local-7b
+    litellm_params:
+      model: openai/local-7b
+      api_base: http://vllm:8000/v1
+      api_key: os.environ/VLLM_API_KEY
+      # Per-deployment concurrency cap for this model.
+      # Verified key for litellm_proxy 1.113.0.dev1: enforced by
+      # litellm/router_utils/client_initalization_utils.py:8 MaxParallelRequestsLimit.
+      # A caller arriving while all slots are held gets HTTP 429 (RateLimitError),
+      # it does NOT queue. See .opencode/state/p1/r1/litellm-key.md.
+      #
+      # Cap 3 -> 5 (round-2 gate recovery, evidence in .opencode/state/p1r2/w1/):
+      #   Round 1 ran the backend at 5 slots but this cap at 3, so the gateway
+      #   became the bottleneck and P09 collapsed (5 concurrent -> 3 accepted,
+      #   2 rejected with 429). At 8 concurrent round 1 saw 15/24 requests
+      #   rejected, and 2k x 5 throughput fell 199.6 -> 130.0 tok/s.
+      #   Raising the cap to the backend slot count (5) removes the gateway as
+      #   the limiter while keeping the 429 backpressure shape for callers
+      #   above 5. Revert if P09 or the 2k x 5 throughput regresses.
+      max_parallel_requests: 5
+
+litellm_settings:
+  drop_params: true
+  request_timeout: 300
+  # R4: pre-request history compaction (infra/litellm/history_compaction.py).
+  # Fail-safe: any error passes the original request through; response_format
+  # (the JSON contract) is never modified. The module must be present in the
+  # container at /app/history_compaction.py (see hook_feasibility.md §5).
+  callbacks: ["history_compaction.history_compactor"]
+
+# Router behaviour around the cap above.
+#   num_retries: 0      -> the gateway does NOT retry internally, so a saturated
+#                          deployment surfaces as a real 429 instead of being hidden
+#                          behind a retry that would queue a 4th request. Retry is
+#                          the caller's job (docs/litellm-concurrency.md).
+#   allowed_fails: 1000 -> a 429 from the slot check is recorded as an attempt
+#                          failure; a low allowed_fails would put the only
+#                          deployment into cooldown, turning the 429 into
+#                          'no deployments available' and making the cap
+#                          unattributable. Keep it high while there is one backend.
+router_settings:
+  num_retries: 0
+  allowed_fails: 1000
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+
+# ---------------------------------------------------------------------------
+# Per-agent quota slots (rpm / tpm).
+# Each agent gets its own virtual key so limits are enforced per caller.
+# Slots below are shape examples; fill the numbers when agents are registered.
+#
+#   key_alias: agent-a    rpm: 60     tpm: 40000
+#   key_alias: agent-b    rpm: 120    tpm: 80000
+#   key_alias: agent-c    rpm: 30     tpm: 20000
+#
+# Backend capacity for reference: 5 concurrent slots, queue depth 8,
+# context window 32768 tokens.
+# ---------------------------------------------------------------------------

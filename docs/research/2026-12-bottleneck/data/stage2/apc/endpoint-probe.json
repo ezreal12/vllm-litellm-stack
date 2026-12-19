@@ -1,0 +1,95 @@
+{
+  "tool": "endpoint_probe",
+  "timestamp": "2026-12-03T02:50:58.673793+09:00",
+  "note": "streaming TTFT; two sequential requests per endpoint",
+  "results": [
+    {
+      "label": "gateway_127",
+      "url": "http://127.0.0.1:14000/v1/chat/completions",
+      "requests": [
+        {
+          "ok": true,
+          "ttft_ms": 349.72699999343604,
+          "total_ms": 457.75010000215843,
+          "chunks": 8,
+          "error": null,
+          "index": 0
+        },
+        {
+          "ok": true,
+          "ttft_ms": 53.23889997089282,
+          "total_ms": 162.81750000780448,
+          "chunks": 8,
+          "error": null,
+          "index": 1
+        }
+      ]
+    },
+    {
+      "label": "gateway_localhost",
+      "url": "http://localhost:14000/v1/chat/completions",
+      "requests": [
+        {
+          "ok": true,
+          "ttft_ms": 21265.587999951094,
+          "total_ms": 21370.326299977023,
+          "chunks": 8,
+          "error": null,
+          "index": 0
+        },
+        {
+          "ok": true,
+          "ttft_ms": 21313.376300036907,
+          "total_ms": 21422.125399985816,
+          "chunks": 8,
+          "error": null,
+          "index": 1
+        }
+      ]
+    },
+    {
+      "label": "vllm_127",
+      "url": "http://127.0.0.1:18000/v1/chat/completions",
+      "requests": [
+        {
+          "ok": true,
+          "ttft_ms": 40.13820004183799,
+          "total_ms": 147.26050000172108,
+          "chunks": 8,
+          "error": null,
+          "index": 0
+        },
+        {
+          "ok": true,
+          "ttft_ms": 52.074600011110306,
+          "total_ms": 157.84880000865087,
+          "chunks": 8,
+          "error": null,
+          "index": 1
+        }
+      ]
+    },
+    {
+      "label": "vllm_localhost",
+      "url": "http://localhost:18000/v1/chat/completions",
+      "requests": [
+        {
+          "ok": true,
+          "ttft_ms": 21340.743499982636,
+          "total_ms": 21449.716300005093,
+          "chunks": 8,
+          "error": null,
+          "index": 0
+        },
+        {
+          "ok": true,
+          "ttft_ms": 21330.87170001818,
+          "total_ms": 21438.604000024498,
+          "chunks": 8,
+          "error": null,
+          "index": 1
+        }
+      ]
+    }
+  ]
+}

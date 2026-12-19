@@ -1,0 +1,22 @@
+{
+  "seq_index": 0,
+  "prompt_chars": 32,
+  "status": 200,
+  "success": true,
+  "ttft_ms": 799.2,
+  "ttft_content_ms": 799.2,
+  "e2e_ms": 876.4,
+  "completion_tokens": 3,
+  "prompt_tokens": 39,
+  "itl_ms": [
+    37.95
+  ],
+  "tok_s_incl_ttft": 3.42,
+  "tok_s_decode": 52.7,
+  "finish_reason": "stop",
+  "content_chars": 6,
+  "reasoning_chars": 0,
+  "tool_calls": null,
+  "error": null,
+  "content_head": "\n---CONTENT---\nHello!"
+}

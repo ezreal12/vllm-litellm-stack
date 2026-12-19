@@ -1,0 +1,12 @@
+===RESTART_INT4_LONG 2026-12-04  8:25:01.79=== 
+--stop prod-- 
+local-llm-vllm
+--nvidia-- 
+254 MiB, 15797 MiB
+--up int4-- 
+ Network iquest-exp_default Creating 
+ Network iquest-exp_default Created 
+ Container iquest-exp-vllm Creating 
+ Container iquest-exp-vllm Created 
+ Container iquest-exp-vllm Starting 
+ Container iquest-exp-vllm Started 

@@ -1,0 +1,2 @@
+rep,cold,cache_state,prompt_mode,streams,success,failed,ttft_ms_p50,ttft_ms_p95,itl_ms_p50,itl_ms_p95,tok_per_s_total,prefill_tok_s,kv_cache_usage_peak,waiting_max,preempt_count,vram_free_min_mib,vram_free_after_mib,d01_overall
+0,False,warm,shared,5,5,0,798.3342000225093,808.7932800175622,28.0104499834124,29.02137499768287,97.02438301354952,98735.13785766612,0.26164963867430846,0.0,0.0,873.0,873.0,False

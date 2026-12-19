@@ -1,0 +1,12 @@
+===STOP-PROD 2026-12-04  7:55:12.16=== 
+--docker stop-- 
+local-llm-vllm
+--docker ps after stop-- 
+local-llm-litellm | ghcr.io/berriai/litellm:main-latest | Up 2 hours
+local-llm-prometheus | prom/prometheus:v3.0.0 | Up 2 hours
+omb | ghcr.io/milind-soni/openmausbot:latest | Up 2 hours (healthy)
+caddy | caddy:2 | Up 2 hours
+--nvidia-smi after prod stop-- 
+2026/12/04 07:55:14.115, 16311 MiB, 666 MiB, 15385 MiB, 0 %
+--free check-- 
+11.6

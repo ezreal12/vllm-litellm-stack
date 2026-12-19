@@ -1,0 +1,23 @@
+===TEARDOWN_RESTORE 2026-12-04  8:22:55.73=== 
+--nvidia before teardown-- 
+15354 MiB, 697 MiB
+--compose down int4-- 
+ Container iquest-exp-vllm Stopping 
+ Container iquest-exp-vllm Stopped 
+ Container iquest-exp-vllm Removing 
+ Container iquest-exp-vllm Removed 
+ Network iquest-exp_default Removing 
+ Network iquest-exp_default Removed 
+--vllm containers-- 
+iquest-dl-int4 Exited (0) 6 minutes ago
+iquest-dl-base Exited (0) 18 minutes ago
+local-llm-vllm-phi4mini Exited (0) 27 hours ago
+local-llm-vllm-qwen3-4b Exited (0) 27 hours ago
+local-llm-vllm Exited (0) 27 minutes ago
+local-llm-vllm-coder3b Exited (0) 28 hours ago
+--nvidia after teardown-- 
+254 MiB, 15797 MiB
+--start prod-- 
+local-llm-vllm
+--docker ps prod-- 
+local-llm-vllm Up 1 second (health: starting) 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp

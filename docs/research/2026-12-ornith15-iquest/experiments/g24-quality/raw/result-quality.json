@@ -1,0 +1,24 @@
+﻿{
+    "started_at":  "2026-12-09T22:44:49.2747492+09:00",
+    "exp_health_ok":  true,
+    "exp_health_seconds":  230,
+    "models_ok":  true,
+    "models_id":  "iquest14",
+    "quality_exit":  0,
+    "quality_seconds":  249.1,
+    "response_files":  12,
+    "summary_json_exists":  true,
+    "summary_md_exists":  true,
+    "rubric_passed":  3,
+    "rubric_total":  12,
+    "exp_down":  true,
+    "prod_start":  true,
+    "prod_healthy":  true,
+    "prod_health_code":  "200",
+    "vllm_count":  1,
+    "prod_recovered":  true,
+    "finished_at":  "2026-12-09T22:53:51.2771230+09:00",
+    "notes":  [
+
+              ]
+}

@@ -1,0 +1,12 @@
+[2026-12-04 09:13:06] perf c=1 rep=1 prompt_tokens=[15337] max_tokens=1024
+[2026-12-04 09:13:33] perf c=1 rep=1 -> success 1/1 ttft_p95=6226.6ms itl_p95=18.15ms tok_s_total=35.57 kv_max=0.09130434782608698 wait_max=0 free_min=749
+[2026-12-04 09:13:34] perf c=1 rep=2 prompt_tokens=[15339] max_tokens=1024
+[2026-12-04 09:13:58] perf c=1 rep=2 -> success 1/1 ttft_p95=5868.0ms itl_p95=18.11ms tok_s_total=33.63 kv_max=0.08695652173913049 wait_max=0 free_min=749
+[2026-12-04 09:13:59] perf c=1 rep=3 prompt_tokens=[15338] max_tokens=1024
+[2026-12-04 09:14:26] perf c=1 rep=3 -> success 1/1 ttft_p95=5868.6ms itl_p95=18.18ms tok_s_total=36.77 kv_max=0.08695652173913049 wait_max=0 free_min=749
+[2026-12-04 09:14:33] perf c=5 rep=1 prompt_tokens=[15337, 15337, 15337, 15337, 15337] max_tokens=1024
+[2026-12-04 09:15:57] perf c=5 rep=1 -> success 5/5 ttft_p95=28238.5ms itl_p95=88.22ms tok_s_total=33.96 kv_max=0.4 wait_max=4.0 free_min=169
+[2026-12-04 09:16:04] perf c=5 rep=2 prompt_tokens=[15337, 15337, 15337, 15337, 15337] max_tokens=1024
+[2026-12-04 09:17:31] perf c=5 rep=2 -> success 5/5 ttft_p95=28216.52ms itl_p95=88.15ms tok_s_total=35.94 kv_max=0.4 wait_max=4.0 free_min=187
+[2026-12-04 09:17:38] perf c=5 rep=3 prompt_tokens=[15339, 15339, 15339, 15339, 15339] max_tokens=1024
+[2026-12-04 09:19:10] perf c=5 rep=3 -> success 5/5 ttft_p95=28212.8ms itl_p95=87.85ms tok_s_total=33.55 kv_max=0.4 wait_max=4.0 free_min=187

@@ -1,0 +1,586 @@
+{
+  "schema": "stage2-compaction-matrix/v1",
+  "setting": "on16",
+  "repeats": 3,
+  "timestamp": "2026-12-02T18:22:20Z",
+  "command": "C:\\Users\\<user>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe docs\\research\\2026-12-bottleneck\\data\\stage2\\compaction\\run_matrix.py --setting on16 --repeats 3 --out docs\\research\\2026-12-bottleneck\\data\\stage2\\compaction\\matrix_on16.json",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "script_sha256": "94e7adeca55c9ade1f60007999905c55b762598670d21178e86d3de670f5444e",
+  "fixture_sha256": "dceb992c6e800b4719b2fdd69bd835f825710f449e18263d4936f1f76f6e1f1b",
+  "base_url": "http://127.0.0.1:14000",
+  "model": "local-7b",
+  "key_present": true,
+  "config_container": {
+    "HISTORY_COMPACTION_ENABLED": "1",
+    "HISTORY_MAX_MESSAGES": "16",
+    "HISTORY_SUMMARY_CHARS": "240",
+    "module_sha256": "db5835744115892f52f468bd83f3bdf0fae044fc4433bb02c916b893921d83af"
+  },
+  "prefixed_toolcall_multiturn": true,
+  "rounds": [
+    {
+      "repeat": 0,
+      "fixture": {
+        "status": 200,
+        "ttft_ms": 615.0,
+        "total_ms": 669.49,
+        "prompt_tokens": 528,
+        "completion_tokens": 5,
+        "content": "ALPHA-7",
+        "finish_reason": "stop",
+        "error": null,
+        "chunks": 4,
+        "canary_pass": true
+      },
+      "toolcall": [
+        {
+          "status": 200,
+          "ttft_ms": 264.58,
+          "total_ms": 593.65,
+          "prompt_tokens": 772,
+          "completion_tokens": 25,
+          "content": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Seoul\", \"unit\": \"celsius\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 24,
+          "id": "T01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 113.33,
+          "total_ms": 582.99,
+          "prompt_tokens": 779,
+          "completion_tokens": 36,
+          "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"alice@example.com\", \"subject\": \"Meeting\", \"body\": \"See you at 3pm\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 35,
+          "id": "T02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 108.18,
+          "total_ms": 537.29,
+          "prompt_tokens": 764,
+          "completion_tokens": 33,
+          "content": "{\"name\": \"search_products\", \"arguments\": {\"query\": \"wireless mouse\", \"max_price\": 30, \"in_stock\": true}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 32,
+          "id": "T03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 134.01,
+          "total_ms": 920.79,
+          "prompt_tokens": 804,
+          "completion_tokens": 59,
+          "content": "{\"name\": \"schedule_meeting\", \"arguments\": {\"attendees\": [\"bob@x.com\", \"carol@x.com\"], \"start_time\": \"2026-12-02T10:00\", \"duration_minutes\": 45}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 58,
+          "id": "T04",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 118.09,
+          "total_ms": 520.09,
+          "prompt_tokens": 771,
+          "completion_tokens": 31,
+          "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 250, \"from\": \"USD\", \"to\": \"EUR\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 30,
+          "id": "T05",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 115.44,
+          "total_ms": 534.6,
+          "prompt_tokens": 778,
+          "completion_tokens": 32,
+          "content": "{\"name\": \"create_ticket\", \"arguments\": {\"title\": \"Login fails\", \"priority\": \"high\", \"assignee\": \"dev-team\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 31,
+          "id": "T06",
+          "correct": true
+        }
+      ],
+      "multiturn": [
+        {
+          "status": 200,
+          "ttft_ms": 189.34,
+          "total_ms": 272.1,
+          "prompt_tokens": 478,
+          "completion_tokens": 7,
+          "content": "ANSWER: 40",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 60.9,
+          "total_ms": 143.93,
+          "prompt_tokens": 461,
+          "completion_tokens": 7,
+          "content": "cherry, banana, apple",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 60.55,
+          "total_ms": 130.72,
+          "prompt_tokens": 455,
+          "completion_tokens": 6,
+          "content": "x = 11",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 5,
+          "id": "M03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 71.67,
+          "total_ms": 102.86,
+          "prompt_tokens": 459,
+          "completion_tokens": 3,
+          "content": "fifty",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 2,
+          "id": "M04",
+          "correct": true
+        }
+      ],
+      "needle": [
+        {
+          "status": 400,
+          "ttft_ms": null,
+          "total_ms": 108.88,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "content": "",
+          "finish_reason": null,
+          "error": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, your request has 33218 input tokens. Please reduce the length of the input messages. None\\nmodel=local-7b. context_window_fallbacks=None. fallbacks=None.\\n\\nSet 'context_window_fallback' - https://docs.litellm.",
+          "chunks": 0,
+          "id": "N01",
+          "prompt_chars": 227150,
+          "correct": false
+        },
+        {
+          "status": 400,
+          "ttft_ms": null,
+          "total_ms": 114.75,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "content": "",
+          "finish_reason": null,
+          "error": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, your request has 33221 input tokens. Please reduce the length of the input messages. None\\nmodel=local-7b. context_window_fallbacks=None. fallbacks=None.\\n\\nSet 'context_window_fallback' - https://docs.litellm.",
+          "chunks": 0,
+          "id": "N02",
+          "prompt_chars": 227152,
+          "correct": false
+        },
+        {
+          "status": 400,
+          "ttft_ms": null,
+          "total_ms": 120.38,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "content": "",
+          "finish_reason": null,
+          "error": "{\"error\":{\"message\":\"litellm.ContextWindowExceededError: litellm.BadRequestError: ContextWindowExceededError: OpenAIException - This model's maximum context length is 32768 tokens. However, your request has 33218 input tokens. Please reduce the length of the input messages. None\\nmodel=local-7b. context_window_fallbacks=None. fallbacks=None.\\n\\nSet 'context_window_fallback' - https://docs.litellm.",
+          "chunks": 0,
+          "id": "N03",
+          "prompt_chars": 227150,
+          "correct": false
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "fixture": {
+        "status": 200,
+        "ttft_ms": 44.98,
+        "total_ms": 99.01,
+        "prompt_tokens": 528,
+        "completion_tokens": 5,
+        "content": "ALPHA-7",
+        "finish_reason": "stop",
+        "error": null,
+        "chunks": 4,
+        "canary_pass": true
+      },
+      "toolcall": [
+        {
+          "status": 200,
+          "ttft_ms": 57.33,
+          "total_ms": 378.42,
+          "prompt_tokens": 772,
+          "completion_tokens": 25,
+          "content": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Seoul\", \"unit\": \"celsius\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 24,
+          "id": "T01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 41.43,
+          "total_ms": 511.24,
+          "prompt_tokens": 779,
+          "completion_tokens": 36,
+          "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"alice@example.com\", \"subject\": \"Meeting\", \"body\": \"See you at 3pm\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 35,
+          "id": "T02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 41.8,
+          "total_ms": 476.21,
+          "prompt_tokens": 764,
+          "completion_tokens": 33,
+          "content": "{\"name\": \"search_products\", \"arguments\": {\"query\": \"wireless mouse\", \"max_price\": 30, \"in_stock\": true}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 32,
+          "id": "T03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.53,
+          "total_ms": 821.07,
+          "prompt_tokens": 804,
+          "completion_tokens": 59,
+          "content": "{\"name\": \"schedule_meeting\", \"arguments\": {\"attendees\": [\"bob@x.com\", \"carol@x.com\"], \"start_time\": \"2026-12-02T10:00\", \"duration_minutes\": 45}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 58,
+          "id": "T04",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 49.11,
+          "total_ms": 455.27,
+          "prompt_tokens": 771,
+          "completion_tokens": 31,
+          "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 250, \"from\": \"USD\", \"to\": \"EUR\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 30,
+          "id": "T05",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.36,
+          "total_ms": 458.12,
+          "prompt_tokens": 778,
+          "completion_tokens": 32,
+          "content": "{\"name\": \"create_ticket\", \"arguments\": {\"title\": \"Login fails\", \"priority\": \"high\", \"assignee\": \"dev-team\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 31,
+          "id": "T06",
+          "correct": true
+        }
+      ],
+      "multiturn": [
+        {
+          "status": 200,
+          "ttft_ms": 42.4,
+          "total_ms": 126.9,
+          "prompt_tokens": 478,
+          "completion_tokens": 7,
+          "content": "ANSWER: 40",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 70.16,
+          "total_ms": 153.75,
+          "prompt_tokens": 461,
+          "completion_tokens": 7,
+          "content": "cherry, banana, apple",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 48.98,
+          "total_ms": 119.41,
+          "prompt_tokens": 455,
+          "completion_tokens": 6,
+          "content": "x = 11",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 5,
+          "id": "M03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.62,
+          "total_ms": 72.26,
+          "prompt_tokens": 459,
+          "completion_tokens": 3,
+          "content": "fifty",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 2,
+          "id": "M04",
+          "correct": true
+        }
+      ],
+      "needle": []
+    },
+    {
+      "repeat": 2,
+      "fixture": {
+        "status": 200,
+        "ttft_ms": 43.25,
+        "total_ms": 99.22,
+        "prompt_tokens": 528,
+        "completion_tokens": 5,
+        "content": "ALPHA-7",
+        "finish_reason": "stop",
+        "error": null,
+        "chunks": 4,
+        "canary_pass": true
+      },
+      "toolcall": [
+        {
+          "status": 200,
+          "ttft_ms": 42.87,
+          "total_ms": 364.48,
+          "prompt_tokens": 772,
+          "completion_tokens": 25,
+          "content": "{\"name\": \"get_weather\", \"arguments\": {\"city\": \"Seoul\", \"unit\": \"celsius\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 24,
+          "id": "T01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.97,
+          "total_ms": 510.51,
+          "prompt_tokens": 779,
+          "completion_tokens": 36,
+          "content": "{\"name\": \"send_email\", \"arguments\": {\"to\": \"alice@example.com\", \"subject\": \"Meeting\", \"body\": \"See you at 3pm\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 35,
+          "id": "T02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 45.51,
+          "total_ms": 478.61,
+          "prompt_tokens": 764,
+          "completion_tokens": 33,
+          "content": "{\"name\": \"search_products\", \"arguments\": {\"query\": \"wireless mouse\", \"max_price\": 30, \"in_stock\": true}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 32,
+          "id": "T03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 43.1,
+          "total_ms": 831.46,
+          "prompt_tokens": 804,
+          "completion_tokens": 59,
+          "content": "{\"name\": \"schedule_meeting\", \"arguments\": {\"attendees\": [\"bob@x.com\", \"carol@x.com\"], \"start_time\": \"2026-12-02T10:00\", \"duration_minutes\": 45}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 58,
+          "id": "T04",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 54.42,
+          "total_ms": 453.81,
+          "prompt_tokens": 771,
+          "completion_tokens": 31,
+          "content": "{\"name\": \"convert_currency\", \"arguments\": {\"amount\": 250, \"from\": \"USD\", \"to\": \"EUR\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 30,
+          "id": "T05",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.07,
+          "total_ms": 455.8,
+          "prompt_tokens": 778,
+          "completion_tokens": 32,
+          "content": "{\"name\": \"create_ticket\", \"arguments\": {\"title\": \"Login fails\", \"priority\": \"high\", \"assignee\": \"dev-team\"}}",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 31,
+          "id": "T06",
+          "correct": true
+        }
+      ],
+      "multiturn": [
+        {
+          "status": 200,
+          "ttft_ms": 50.82,
+          "total_ms": 132.6,
+          "prompt_tokens": 478,
+          "completion_tokens": 7,
+          "content": "ANSWER: 40",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M01",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 43.2,
+          "total_ms": 127.25,
+          "prompt_tokens": 461,
+          "completion_tokens": 7,
+          "content": "cherry, banana, apple",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 6,
+          "id": "M02",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 42.29,
+          "total_ms": 113.57,
+          "prompt_tokens": 455,
+          "completion_tokens": 6,
+          "content": "x = 11",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 5,
+          "id": "M03",
+          "correct": true
+        },
+        {
+          "status": 200,
+          "ttft_ms": 58.35,
+          "total_ms": 87.5,
+          "prompt_tokens": 459,
+          "completion_tokens": 3,
+          "content": "fifty",
+          "finish_reason": "stop",
+          "error": null,
+          "chunks": 2,
+          "id": "M04",
+          "correct": true
+        }
+      ],
+      "needle": []
+    }
+  ],
+  "aggregate": {
+    "fixture": {
+      "n": 3,
+      "prompt_tokens": [
+        528,
+        528,
+        528
+      ],
+      "prompt_tokens_mean": 528.0,
+      "ttft_ms": [
+        615.0,
+        44.98,
+        43.25
+      ],
+      "ttft_p50_ms": 44.98,
+      "ttft_p95_ms": 615.0,
+      "canary_pass": 3,
+      "canary_total": 3
+    },
+    "toolcall": {
+      "n_samples": 18,
+      "prompt_tokens_mean": 778.0,
+      "ttft_p50_ms": 45.51,
+      "ttft_p95_ms": 264.58,
+      "quality_per_round": [
+        "6/6",
+        "6/6",
+        "6/6"
+      ]
+    },
+    "multiturn": {
+      "n_samples": 12,
+      "prompt_tokens_mean": 463.25,
+      "ttft_p50_ms": 50.82,
+      "ttft_p95_ms": 189.34,
+      "quality_per_round": [
+        "4/4",
+        "4/4",
+        "4/4"
+      ]
+    },
+    "needle": {
+      "status_counts": {
+        "400": 3
+      },
+      "blocked_reason": "needle prompts are ~33k tokens > served max_model_len 32768 (HTTP 400)"
+    },
+    "quality_per_round": [
+      {
+        "repeat": 0,
+        "toolcall": "6/6",
+        "multiturn": "4/4",
+        "measurable": "10/10",
+        "fixture_canary": true
+      },
+      {
+        "repeat": 1,
+        "toolcall": "6/6",
+        "multiturn": "4/4",
+        "measurable": "10/10",
+        "fixture_canary": true
+      },
+      {
+        "repeat": 2,
+        "toolcall": "6/6",
+        "multiturn": "4/4",
+        "measurable": "10/10",
+        "fixture_canary": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+﻿# prod final after b16384 2026-12-04 10:14:00
+## docker ps
+local-llm-vllm | Up 51 seconds (healthy) | vllm/vllm-openai:v0.11.0
+local-llm-litellm | Up 5 hours | ghcr.io/berriai/litellm:main-latest
+local-llm-prometheus | Up 5 hours | prom/prometheus:v3.0.0
+omb | Up 5 hours (healthy) | ghcr.io/milind-soni/openmausbot:latest
+caddy | Up 5 hours | caddy:2
+
+## health 18000
+health=200
+## nvidia-smi
+memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+16311 MiB, 15094 MiB, 957 MiB, 0 %
+
+## iquest containers
+iquest-dl-int4 | Exited (0) 2 hours ago
+iquest-dl-base | Exited (0) 2 hours ago
+

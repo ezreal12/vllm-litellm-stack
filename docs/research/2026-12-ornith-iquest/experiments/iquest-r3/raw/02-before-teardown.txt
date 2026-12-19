@@ -1,0 +1,11 @@
+﻿# before teardown 2026-12-04 10:03:08
+## docker ps
+iquest-r3-vllm | Up 12 minutes (healthy) | vllm/vllm-openai:v0.19.1
+local-llm-litellm | Up 5 hours | ghcr.io/berriai/litellm:main-latest
+local-llm-prometheus | Up 5 hours | prom/prometheus:v3.0.0
+omb | Up 5 hours (healthy) | ghcr.io/milind-soni/openmausbot:latest
+caddy | Up 5 hours | caddy:2
+
+## nvidia-smi
+15867, 184, 0
+

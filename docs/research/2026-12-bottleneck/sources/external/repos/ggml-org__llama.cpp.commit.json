@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "58bd04a058809625c626f84ca2b0158481fa8006",
+    "node_id": "C_kwDOJH_K4NoAKDU4YmQwNGEwNTg4MDk2MjVjNjI2Zjg0Y2EyYjAxNTg0ODFmYTgwMDY",
+    "commit": {
+      "author": {
+        "name": "Max Krasnyansky",
+        "email": "maxk@qti.qualcomm.com",
+        "date": "2026-12-02T06:29:25Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T06:29:25Z"
+      },
+      "message": "hexagon : fix F8_E4M3 INF scale handling in matmul epilogue (#33497)\n\nMove F8_E4M3 HMX-FP16 scaling from weight dequant to the F32 epilogue,\nadd hvx_vec_mul_f32_f32_ieee for pre-v79 to properly handle INF in scales.\nAlso move shared qf32 vector helpers into hvx-base.h.",
+      "tree": {
+        "sha": "30e46b80bfb5b5951ce97d01ff24ecf6c3ce6354",
+        "url": "https://api.github.com/repos/ggml-org/llama.cpp/git/trees/30e46b80bfb5b5951ce97d01ff24ecf6c3ce6354"
+      },
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/git/commits/58bd04a058809625c626f84ca2b0158481fa8006",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD7rFCRC1aQ7uu5UhlAAANN8QAKTYLb0SBSeiUqCUZAbIr5Pi\nMWdBmV7bvCa8gE4kfRW/KdEJsVtnRmRRbCsMK3SDrexAP18HWMwd5DT9teyk7evF\nMAvr/y51XDiyTvyaVNliU7SjlQG/xy7YAvgtnETDnKvX6uLwnzT/nLqJ6SpFKPwn\n+bEqzWbMccMwtD3Z5t8QrcCrqmzM3Imn/hh5bfzGKzaQKItOh4g3T1YCpq5AkHQm\nhOBaZ64MpTzzzJmG1InTKVqy4r/Ol9w+w/U3UIw/pE/ycRCaPQi1kVkFrL15qEyI\nmrrsJJRDl8ILEz2Omb+NCuJTWhwFtOVAnG5s7h+ieH9XiNrqzmTw880bs7mKWkyx\nO9c9jOJBy7Dr/QLMRqQR/9TyNeiwYMQHCjHQQLIkYZkzRgyOqR6EQXv4YBe852P8\n0mIXXKhLWkuDvRehnohFkJK+czGF7YObHwvXacSB8OKuDVpllbjss9wRsUganCDE\nk5AKKSLCbo/z6dNYS2cC1UdfKDm/u81/hqGiomLvVtHEl80wPYggxovcpzExEeMR\nLMF6sXrSSpYpxU9d1yI85yIXrl+CRkIJ7jnknMrZAFy6lDhRp1qSYUSGW5QD5C0S\nAPK3W9TK2L8SivGHAM+GGEQwOUhJsTZYIorJmJY8Vdexnd6C4q+iLUhWzcJO+MQg\nZ8OfcdojDV9P0//aLyjt\n=C+aT\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 30e46b80bfb5b5951ce97d01ff24ecf6c3ce6354\nparent c7a9208f7b8da2056694138db5d9778395a559e0\nauthor Max Krasnyansky <maxk@qti.qualcomm.com> 1796192965 -0800\ncommitter GitHub <noreply@github.com> 1796192965 -0800\n\nhexagon : fix F8_E4M3 INF scale handling in matmul epilogue (#33497)\n\nMove F8_E4M3 HMX-FP16 scaling from weight dequant to the F32 epilogue,\nadd hvx_vec_mul_f32_f32_ieee for pre-v79 to properly handle INF in scales.\nAlso move shared qf32 vector helpers into hvx-base.h.",
+        "verified_at": "2026-12-02T06:29:25Z"
+      }
+    },
+    "url": "https://api.github.com/repos/ggml-org/llama.cpp/commits/58bd04a058809625c626f84ca2b0158481fa8006",
+    "html_url": "https://github.com/ggml-org/llama.cpp/commit/58bd04a058809625c626f84ca2b0158481fa8006",
+    "comments_url": "https://api.github.com/repos/ggml-org/llama.cpp/commits/58bd04a058809625c626f84ca2b0158481fa8006/comments",
+    "author": {
+      "login": "max-krasnyansky",
+      "id": 1380796,
+      "node_id": "MDQ6VXNlcjEzODA3OTY=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1380796?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/max-krasnyansky",
+      "html_url": "https://github.com/max-krasnyansky",
+      "followers_url": "https://api.github.com/users/max-krasnyansky/followers",
+      "following_url": "https://api.github.com/users/max-krasnyansky/following{/other_user}",
+      "gists_url": "https://api.github.com/users/max-krasnyansky/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/max-krasnyansky/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/max-krasnyansky/subscriptions",
+      "organizations_url": "https://api.github.com/users/max-krasnyansky/orgs",
+      "repos_url": "https://api.github.com/users/max-krasnyansky/repos",
+      "events_url": "https://api.github.com/users/max-krasnyansky/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/max-krasnyansky/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c7a9208f7b8da2056694138db5d9778395a559e0",
+        "url": "https://api.github.com/repos/ggml-org/llama.cpp/commits/c7a9208f7b8da2056694138db5d9778395a559e0",
+        "html_url": "https://github.com/ggml-org/llama.cpp/commit/c7a9208f7b8da2056694138db5d9778395a559e0"
+      }
+    ]
+  }
+]

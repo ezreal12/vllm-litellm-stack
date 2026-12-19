@@ -1,0 +1,126 @@
+{
+  "tool": "measure_5stream_v3",
+  "timestamp": "2026-12-03T03:01:51.850442+09:00",
+  "command": "infra\\scripts\\measure_5stream_v3.py --streams 2 --prompt-tokens 512 --repeats 2 --no-cold-reset --out docs\\research\\2026-12-bottleneck\\data\\stage2\\apc\\_smoke.json",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\scripts\\measure_5stream_v3.py",
+  "script_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+  "config": {
+    "base_url": "http://127.0.0.1:14000/v1",
+    "vllm_base_url": "http://127.0.0.1:18000",
+    "model": "local-7b",
+    "streams": 2,
+    "prompt_tokens_nominal": 512,
+    "prompt_prefix_tokens_actual": 503,
+    "max_tokens": 256,
+    "repeats": 2,
+    "cold_reset": false,
+    "timeout_s": 300
+  },
+  "applied_flags": {
+    "changed_engine_flags": [],
+    "prefix_caching": "engine default (enable_prefix_caching not set or changed)",
+    "kv_cache_dtype": "engine default (not changed)",
+    "model": "local-7b",
+    "note": "No serving flags were modified; the cache is cleared only by restarting the vLLM container."
+  },
+  "reset": {
+    "performed": false,
+    "service": "vllm",
+    "container": "local-llm-vllm",
+    "command": "docker compose restart vllm",
+    "duration_s": null,
+    "exit_code": null,
+    "health": "healthy",
+    "error": null
+  },
+  "prewarm": {
+    "ok": true,
+    "attempt": 1,
+    "skipped": false
+  },
+  "runs": [
+    {
+      "streams": 2,
+      "success": 2,
+      "failed": 0,
+      "prompt_tokens_actual": 527,
+      "ttft_ms_p50": 84.7111499751918,
+      "ttft_ms_p95": 93.3094349631574,
+      "itl_ms_p50": 15.269750001607463,
+      "itl_ms_p95": 16.366150026442483,
+      "tok_per_s_stream_max": 62.2247382139049,
+      "tok_per_s_stream_min": 60.83875461749571,
+      "tok_per_s_total": 101.90146667079576,
+      "request_queue_time_p95_s": 10.0,
+      "kv_cache_usage_peak": 0.004352030947775587,
+      "run_index": 0,
+      "repeats": 2,
+      "cold": true,
+      "prompt_prefix_tokens_actual": 503,
+      "ttft_values_ms": [
+        75.15749998856336,
+        94.26479996182024
+      ],
+      "prefix_cache_hits_delta": 1040.0,
+      "prefix_cache_queries_delta": 1113.0,
+      "prefix_cache_hit_ratio": 0.9344115004492363
+    },
+    {
+      "streams": 2,
+      "success": 2,
+      "failed": 0,
+      "prompt_tokens_actual": 528,
+      "ttft_ms_p50": 51.811100012855604,
+      "ttft_ms_p95": 60.46892000886146,
+      "itl_ms_p50": 15.22179995663464,
+      "itl_ms_p95": 16.172989987535402,
+      "tok_per_s_stream_max": 63.37611187293321,
+      "tok_per_s_stream_min": 63.13089267998648,
+      "tok_per_s_total": 109.13904732055987,
+      "request_queue_time_p95_s": 10.0,
+      "kv_cache_usage_peak": 0.004352030947775587,
+      "run_index": 1,
+      "repeats": 2,
+      "cold": false,
+      "prompt_prefix_tokens_actual": 503,
+      "ttft_values_ms": [
+        42.19130001729354,
+        61.430900008417666
+      ],
+      "prefix_cache_hits_delta": 1056.0,
+      "prefix_cache_queries_delta": 1113.0,
+      "prefix_cache_hit_ratio": 0.9487870619946092
+    }
+  ],
+  "aggregate": {
+    "repeats": 2,
+    "streams_total": 4,
+    "success_total": 4,
+    "failed_total": 0,
+    "success_rate": 1.0,
+    "ttft_ms_p95_min": 60.46892000886146,
+    "ttft_ms_p95_max": 93.3094349631574,
+    "itl_ms_p95_min": 16.172989987535402,
+    "itl_ms_p95_max": 16.366150026442483,
+    "request_queue_time_p95_s_max": 10.0,
+    "kv_cache_usage_peak_max": 0.004352030947775587,
+    "tok_per_s_total_min": 101.90146667079576,
+    "tok_per_s_total_max": 109.13904732055987,
+    "cold_ttft_ms_p95": 93.3094349631574,
+    "warm_ttft_ms_p95": 60.46892000886146,
+    "ttft_improvement_pct": 35.19527791296003,
+    "warm_prefix_cache_hits_delta": 1056.0,
+    "warm_prefix_cache_queries_delta": 1113.0,
+    "warm_prefix_cache_hit_ratio": 0.9487870619946092,
+    "thresholds": {
+      "target_size": 16384,
+      "improvement_pct_required": 7.0,
+      "warm_ttft_p95_abs_ms": 20000.0,
+      "is_threshold_size": false
+    },
+    "pass_7pct": true,
+    "pass_hits": true,
+    "pass_16k_absolute": false
+  }
+}

@@ -1,0 +1,87 @@
+# blocked evidence — G09/G10/G11 (run_inst_af82cb368efc40538611_70, w4b)
+
+수집: 2026-12-08 KST. docker/sh 추가 실행 금지 지시(#296) 이후에는 기존 preflight/volume 목록 로그를 읽기만 했다.
+
+## 1. 로컬 이미지 (docker images, this turn)
+
+```
+vllm/vllm-openai:v0.19.1
+vllm/vllm-openai:v0.11.0
+```
+
+vLLM v0.20.2, sglang v0.5.9 이미지 없음.
+
+## 2. pull 시도 원문 (환경 blocker)
+
+`.opencode/state/ornith15-iquest/logs/pull-vllm-v0.20.2.log`:
+
+```
+error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`
+```
+
+`.opencode/state/ornith15-iquest/logs/pull-sglang-v0.5.9.log`:
+
+```
+error getting credentials - err: exit status 1, out: `A specified logon session does not exist. It may already have been terminated.`
+```
+
+## 3. 자산 부재 (docker logs probe-assets, this turn)
+
+```
+== DFlash
+== dflash
+== NVFP4
+== nvfp4
+== GGUF
+== gguf
+== Ornith
+/orn/hub/.locks/models--ornith-ai--Ornith-1.5-9B
+/orn/hub/models--ornith-ai--Ornith-1.5-9B
+/ornith
+/ornith/hub/models--ornith-ai--Ornith-1.0-9B
+/ornith/Ornith-1.0-9B
+/ornith/Ornith-1.0-9B/assets/ornith_logo.png
+/ornith/Ornith-1.0-9B/assets/ornith_9b_eval.png
+```
+
+→ DFlash/draft, NVFP4, GGUF 자산 0개. Ornith 디렉터리만 존재.
+
+## 4. Ornith-1.5-9B 볼륨 내용 (docker logs probe-files, this turn)
+
+```
+-- gguf --
+-- ornith files --
+total 28
+... chat_template.jinja -> ../../blobs/f8cbff56...
+... config.json -> ../../blobs/091d2e78...
+... merges.txt -> ../../blobs/a494e019...
+... model-00001-of-00004.safetensors -> ../../blobs/7cf17ccb...
+... model-00002-of-00004.safetensors -> ../../blobs/d78128c4...
+... model-00003-of-00004.safetensors -> ../../blobs/5503caeb...
+... model-00004-of-00004.safetensors -> ../../blobs/d3faa4ac...
+... model.safetensors.index.json
+... preprocessor_config.json / processor_config.json
+... tokenizer.json / tokenizer_config.json
+... video_preprocessor_config.json / vocab.json
+```
+
+→ BF16 safetensors 4샤드 + tokenizer/template만. GGUF·NVFP4·draft 없음.
+
+## 5. 볼륨 목록 (docker logs probe-vols, this turn)
+
+```
+== /orn
+/orn/hub/models--ornith-ai--Ornith-1.5-9B
+== /ornith
+/ornith/hub/models--ornith-ai--Ornith-1.0-9B
+/ornith/Ornith-1.0-9B
+== /iquest
+/iquest/IQuest-Coder-V1-14B-Instruct-int4
+/iquest/IQuest-Coder-V1-14B-Instruct
+...
+```
+
+## 6. 결론
+
+- G09(GGUF), G10(NVFP4), G11(DFlash draft): 필요한 자산이 로컬에 없고 신규 이미지 pull은 credential 오류로 불가 → **blocked 확정**.
+- 실험 컨테이너 기동 0회. A안 위반 0회. 프로덕션 `local-llm-vllm` healthy 유지.

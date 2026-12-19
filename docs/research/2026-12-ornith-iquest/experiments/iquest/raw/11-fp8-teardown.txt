@@ -1,0 +1,18 @@
+===FP8_FAIL_TEARDOWN 2026-12-04  8:12:40.86=== 
+--nvidia before rm-- 
+253 MiB, 15798 MiB
+--compose down-- 
+ Container iquest-exp-vllm Stopping 
+ Container iquest-exp-vllm Stopped 
+ Container iquest-exp-vllm Removing 
+ Container iquest-exp-vllm Removed 
+ Network iquest-exp_default Removing 
+ Network iquest-exp_default Removed 
+--docker ps vllm-- 
+iquest-dl-base Exited (0) 7 minutes ago
+local-llm-vllm-phi4mini Exited (0) 27 hours ago
+local-llm-vllm-qwen3-4b Exited (0) 27 hours ago
+local-llm-vllm Exited (0) 17 minutes ago
+local-llm-vllm-coder3b Exited (0) 28 hours ago
+--nvidia after rm-- 
+253 MiB, 15798 MiB

@@ -1,0 +1,21 @@
+{
+  "label": "qwen3_4b_after_5x15k",
+  "immediate": {
+    "timestamp": "2026-12-03T05:07:34+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15675,
+    "memory_free_mib": 376,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 49,
+    "power_draw_w": 97.76
+  },
+  "after_10s": {
+    "timestamp": "2026-12-03T05:07:44+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15675,
+    "memory_free_mib": 376,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 41,
+    "power_draw_w": 16.03
+  }
+}

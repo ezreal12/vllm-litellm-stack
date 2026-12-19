@@ -1,0 +1,11 @@
+===PREFLIGHT 2026-12-04  7:54:45.61=== 
+--docker-ps-- 
+local-llm-vllm | vllm/vllm-openai:v0.11.0 | Up 13 minutes (healthy) | 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+local-llm-litellm | ghcr.io/berriai/litellm:main-latest | Up 2 hours | 0.0.0.0:14000->4000/tcp, [::]:14000->4000/tcp
+local-llm-prometheus | prom/prometheus:v3.0.0 | Up 2 hours | 0.0.0.0:19090->9090/tcp, [::]:19090->9090/tcp
+omb | ghcr.io/milind-soni/openmausbot:latest | Up 2 hours (healthy) | 
+caddy | caddy:2 | Up 2 hours | 0.0.0.0:8799->8799/tcp, [::]:8799->8799/tcp
+--nvidia-before-prod-stop-- 
+2026/12/04 07:54:45.772, NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 15473 MiB, 578 MiB, 0 %, 30
+--prod-health-18000-- 
+http_18000_health=200

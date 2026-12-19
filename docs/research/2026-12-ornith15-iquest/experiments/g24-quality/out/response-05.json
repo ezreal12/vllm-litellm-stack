@@ -1,0 +1,29 @@
+{
+  "index": 5,
+  "id": "py_retry",
+  "prompt_chars": 143,
+  "text": "```python\nimport time\nfrom functools import wraps\n\ndef retry(times=3, delay=0.5):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            last_error = None\n            for attempt in range(times):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    last_error = e\n                    if attempt < times - 1:\n                        time.sleep(delay)\n            raise last_error\n        return wrapper\n    return decorator\n``` \n\nThis decorator:\n- Retries the function up to `times` attempts\n- Waits `delay` seconds between retries\n- Catches any `Exception`\n- Re-raises the last caught exception if all retries fail\n- Preserves the original function's metadata using `@wraps` \n\nUsage:\n```python\n@retry(times=3, delay=0.5)\ndef unstable_function():\n    # ...\n``` \n\nThe decorator will retry up to 3 times with 0.5 second delays between attempts, then raise the last error if all attempts fail. \n\n```python\nimport time\nfrom functools import wraps\n\ndef retry(times=3, delay=0.5):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            last_error = None\n            for attempt in range(times):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    last_error = e\n                    if attempt < times - 1:\n                        time.sleep(delay)\n            raise last_error\n        return wrapper\n    return decorator\n``` \n\nThis decorator:\n- Retries the function up to `times` attempts\n- Waits `delay` seconds between retries\n- Catches any `Exception`\n- Re-raises the last caught exception if all retries fail\n- Preserves the original function's metadata using `@wraps`\n\nUsage:\n```python\n@retry(times=3, delay=0.5)\ndef unstable_function():\n    # ...\n```\n\nThe decorator will retry up to 3 times with 0.5 second delays between attempts, then raise the last error if all attempts fail. \n\n```python\nimport time\nfrom functools import wraps\n\ndef retry(times=3, delay=0.5):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            last_error = None\n            for attempt in range(times):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n   ",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 68,
+    "total_tokens": 1092,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20731.1,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": false,
+    "no_line_repeated_10x": true,
+    "finish_reason_recorded": true
+  },
+  "pass": false,
+  "details": {
+    "chars": 2365,
+    "code_fences": 9,
+    "max_line_repeat": 5
+  }
+}

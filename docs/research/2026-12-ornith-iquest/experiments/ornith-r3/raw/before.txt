@@ -1,0 +1,39 @@
+﻿=== BEFORE 2026-12-04 08:59:42 ===
+--- docker ps (vllm only) ---
+
+local-llm-vllm | vllm/vllm-openai:v0.11.0 | Up 30 minutes (healthy) | 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp
+
+
+--- nvidia-smi memory/process ---
+2026/12/04 08:59:42.263, 16311 MiB, 15105 MiB, 946 MiB
+1928, C:\Windows\System32\dwm.exe, [N/A]
+13864, C:\Program Files\TeamViewer\TeamViewer.exe, [N/A]
+14772, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\CrossDeviceResume.exe, [N/A]
+14444, C:\Windows\explorer.exe, [N/A]
+17536, C:\Windows\SystemApps\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\StartMenuExperienceHost.exe, [N/A]
+17512, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\SearchHost.exe, [N/A]
+18336, C:\Program Files\Google\Chrome\Application\chrome.exe, [N/A]
+14352, C:\Program Files\Okta\Okta Verify\OktaVerify.exe, [N/A]
+20840, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe, [N/A]
+4, [Insufficient Permissions], [N/A]
+21264, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe, [N/A]
+22960, C:\Windows\SystemApps\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\TextInputHost.exe, [N/A]
+24196, C:\Program Files (x86)\Microsoft\EdgeWebView\Application\158.0.4370.45\msedgewebview2.exe, [N/A]
+11628, C:\Program Files\Google\Chrome\Application\chrome.exe, [N/A]
+4236, C:\Windows\System32\ApplicationFrameHost.exe, [N/A]
+7116, C:\Windows\ImmersiveControlPanel\SystemSettings.exe, [N/A]
+25740, C:\Program Files\WindowsApps\Microsoft.WindowsNotepad_11.2609.11.0_x64__8wekyb3d8bbwe\Notepad\Notepad.exe, [N/A]
+34260, C:\Windows\SystemApps\Microsoft.LockApp_cw5n1h2txyewy\LockApp.exe, [N/A]
+39176, C:\Windows\SystemApps\ShellExperienceHost_cw5n1h2txyewy\ShellExperienceHost.exe, [N/A]
+37364, C:\Windows\System32\ShellHost.exe, [N/A]
+7836, C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.25.3131.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe, [N/A]
+38512, C:\Windows\System32\LogonUI.exe, [N/A]
+38936, C:\Program Files\Docker\Docker\frontend\Docker Desktop.exe, [N/A]
+--- STOP PRODUCTION ---
+local-llm-vllm
+=== AFTER STOP 2026-12-04 09:00:03 ===
+local-llm-litellm | Up 3 hours
+local-llm-prometheus | Up 3 hours
+omb | Up 3 hours (healthy)
+caddy | Up 3 hours
+2026/12/04 09:00:03.321, 16311 MiB, 298 MiB, 15753 MiB

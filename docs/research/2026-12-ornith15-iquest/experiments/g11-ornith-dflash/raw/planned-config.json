@@ -1,0 +1,22 @@
+{
+  "status": "PLANNED_NOT_RUN",
+  "task": "w4b",
+  "run": "run_inst_af82cb368efc40538611_70",
+  "experiment": "G11-ornith-dflash",
+  "reason_not_run": "DFlash draft asset absent; v0.20.2 image unavailable (credential error)",
+  "target_asset": "Ornith-1.5-9B BF16 -> bitsandbytes NF4",
+  "draft_asset_expected": "DFlash draft (~2.41 GiB)",
+  "engine_planned": "vllm/vllm-openai:v0.20.2 speculative",
+  "served_model_name": "ornith15",
+  "max_model_len": 16384,
+  "max_num_seqs": 5,
+  "max_num_batched_tokens": 8192,
+  "gpu_memory_utilization": 0.90,
+  "kv_cache_dtype": "fp8",
+  "enable_prefix_caching": true,
+  "tool_call_parser": "qwen3_xml",
+  "reasoning_parser": "qwen3",
+  "port": "127.0.0.1:18011",
+  "reps_planned": 1,
+  "source": "docs/research/2026-12-ornith15-iquest/matrix.md (row G12, renumbered G11 by task)"
+}

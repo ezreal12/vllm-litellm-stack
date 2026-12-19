@@ -1,0 +1,29 @@
+{
+  "index": 7,
+  "id": "js_debounce",
+  "prompt_chars": 67,
+  "text": "```javascript\nfunction debounce(fn, wait) {\n  let timeout;\n  return function(...args) {\n    const context = this;\n    clearTimeout(timeout);\n    timeout = setTimeout(() => {\n      fn.apply(context, args);\n    }, wait);\n  };\n}\n``` \n\nThis debounce function:\n- Takes a function `fn` and a delay `wait` in milliseconds\n- Returns a new debounced function that delays execution until `wait` ms after the last call\n- Clears any pending timeout on each new call\n- Executes the original function with the correct `this` context and arguments \n\nUsage example:\n```javascript\nconst debouncedLog = debounce(console.log, 300);\n\n// Only executes after 300ms of inactivity\ndebouncedLog('Hello');\ndebouncedLog('World'); // This will overwrite the previous call\n``` \n\nThe debounced function will only execute after 300ms of no new calls, preventing excessive function execution during rapid calls. \n\nThe debounce function is useful for scenarios like:\n- Search input handling\n- Window resize event handling\n- Form validation\n- API requests \n\nThe implementation uses `setTimeout` and `clearTimeout` to manage the delay, and `apply` to preserve the original function's context and arguments. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. \n\nThe debounce function is a versatile utility that can be used in various scenarios, from handling user input to optimizing API calls. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a period of inactivity has passed makes it an essential tool in modern web development. \n\nThe debounce function is a powerful tool for optimizing performance in JavaScript applications, especially when dealing with events that fire frequently. Its ability to delay function execution until a",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 48,
+    "total_tokens": 1072,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20693.6,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": true,
+    "no_line_repeated_10x": false,
+    "finish_reason_recorded": true
+  },
+  "pass": false,
+  "details": {
+    "chars": 4991,
+    "code_fences": 4,
+    "max_line_repeat": 11
+  }
+}

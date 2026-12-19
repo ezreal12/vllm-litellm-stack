@@ -1,0 +1,26 @@
+ID9 — vLLM v0.11.0 image help: KV-offloading flag check
+Image: vllm/vllm-openai:v0.11.0
+Date: 2026-12-03 (host clock)
+
+Attempt A (no GPU attached):
+  command: docker run --rm vllm/vllm-openai:v0.11.0 --help
+  result: exit before printing usage; full traceback in id9_vllm_help.txt
+  exact error tail:
+    RuntimeError: Failed to infer device type, please set the environment variable `VLLM_LOGGING_LEVEL=DEBUG` to turn on verbose logging to help debug the issue.
+  cause: image entrypoint builds the arg parser via vLLM config, which needs a CUDA device.
+
+Attempt B (GPU attached):
+  command: docker run --rm=true --gpus all vllm/vllm-openai:v0.11.0 --help
+  filter:  rg -i "offload|kv-cache-dtype|kv-transfer"
+  exact matched lines (verbatim):
+                     [--kv-cache-dtype {auto,bfloat16,fp8,fp8_e4m3,fp8_e5m2,fp8_inc}]
+                     [--cpu-offload-gb CPU_OFFLOAD_GB]
+                     [--kv-transfer-config KV_TRANSFER_CONFIG]
+
+Absence record:
+  - "--kv-offloading-size": NOT present in the 0.11.0 --help output.
+  - "OffloadingConnector": NOT present in the 0.11.0 --help output.
+  - "kv-offloading": NOT present; the only "offload" hit is --cpu-offload-gb (weight offload, not KV offload).
+  - KV KV-transfer connector is exposed only via --kv-transfer-config KV_TRANSFER_CONFIG (generic connector config, not a "turn on KV offload" flag).
+
+Conclusion for ID9: no native flag that boots KV offloading by config alone. BLOCKED per task instruction; no boot/TTFT measurement performed. The full unfiltered help usage block was read from the tool output (see run log stored in this task's transcript); it lists CacheConfig options only as shown above.

@@ -1,0 +1,6 @@
+prefix: target=15350 recorded=15350
+rep 1/2 mode=shared cold: success=5/5 ttft_p95=24223.48 itl_p95=28.71 tok/s=35.63 prefill=1211.46 kv=0.1884 wait=0 preempt=0 free=27
+rep 2/2 mode=shared warm: success=5/5 ttft_p95=728.32 itl_p95=29.03 tok/s=74.75 prefill=98882.17 kv=0.1882 wait=0 preempt=0 free=28
+
+aggregate: success=10/10 ttft_p95=728.32..24223.48 itl_p95=28.71..29.03 prefill=1211.46..98882.17 kv=0.1884 free=27 d01_all=False
+artifacts: {"json": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g12-batch-util\\metrics\\g12-iquest-b8192-u090.json", "requests_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g12-batch-util\\metrics\\g12-iquest-b8192-u090-requests.csv", "summary_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g12-batch-util\\metrics\\g12-iquest-b8192-u090-summary.csv", "stream_jsonl": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g12-batch-util\\metrics\\g12-iquest-b8192-u090-stream.jsonl", "nvidia_smi_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g12-batch-util\\metrics\\nvidia-smi.csv"}

@@ -1,0 +1,2 @@
+timestamp_utc,index,name,memory_total_mib,memory_used_mib,memory_free_mib,utilization_gpu_pct,temperature_gpu_c,power_draw_w,clocks_sm_mhz,throttle_reasons
+2026-12-08T02:05:56Z,0,NVIDIA GeForce RTX 5060 Ti,16311,14992,1319,0,31,14,,

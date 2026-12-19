@@ -1,0 +1,266 @@
+{
+  "schema": "stage2-id7-phi4mini-summary/v1",
+  "task": "w5c · wave 7 · Stage 2 ID7 M3",
+  "run": "run_inst_af82cb368efc40538611_64",
+  "captured_at": "2026-12-03T05:35:20+0900",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_total_mib": 16311,
+    "memory_free_mib": 552,
+    "memory_used_mib": 15499,
+    "driver_version": "610.88",
+    "compute_cap": "12.0"
+  },
+  "image": {
+    "tag": "vllm/vllm-openai:v0.11.0",
+    "id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c"
+  },
+  "container": {
+    "name": "local-llm-vllm-phi4mini",
+    "port_host": 18002,
+    "state_after_restore": "stopped (logs preserved)",
+    "removed": false
+  },
+  "license": {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "license": "MIT",
+    "commercial_use": true,
+    "sources": [
+      "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/README.md (fetched 2026-12-03)",
+      "docs/research/2026-12-bottleneck/sources/models/S03-phi-4-mini-instruct.md:16-17",
+      "docs/research/2026-12-bottleneck/D-models.md"
+    ],
+    "verbatim": "license: mit / The model is licensed under the MIT license."
+  },
+  "boot": {
+    "schema": "stage2-id7-phi4mini-boot/v1",
+    "container": "local-llm-vllm-phi4mini",
+    "image": "vllm/vllm-openai:v0.11.0",
+    "image_id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c",
+    "captured_at": "2026-12-03T05:26:56+0900",
+    "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+    "model": "microsoft/Phi-4-mini-instruct",
+    "served_model_name": "local-phi4-mini",
+    "max_model_len": 32768,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 2048,
+    "gpu_memory_utilization": 0.9,
+    "gpu_memory_utilization_note": "set in the override; equals the vLLM default so it may not be in non-default args",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": "True",
+    "enable_auto_tool_choice": true,
+    "tool_call_parser": "phi4_mini_json",
+    "chat_template": "/templates/tool_chat_template_phi4_mini.jinja",
+    "structured_outputs_backend": "xgrammar",
+    "available_kv_cache_memory": 6.96,
+    "gpu_kv_cache_tokens": 57024,
+    "max_concurrency_32k": 1.74,
+    "model_loading_gib": 7.1694,
+    "weight_download_s": 128.459111,
+    "engine_init_s": 57.56,
+    "api_key_redacted": true,
+    "non_default_args_redacted": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-02 12:22:58 [utils.py:233] non-default args: {'host': '0.0.0.0', 'api_key': ['***'], 'chat_template': '/templates/tool_chat_template_phi4_mini.jinja', 'enable_auto_tool_choice': True, 'tool_call_parser': 'phi4_mini_json', 'model': 'microsoft/Phi-4-mini-instruct', 'max_model_len': 32768, 'served_model_name': ['local-phi4-mini'], 'max_num_batched_tokens': 2048, 'max_num_seqs': 1, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='')}",
+    "harness": {
+      "measure_5stream_v3_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+      "override_sha256": "f8d115da762bfb1f43209888b6485b20ebec83be5e3a4209d8d8abc79035cfe8",
+      "probe_sha256": "cb5c4b4211cb6d82f0bab25b330450c560d846648c9de9ac41ae17204bd6652c",
+      "chat_template_sha256": "525d85a4beb6f5252d22cb06677c54d1a90b44340bd361863c4be87bc07bb4a7"
+    }
+  },
+  "parser": {
+    "name": "phi4_mini_json",
+    "evidence": "vllm/vllm-openai:v0.11.0 tool_parsers/phi4mini_tool_parser.py:23 registers it; line 53 regex functools\\[(.*?)\\]",
+    "chat_template": "tool_chat_template_phi4_mini.jinja (vLLM examples, v0.11.0)",
+    "why_not_hermes": "default HF Phi-4-mini chat_template only wraps tools in <|tool|>...</|tool|>; hermes expects <tool_call>...</tool_call>. The dedicated phi4_mini_json parser reads functools[...] which the vLLM phi4-mini example template instructs."
+  },
+  "measurements": {
+    "phi4mini_8k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 8171,
+      "prompt_tokens_actual_max": 8174,
+      "ttft_ms_values": [
+        1605.76,
+        88.86,
+        83.64,
+        82.54,
+        80.1
+      ],
+      "ttft_ms_p50": 83.64,
+      "ttft_ms_p95": 1302.38,
+      "cold_ttft_ms": 1605.76,
+      "warm_ttft_ms_p50": 83.09,
+      "warm_ttft_ms_p95": 88.08,
+      "itl_ms_p95_max": 29.45,
+      "tok_per_s_total_min": 28.59,
+      "tok_per_s_total_max": 34.47,
+      "kv_cache_usage_peak_max": 0.1482,
+      "prefix_cache_hit_ratio_warm": 0.9970979074385214
+    },
+    "phi4mini_15k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15301,
+      "prompt_tokens_actual_max": 15304,
+      "ttft_ms_values": [
+        3541.76,
+        100.92,
+        107.52,
+        104.36,
+        83.39
+      ],
+      "ttft_ms_p50": 104.36,
+      "ttft_ms_p95": 2854.91,
+      "cold_ttft_ms": 3541.76,
+      "warm_ttft_ms_p50": 102.64,
+      "warm_ttft_ms_p95": 107.04,
+      "itl_ms_p95_max": 36.74,
+      "tok_per_s_total_min": 20.12,
+      "tok_per_s_total_max": 27.6,
+      "kv_cache_usage_peak_max": 0.2719,
+      "prefix_cache_hit_ratio_warm": 0.9978286777790476
+    },
+    "phi4mini_5x15k_seqs1": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15302,
+      "prompt_tokens_actual_max": 15302,
+      "ttft_ms_values": [
+        18614.52,
+        9371.48,
+        37077.26,
+        109.39,
+        27836.65
+      ],
+      "ttft_ms_p50": 18614.52,
+      "ttft_ms_p95": 35229.14,
+      "cold_ttft_ms": 18614.52,
+      "warm_ttft_ms_p50": null,
+      "warm_ttft_ms_p95": null,
+      "itl_ms_p95_max": 36.72,
+      "tok_per_s_total_min": 27.64,
+      "tok_per_s_total_max": 27.64,
+      "kv_cache_usage_peak_max": 0.2721,
+      "prefix_cache_hit_ratio_warm": null
+    },
+    "baseline7b_15k_apc_on": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15301,
+      "prompt_tokens_actual_max": 15307,
+      "ttft_ms_values": [
+        5796.01,
+        88.3,
+        94.72,
+        73.07,
+        82.88
+      ],
+      "ttft_ms_p50": 88.3,
+      "ttft_ms_p95": 4655.75,
+      "cold_ttft_ms": 5796.01,
+      "warm_ttft_ms_p50": 85.59,
+      "warm_ttft_ms_p95": 93.76,
+      "itl_ms_p95_max": 17.87,
+      "tok_per_s_total_min": 17.17,
+      "tok_per_s_total_max": 57.2,
+      "kv_cache_usage_peak_max": 0.0941,
+      "prefix_cache_hit_ratio_warm": 0.9975381103774354
+    }
+  },
+  "tool_calls": {
+    "probe": "probe_native_phi4mini.py",
+    "model": "local-phi4-mini",
+    "models_status": 200,
+    "chat_status": 200,
+    "native_tool_calls_max": 1,
+    "variants": [
+      {
+        "label": "auto",
+        "status": 200,
+        "tool_calls": 1,
+        "names": [
+          "get_weather"
+        ],
+        "finish_reason": "tool_calls"
+      },
+      {
+        "label": "required",
+        "status": 200,
+        "tool_calls": 1,
+        "names": [
+          "get_weather"
+        ],
+        "finish_reason": "stop"
+      }
+    ],
+    "native_ok": true
+  },
+  "five_x_15k_feasibility": {
+    "measured_run": "phi4mini_5x15k.json (max-num-seqs=1, so requests serialized)",
+    "success": "5/5",
+    "ttft_ms_p95_measured": 35229.14,
+    "kv_peak_measured_pct": 0.2721,
+    "free_after_load_mib": 368,
+    "vllm_reported_max_concurrency_32k": 1.74,
+    "implied_max_concurrency_15k": 3.72,
+    "kv_arithmetic": {
+      "kv_per_token_kib": 128,
+      "kv_per_token_kib_from_boot": 127.98,
+      "five_by_15307_tokens_gib": 9.343,
+      "weights_gib": 7.1694,
+      "total_gib": 16.512,
+      "budget_gib": 14.336,
+      "fits": false
+    },
+    "note": "5 concurrent requests completed 5/5, but max-num-seqs=1 serialized them. KV arithmetic and the engine's 1.74x@32k concurrency statement (~3.7x@15k) show 5 simultaneous sequences do not fit the 0.90 budget."
+  },
+  "baseline_comparison": {
+    "canon_l04": {
+      "prompt_tokens": 16039,
+      "ttft_ms": 6354,
+      "source": "docs/CANON.md:39 (L-04, warm single, nonce cache avoidance)"
+    },
+    "direct_7b_15k_this_run": {
+      "prompt_tokens": 15301,
+      "cold_ttft_ms": 5796.01,
+      "warm_ttft_ms_p50": 85.59,
+      "warm_ttft_ms_p95": 93.76,
+      "apc_on": true
+    },
+    "phi4mini_15k_cold_ttft_ms": 3541.76,
+    "ratio_7b_cold_over_phi4mini": 1.636,
+    "ratio_canon_over_phi4mini": 1.794
+  },
+  "restore": {
+    "compose_ps": "compose_ps_final.log",
+    "phase2_check": "phase2_check_final.log",
+    "phase2_result": "OK (10 pass, 0 fail, 0 skip)",
+    "vllm_health": "healthy",
+    "vllm_health_wait_s": 40.8
+  },
+  "unmeasured": [
+    "5x15k with max-num-seqs=5 (only seqs=1 serialized run measured)",
+    "output p95 1,024 tokens (all runs used max_tokens=256)",
+    "5x32k, fp8 KV, TP=2, production model replacement (out of scope, not decided)"
+  ],
+  "security": {
+    "infra_env_printed": false,
+    "api_key_written": false,
+    "boot_log_key_redacted": true,
+    "note": "vLLM v0.11.0 prints --api-key in its non-default args line; captured logs are redacted."
+  },
+  "file_sha256": {
+    "boot_facts.json": "186ef61dcb9294084f98e11294e722eb6ab7aa5396f439dbc15af1820b4b1dd9",
+    "free_after_5x15k.json": "3dad51c27eb16215662ddcc1da3dac6d762000cabf88ef8dda6f6214936071d8",
+    "phi4mini_15k.json": "0bc586b0363e438e432725ca4230524963397800e1a8f8bf2fc7c07f8a2c7c3d",
+    "phi4mini_5x15k.json": "418a7be19a6d7723b1662d8952c152635b4cd5ea9f2fd7249462e1756afb63ba",
+    "phi4mini_8k.json": "44d788c8fd8e1360955f7ed0bc84a910dddf8125c28c66b173053fecd35f48c1",
+    "tool_calls_probe.json": "8e6b6ff0092a35819dc185a5e91179dbcec37d392686eb8e4faa584f67672698"
+  }
+}

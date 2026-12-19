@@ -1,0 +1,21 @@
+{
+  "status": "PLANNED_NOT_RUN",
+  "task": "w4b",
+  "run": "run_inst_af82cb368efc40538611_70",
+  "experiment": "G10-ornith-nvfp4",
+  "reason_not_run": "NVFP4 checkpoint absent; v0.20.2 image unavailable (credential error); local 0.19.1 modelopt support unverified",
+  "model_asset_expected": "Ornith-1.5-9B NVFP4 (modelopt)",
+  "engine_planned": "vllm/vllm-openai:v0.20.2",
+  "served_model_name": "ornith15",
+  "max_model_len": 16384,
+  "max_num_seqs": 5,
+  "max_num_batched_tokens": 8192,
+  "gpu_memory_utilization": 0.90,
+  "kv_cache_dtype": "fp8",
+  "enable_prefix_caching": true,
+  "tool_call_parser": "qwen3_xml",
+  "reasoning_parser": "qwen3",
+  "port": "127.0.0.1:18011",
+  "reps_planned": 3,
+  "source": "docs/research/2026-12-ornith15-iquest/matrix.md (G01/G02 family, renumbered G10 by task)"
+}

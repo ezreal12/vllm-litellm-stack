@@ -1,0 +1,89 @@
+# Temporary compose override for Stage 2 ID7 M2: Qwen/Qwen3-4B.
+#
+# Adds a SEPARATE vLLM container (service `vllm-qwen3-4b`) next to the base
+# stack. The main `vllm` service is stopped before this one starts so only one
+# process owns the GPU, and the base stack is restored afterwards.
+#
+# Applied on top of infra/docker-compose.yml:
+#   docker compose -f infra/docker-compose.yml -f <this file> up -d vllm-qwen3-4b
+#
+# Why an override instead of editing infra/.env:
+#   * infra/.env is read-only for this task (never opened or printed here).
+#   * The first -f fixes the compose project dir to infra/, so ${VLLM_API_KEY}
+#     interpolates from infra/.env inside Docker Compose and the named volume
+#     `infra_vllm-models` (the one the main stack uses) is referenced explicitly.
+#   * Only a new service is added; the base services are not modified.
+#
+# Fixed for ID7 (do not change during the run):
+#   model Qwen/Qwen3-4B, max-model-len 32768, max-num-seqs 1 (smallest),
+#   max-num-batched-tokens 2048, gpu-memory-utilization 0.90, 16-bit KV
+#   (no --kv-cache-dtype override => engine default auto = bf16),
+#   native tool calling. Prefix caching is LEFT ON (engine default) because the
+#   directive asks for cold/warm TTFT; run 0 is prefix-cold, runs 1.. are warm.
+#
+# Tool parser: `hermes`. Evidence: the Qwen3-4B HF chat_template emits
+#   <tool_call>\n{"name": <function-name>, "arguments": <args-json-object>}\n</tool_call>
+# which is the Hermes format. vLLM 0.11.0 also ships `qwen3_xml` (parses
+# <tool_call><function=...><parameter=...> XML) and `qwen3_coder`; neither
+# matches Qwen3-4B's template, so `hermes` is correct for this model.
+services:
+  vllm-qwen3-4b:
+    image: vllm/vllm-openai:v0.11.0
+    container_name: local-llm-vllm-qwen3-4b
+    restart: "no"
+    ports:
+      - "18001:8000"
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY}
+      HF_HOME: /root/.cache/huggingface
+    command:
+      - "--model"
+      - "Qwen/Qwen3-4B"
+      - "--served-model-name"
+      - "local-qwen3-4b"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "1"
+      - "--max-num-batched-tokens"
+      - "2048"
+      - "--gpu-memory-utilization"
+      - "0.90"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--api-key"
+      - "${VLLM_API_KEY}"
+      - "--structured-outputs-config"
+      - '{"backend":"xgrammar"}'
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "hermes"
+    volumes:
+      - vllm-models:/root/.cache/huggingface
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - >-
+          python3 -c "import os,urllib.request as u;
+          k=os.environ.get('VLLM_API_KEY') or '';
+          r=u.Request('http://127.0.0.1:8000/health',headers={'Authorization':'Bearer '+k} if k else {});
+          u.urlopen(r,timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

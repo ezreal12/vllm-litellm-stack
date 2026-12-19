@@ -1,0 +1,29 @@
+{
+  "index": 8,
+  "id": "ts_interface",
+  "prompt_chars": 181,
+  "text": "```typescript\ninterface ApiResult<T> {\n  ok: boolean;\n  data?: T;\n  error?: string;\n}\n\nasync function fetchJson<T>(url: string): Promise<ApiResult<T>> {\n  const response = await fetch(url);\n  \n  if (!response.ok) {\n    return {\n      ok: false,\n      error: `HTTP error! status: ${response.status}`\n    };\n  }\n  \n  try {\n    const data = await response.json();\n    return {\n      ok: true,\n      data\n    };\n  } catch (error) {\n    return {\n      ok: false,\n      error: error instanceof Error ? error.message : 'Failed to parse JSON'\n    };\n  }\n}\n``` \n\nThis implementation:\n- Defines the `ApiResult<T>` interface with `ok`, `data?`, and `error?` properties\n- Creates an async function that fetches JSON from a URL\n- Returns an `ApiResult<T>` with appropriate values based on the fetch result\n- Handles both HTTP errors and JSON parsing errors gracefully \n\nYou can use it like:\n```typescript\nconst result = await fetchJson<{ id: number; name: string }>('https://api.example.com/users');\nif (result.ok) {\n  console.log(result.data);\n} else {\n  console.error(result.error);\n}\n``` \n\nThe function is fully typed and will provide type safety for your API responses. \n\nI'll create a TypeScript interface for an API result and an async function to fetch JSON data.\n\n```typescript\ninterface ApiResult<T> {\n  ok: boolean;\n  data?: T;\n  error?: string;\n}\n\nasync function fetchJson<T>(url: string): Promise<ApiResult<T>> {\n  const response = await fetch(url);\n  \n  if (!response.ok) {\n    return {\n      ok: false,\n      error: `HTTP error! status: ${response.status}`\n    };\n  }\n  \n  try {\n    const data = await response.json();\n    return {\n      ok: true,\n      data\n    };\n  } catch (error) {\n    return {\n      ok: false,\n      error: error instanceof Error ? error.message : 'Failed to parse JSON'\n    };\n  }\n}\n```\n\nThis implementation:\n- Defines the `ApiResult<T>` interface with `ok`, `data?`, and `error?` properties\n- Creates an async function that fetches JSON from a URL\n- Returns an `ApiResult<T>` with appropriate values based on the fetch result\n- Handles both HTTP errors and JSON parsing errors gracefully\n\nYou can use it like:\n```typescript\nconst result = await fetchJson<{ id: number; name: string }>('https://api.example.com/users');\nif (result.ok) {\n  console.log(result.data);\n} else {\n  console.error(result.error);\n}\n```\n\nThe function is fully typed and will provide type safety for your API responses. \n\nI'll create a TypeScript interface for an API result and an async function to fetch JSON data.\n\n```typescript\ninterface ApiResult<T> {\n  ok: boolean;\n  data?: T;\n  error?: string;\n}\n\nasync function fetchJson<T>(url: string): Promise<ApiResult<T>> {\n  const response = await fetch(url);\n  \n  if (!response.ok) {\n    return {\n      ok: false,\n      error: `HTTP error! status: ${response.status}`\n    };\n  }\n  \n  try {\n    const data = await response.json();\n    return {\n      ok: true,\n      data\n    };\n  } catch (error) {\n    return {\n      ok: false,\n",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 79,
+    "total_tokens": 1103,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20732.5,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": false,
+    "no_line_repeated_10x": false,
+    "finish_reason_recorded": true
+  },
+  "pass": false,
+  "details": {
+    "chars": 2973,
+    "code_fences": 9,
+    "max_line_repeat": 12
+  }
+}

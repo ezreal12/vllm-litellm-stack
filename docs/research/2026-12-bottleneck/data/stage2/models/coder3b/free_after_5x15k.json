@@ -1,0 +1,21 @@
+{
+  "label": "coder3b_after_5x15k",
+  "immediate": {
+    "timestamp": "2026-12-03T04:28:16+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15713,
+    "memory_free_mib": 338,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 39,
+    "power_draw_w": 15.74
+  },
+  "after_10s": {
+    "timestamp": "2026-12-03T04:28:27+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15713,
+    "memory_free_mib": 338,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 38,
+    "power_draw_w": 15.39
+  }
+}

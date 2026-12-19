@@ -1,0 +1,23 @@
+﻿
+raw\startup.log:7:    + FullyQualifiedErrorId : NativeCommandError
+raw\startup.log:17:o', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', enable_fp32_lm_head=Fals
+e, modelopt_quant=N
+raw\startup.log:34:ens_buckets=None, gc_warning_threshold_secs=0.0, decode_log_interval=40, enable_request_time_stats_l
+ogging=False, kv_ev
+raw\startup.log:77:lse, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8
+, triton_attention_
+raw\startup.log:89:_decode_enable_offload_kvcache=False, num_reserved_decode_tokens=512, disaggregation_decode_polling_
+interval=1, encoder
+raw\startup.log:122:[2026-12-09 07:02:16] Ignore import error when loading sglang.srt.models.glm_ocr: No module named '
+transformers.models.
+raw\startup.log:124:[2026-12-09 07:02:16] Ignore import error when loading sglang.srt.models.glm_ocr_nextn: No module n
+amed 'transformers.m
+raw\startup.log:126:[2026-12-09 07:02:16] Ignore import error when loading sglang.srt.models.glmasr: cannot import name
+ 'GlmAsrConfig' from
+raw\startup.log:142:[2026-12-09 07:02:30] Using KV cache dtype: torch.float16
+raw\startup.log:143:[2026-12-09 07:02:30] KV Cache is allocated. #tokens: 46526, K size: 2.48 GB, V size: 2.48 GB
+raw\startup.log:144:[2026-12-09 07:02:30] Memory pool end. avail mem=1.32 GB
+raw\startup.log:160:[2026-12-09 07:05:29] max_total_num_tokens=46526, chunked_prefill_size=2048, max_prefill_tokens=163
+84, max_running_requ
+
+

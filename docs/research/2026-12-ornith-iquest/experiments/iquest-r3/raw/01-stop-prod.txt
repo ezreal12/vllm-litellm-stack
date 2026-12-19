@@ -1,0 +1,12 @@
+﻿# PROD STOP 2026-12-04 09:50:19
+local-llm-vllm
+
+## docker ps
+local-llm-litellm | Up 4 hours
+local-llm-prometheus | Up 4 hours
+omb | Up 4 hours (healthy)
+caddy | Up 4 hours
+
+## nvidia-smi
+337, 15714, 0
+

@@ -1,0 +1,25 @@
+﻿# b16384 teardown + prod restore 2026-12-04 10:13:07
+## compose down
+docker :  Container iquest-r3-vllm Stopping 
+위치 줄:1 문자:212
++ ... down'; $l+=(docker compose -p iquest-r3 -f .opencode\state\ornith-iqu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container iquest-r3-vllm Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container iquest-r3-vllm Stopped 
+ Container iquest-r3-vllm Removing 
+ Container iquest-r3-vllm Removed 
+ Network iquest-r3_default Removing 
+ Network iquest-r3_default Removed 
+
+## start prod
+local-llm-vllm
+
+## docker ps
+local-llm-vllm | Up 4 seconds (health: starting)
+local-llm-litellm | Up 5 hours
+local-llm-prometheus | Up 5 hours
+omb | Up 5 hours (healthy)
+caddy | Up 5 hours
+

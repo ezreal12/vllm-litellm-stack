@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "e5bdbbc54e99ab89ce97695f61539900a3c1717e",
+    "node_id": "C_kwDOMNwitdoAKGU1YmRiYmM1NGU5OWFiODljZTk3Njk1ZjYxNTM5OTAwYTNjMTcxN2U",
+    "commit": {
+      "author": {
+        "name": "Cruz Zhao",
+        "email": "zxp941104@163.com",
+        "date": "2026-12-02T06:06:51Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T06:06:51Z"
+      },
+      "message": "[Bugfix][Store] Fix weight group lifecycle offload config fields (#6030)\n\nMasterServiceConfig moved the offload flags into offload_config, but\nweight_group_lifecycle_test.cpp still wrote the old direct members, so\nCTest unit tests failed to compile.\n\nSigned-off-by: Cruz Zhao <CruzZhao@linux.alibaba.com>",
+      "tree": {
+        "sha": "d8847a57fbd80fd8a55c0ac03e4864369acc6d16",
+        "url": "https://api.github.com/repos/kvcache-ai/Mooncake/git/trees/d8847a57fbd80fd8a55c0ac03e4864369acc6d16"
+      },
+      "url": "https://api.github.com/repos/kvcache-ai/Mooncake/git/commits/e5bdbbc54e99ab89ce97695f61539900a3c1717e",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD7V7CRC1aQ7uu5UhlAAAitoQAJRrl1aPqzv19BdXVT4EjCUq\nhR34R6G6yuzDMK76phiqJuOjBUNaGtqf5Az2IrktMW6I9N8DcOaI1jYOERfDW8vB\nOw6OUmIG1DR9XC3dmc4AWsVza2Tcp4rVEWGIctp9DcOgoX/i99nlWaceq091CHM9\nMYYmkXpoiUi3fVLhGsEM7llehJZtRf1EXryL87ZaI2FJIXcbJ/voUFERBp3TYLfU\n4865GLiBZZ7s+8KRmY1GTp2QjBreRunV/zzfgCqywr0FM++NqtEbv9uzBnTP2CTV\npU/Q8FGU2hlie+hA/M8JecSBuhzT+972Dvl0u4WG3am+Z/hp/oqQzRXZc/Tn7s/O\n+vT0By52Wg2Xz1m/NcDmsdc+zmNd3Hauk+t0hRj1c34SRw8ghq6tkYuLBWt4y9El\n51cCPqQFbKe6lftv/ROGBoSl3Di46h65iVNgXMy0bsf9TPVW+z35sMgkZc+tbEYI\nqcx2Eeh5wh/HlJ1FVTTcr10wIs+Y4c9ShvNMZnb88KvbiMLHac5y70yVK1HG5xDU\ni3Kh1C14NlBnuiy9PlOgPTkI/T+vehTVM4OSdl5GEsvOseMGzkhVm5nLWPhwIgCO\nL2d/zNdkQvCr3C3g0RjC3eWUSx4gw97GuYB6EzpCVe7JeXqSvKGLXw1U25qe+P8e\nlLa2Z5A9V79X4VF2b/8k\n=gEH7\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree d8847a57fbd80fd8a55c0ac03e4864369acc6d16\nparent 35dd6dd95b97c317c3f419cdb7125ec7daf54af2\nauthor Cruz Zhao <zxp941104@163.com> 1796191611 +0800\ncommitter GitHub <noreply@github.com> 1796191611 +0800\n\n[Bugfix][Store] Fix weight group lifecycle offload config fields (#6030)\n\nMasterServiceConfig moved the offload flags into offload_config, but\nweight_group_lifecycle_test.cpp still wrote the old direct members, so\nCTest unit tests failed to compile.\n\nSigned-off-by: Cruz Zhao <CruzZhao@linux.alibaba.com>",
+        "verified_at": "2026-12-02T06:06:52Z"
+      }
+    },
+    "url": "https://api.github.com/repos/kvcache-ai/Mooncake/commits/e5bdbbc54e99ab89ce97695f61539900a3c1717e",
+    "html_url": "https://github.com/kvcache-ai/Mooncake/commit/e5bdbbc54e99ab89ce97695f61539900a3c1717e",
+    "comments_url": "https://api.github.com/repos/kvcache-ai/Mooncake/commits/e5bdbbc54e99ab89ce97695f61539900a3c1717e/comments",
+    "author": {
+      "login": "zxpdemonio",
+      "id": 16206312,
+      "node_id": "MDQ6VXNlcjE2MjA2MzEy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16206312?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zxpdemonio",
+      "html_url": "https://github.com/zxpdemonio",
+      "followers_url": "https://api.github.com/users/zxpdemonio/followers",
+      "following_url": "https://api.github.com/users/zxpdemonio/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zxpdemonio/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zxpdemonio/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zxpdemonio/subscriptions",
+      "organizations_url": "https://api.github.com/users/zxpdemonio/orgs",
+      "repos_url": "https://api.github.com/users/zxpdemonio/repos",
+      "events_url": "https://api.github.com/users/zxpdemonio/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zxpdemonio/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "35dd6dd95b97c317c3f419cdb7125ec7daf54af2",
+        "url": "https://api.github.com/repos/kvcache-ai/Mooncake/commits/35dd6dd95b97c317c3f419cdb7125ec7daf54af2",
+        "html_url": "https://github.com/kvcache-ai/Mooncake/commit/35dd6dd95b97c317c3f419cdb7125ec7daf54af2"
+      }
+    ]
+  }
+]

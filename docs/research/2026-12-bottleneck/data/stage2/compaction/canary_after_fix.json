@@ -1,0 +1,9 @@
+{
+  "label": "after_fix",
+  "timestamp": "2026-12-02T18:26:09Z",
+  "status": 200,
+  "prompt_tokens": 340,
+  "content": "ALPHA-7",
+  "canary": "ALPHA-7",
+  "canary_pass": true
+}

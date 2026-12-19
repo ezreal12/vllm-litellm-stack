@@ -1,0 +1,48 @@
+{
+  "status": 200,
+  "response": {
+    "id": "chatcmpl-8f31fb1d5fd3b671",
+    "object": "chat.completion",
+    "created": 1796342851,
+    "model": "ornith-9b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "refusal": null,
+          "annotations": null,
+          "audio": null,
+          "function_call": null,
+          "tool_calls": [
+            {
+              "id": "chatcmpl-tool-b640caf6587ef4dd",
+              "type": "function",
+              "function": {
+                "name": "read_file",
+                "arguments": "{\"path\": \"/etc/hostname\"}"
+              }
+            }
+          ],
+          "reasoning": "The user wants me to read the file /etc/hostname using the read_file tool. They explicitly asked me to call the tool now, not answer in prose. Let me do that.\n"
+        },
+        "logprobs": null,
+        "finish_reason": "tool_calls",
+        "stop_reason": null,
+        "token_ids": null
+      }
+    ],
+    "service_tier": null,
+    "system_fingerprint": null,
+    "usage": {
+      "prompt_tokens": 299,
+      "total_tokens": 367,
+      "completion_tokens": 68,
+      "prompt_tokens_details": null
+    },
+    "prompt_logprobs": null,
+    "prompt_token_ids": null,
+    "kv_transfer_params": null
+  }
+}

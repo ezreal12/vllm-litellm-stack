@@ -1,0 +1,8 @@
+warning: in the working copy of 'docs/JOURNAL.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/prompt-policy.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'infra/litellm/history_compaction.py', LF will be replaced by CRLF the next time Git touches it
+ docs/JOURNAL.md                     | 63 +++++++++++++++++++++++++++++++++-
+ docs/prompt-policy.md               |  6 ++--
+ infra/litellm/history_compaction.py | 67 ++++++++++++++++++++++++++++++++-----
+ 3 files changed, 124 insertions(+), 12 deletions(-)
+DIFF_EXIT=0 

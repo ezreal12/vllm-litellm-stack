@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "eb2c37eb653d65a549f2638b32651551ba206aff",
+    "node_id": "C_kwDOKH5No9oAKGViMmMzN2ViNjUzZDY1YTU0OWYyNjM4YjMyNjUxNTUxYmEyMDZhZmY",
+    "commit": {
+      "author": {
+        "name": "Yihan Wang",
+        "email": "yihwang@nvidia.com",
+        "date": "2026-12-02T05:33:31Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T05:33:31Z"
+      },
+      "message": "[None][chore] Phased FMHA libraries, selected in Python (#21915)\n\nSigned-off-by: Yihan Wang <yihwang@nvidia.com>\nSigned-off-by: Robin Kobus <19427718+Funatiq@users.noreply.github.com>\nCo-authored-by: Robin Kobus <19427718+Funatiq@users.noreply.github.com>",
+      "tree": {
+        "sha": "eb1eca5d8736220cffe5dafabd757ea75f6ec4e4",
+        "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/git/trees/eb1eca5d8736220cffe5dafabd757ea75f6ec4e4"
+      },
+      "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/git/commits/eb2c37eb653d65a549f2638b32651551ba206aff",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD621CRC1aQ7uu5UhlAAAtJ0QADclkroGe9WzwKLMJ5zLODQ5\nFScESihUTSfulorgX1XJ3l3HuFLiW29exOjmG4dUqCZN9gRd1jrvqP6xxM0cktQx\nA6KcEVNsaEdFYKwXbRoOxfD5ovoY62MYTxciP3O/WaYBYw635byP5WY3cu75fzXB\ny8ukbzaNacuA/Gas8i3WliSrZMUP7Mh0eqDbH7JrdUXAJGldmbznU3C999uXdHoD\nafFy/SWxaiW2c8ma7xj35MtvAZrXq1KJ3Xhjvzhp+bGaEDxErBv2WEMFll6QJgJL\nvJ5CSurr7xK6IMYHb/i7TElJFKzjglI1CgCB5+Q2VawaXMpD+L7vXrnLxi+6jBQJ\nL9ykbFDcXuhuK+ANGTZwd3aYSiVaazOl6rMwjtzGNruqgjRO7tOEjRVPVEIY0Url\nLvgGHY8QeGvXJyTm0kwdoRjS6oKg73Dn23+MqTPKlOYStrhAFE3n5AQBe6GF6cgd\nezcPI/NXD5ewdYYfU3r/zedhJxRkbpX9AijKJKOPKpJa7my+Ke+rxPVigE2ULRvW\nmcLls2bonXAjv0WctE6tj+oxwrzFS13rjO5IvPElOjNn7lbyceoYGiYVKaA/x3iz\nQ50zw4Q6feDG8Xn32ZvV0saCE4v4OxCTTQDXqzt9k7T0nmaE0XeA5X4k0kcho5O4\nYeA/cDKzvJaDB4UB+66W\n=g78y\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree eb1eca5d8736220cffe5dafabd757ea75f6ec4e4\nparent 27907c44e70eac9f5d864e762b8f213fae29c738\nauthor Yihan Wang <yihwang@nvidia.com> 1796189611 +0000\ncommitter GitHub <noreply@github.com> 1796189611 +0000\n\n[None][chore] Phased FMHA libraries, selected in Python (#21915)\n\nSigned-off-by: Yihan Wang <yihwang@nvidia.com>\nSigned-off-by: Robin Kobus <19427718+Funatiq@users.noreply.github.com>\nCo-authored-by: Robin Kobus <19427718+Funatiq@users.noreply.github.com>",
+        "verified_at": "2026-12-02T05:33:41Z"
+      }
+    },
+    "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/commits/eb2c37eb653d65a549f2638b32651551ba206aff",
+    "html_url": "https://github.com/NVIDIA/TensorRT-LLM/commit/eb2c37eb653d65a549f2638b32651551ba206aff",
+    "comments_url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/commits/eb2c37eb653d65a549f2638b32651551ba206aff/comments",
+    "author": {
+      "login": "yihwang-nv",
+      "id": 108704403,
+      "node_id": "U_kgDOBnqykw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/108704403?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/yihwang-nv",
+      "html_url": "https://github.com/yihwang-nv",
+      "followers_url": "https://api.github.com/users/yihwang-nv/followers",
+      "following_url": "https://api.github.com/users/yihwang-nv/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yihwang-nv/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/yihwang-nv/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yihwang-nv/subscriptions",
+      "organizations_url": "https://api.github.com/users/yihwang-nv/orgs",
+      "repos_url": "https://api.github.com/users/yihwang-nv/repos",
+      "events_url": "https://api.github.com/users/yihwang-nv/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/yihwang-nv/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "27907c44e70eac9f5d864e762b8f213fae29c738",
+        "url": "https://api.github.com/repos/NVIDIA/TensorRT-LLM/commits/27907c44e70eac9f5d864e762b8f213fae29c738",
+        "html_url": "https://github.com/NVIDIA/TensorRT-LLM/commit/27907c44e70eac9f5d864e762b8f213fae29c738"
+      }
+    ]
+  }
+]

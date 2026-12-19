@@ -1,0 +1,10 @@
+﻿=== D276 BEFORE 2026-12-04 09:25:15 ===
+
+local-llm-vllm | Up 3 minutes (healthy)
+
+
+15136 MiB, 915 MiB
+--- stop prod ---
+local-llm-vllm
+--- after stop ---
+329 MiB, 15722 MiB

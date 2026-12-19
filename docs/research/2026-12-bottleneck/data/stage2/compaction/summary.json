@@ -1,0 +1,204 @@
+{
+  "schema": "stage2-compaction-summary/v1",
+  "settings": {
+    "off": {
+      "container_config": {
+        "HISTORY_COMPACTION_ENABLED": "0",
+        "HISTORY_MAX_MESSAGES": "16",
+        "HISTORY_SUMMARY_CHARS": "240",
+        "module_sha256": "db5835744115892f52f468bd83f3bdf0fae044fc4433bb02c916b893921d83af"
+      },
+      "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+      "script_sha256": "94e7adeca55c9ade1f60007999905c55b762598670d21178e86d3de670f5444e",
+      "fixture": {
+        "prompt_tokens": [
+          559,
+          559,
+          559
+        ],
+        "prompt_tokens_mean": 559.0,
+        "ttft_ms": [
+          825.75,
+          45.2,
+          75.96
+        ],
+        "ttft_p50_ms": 75.96,
+        "ttft_p95_ms_all": 825.75,
+        "ttft_p95_ms_warm": 75.96,
+        "canary_pass": 3,
+        "canary_total": 3
+      },
+      "toolcall": {
+        "prompt_tokens_mean": 809.0,
+        "ttft_p95_ms_all": 280.6,
+        "ttft_p95_ms_warm": 63.17,
+        "quality_per_round": [
+          "6/6",
+          "6/6",
+          "6/6"
+        ]
+      },
+      "multiturn": {
+        "prompt_tokens_mean": 598.2,
+        "ttft_p95_ms_all": 231.58,
+        "ttft_p95_ms_warm": 70.33,
+        "quality_per_round": [
+          "4/4",
+          "4/4",
+          "4/4"
+        ]
+      },
+      "needle_status_counts": {
+        "400": 3
+      }
+    },
+    "on16": {
+      "container_config": {
+        "HISTORY_COMPACTION_ENABLED": "1",
+        "HISTORY_MAX_MESSAGES": "16",
+        "HISTORY_SUMMARY_CHARS": "240",
+        "module_sha256": "db5835744115892f52f468bd83f3bdf0fae044fc4433bb02c916b893921d83af"
+      },
+      "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+      "script_sha256": "94e7adeca55c9ade1f60007999905c55b762598670d21178e86d3de670f5444e",
+      "fixture": {
+        "prompt_tokens": [
+          528,
+          528,
+          528
+        ],
+        "prompt_tokens_mean": 528.0,
+        "ttft_ms": [
+          615.0,
+          44.98,
+          43.25
+        ],
+        "ttft_p50_ms": 44.98,
+        "ttft_p95_ms_all": 615.0,
+        "ttft_p95_ms_warm": 44.98,
+        "canary_pass": 3,
+        "canary_total": 3
+      },
+      "toolcall": {
+        "prompt_tokens_mean": 778.0,
+        "ttft_p95_ms_all": 264.58,
+        "ttft_p95_ms_warm": 57.33,
+        "quality_per_round": [
+          "6/6",
+          "6/6",
+          "6/6"
+        ]
+      },
+      "multiturn": {
+        "prompt_tokens_mean": 463.2,
+        "ttft_p95_ms_all": 189.34,
+        "ttft_p95_ms_warm": 70.16,
+        "quality_per_round": [
+          "4/4",
+          "4/4",
+          "4/4"
+        ]
+      },
+      "needle_status_counts": {
+        "400": 3
+      }
+    },
+    "on8": {
+      "container_config": {
+        "HISTORY_COMPACTION_ENABLED": "1",
+        "HISTORY_MAX_MESSAGES": "8",
+        "HISTORY_SUMMARY_CHARS": "240",
+        "module_sha256": "db5835744115892f52f468bd83f3bdf0fae044fc4433bb02c916b893921d83af"
+      },
+      "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+      "script_sha256": "94e7adeca55c9ade1f60007999905c55b762598670d21178e86d3de670f5444e",
+      "fixture": {
+        "prompt_tokens": [
+          340,
+          340,
+          340
+        ],
+        "prompt_tokens_mean": 340.0,
+        "ttft_ms": [
+          614.68,
+          42.93,
+          41.18
+        ],
+        "ttft_p50_ms": 42.93,
+        "ttft_p95_ms_all": 614.68,
+        "ttft_p95_ms_warm": 42.93,
+        "canary_pass": 3,
+        "canary_total": 3
+      },
+      "toolcall": {
+        "prompt_tokens_mean": 590.0,
+        "ttft_p95_ms_all": 194.72,
+        "ttft_p95_ms_warm": 65.33,
+        "quality_per_round": [
+          "6/6",
+          "6/6",
+          "6/6"
+        ]
+      },
+      "multiturn": {
+        "prompt_tokens_mean": 275.2,
+        "ttft_p95_ms_all": 126.23,
+        "ttft_p95_ms_warm": 63.25,
+        "quality_per_round": [
+          "4/4",
+          "4/4",
+          "4/4"
+        ]
+      },
+      "needle_status_counts": {
+        "400": 3
+      }
+    }
+  },
+  "unit_before": {
+    "pass": false,
+    "results": [
+      {
+        "max_messages": 16,
+        "canary_in_summary": false,
+        "tool_name_in_summary": false,
+        "pass": false
+      },
+      {
+        "max_messages": 8,
+        "canary_in_summary": false,
+        "tool_name_in_summary": false,
+        "pass": false
+      }
+    ]
+  },
+  "unit_after": {
+    "pass": true,
+    "results": [
+      {
+        "max_messages": 16,
+        "canary_in_summary": true,
+        "tool_name_in_summary": true,
+        "pass": true
+      },
+      {
+        "max_messages": 8,
+        "canary_in_summary": true,
+        "tool_name_in_summary": true,
+        "pass": true
+      }
+    ]
+  },
+  "e2e_before_fix": {
+    "status": 200,
+    "prompt_tokens": 347,
+    "canary_pass": false,
+    "content": "{\"order_id\": 1001}"
+  },
+  "e2e_after_fix": {
+    "status": 200,
+    "prompt_tokens": 340,
+    "canary_pass": true,
+    "content": "ALPHA-7"
+  }
+}

@@ -1,0 +1,26 @@
+=== nvidia-smi -q -d MEMORY === 
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Fri Nov 27 11:47:25 2026
+Driver Version                                         : 610.88 [Deprecated; will be removed in CUDA 14.0. Use KMD Version instead]
+CUDA Version                                           : 13.3 [Deprecated; will be removed in CUDA 14.0. Use CUDA UMD Version instead]
+KMD Version                                            : 610.88
+CUDA UMD Version                                       : 13.3
+
+Attached GPUs                                          : 1
+GPU 00000000:01:00.0
+    FB Memory Usage
+        Total                                          : 16311 MiB
+        Reserved                                       : 261 MiB
+        Used                                           : 1047 MiB
+        Free                                           : 15004 MiB
+    BAR1 Memory Usage
+        Total                                          : 16384 MiB
+        Used                                           : 16355 MiB
+        Free                                           : 29 MiB
+    Conf Compute Protected Memory Usage
+        Total                                          : N/A
+        Used                                           : N/A
+        Free                                           : N/A
+

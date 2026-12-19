@@ -1,0 +1,21 @@
+{
+  "label": "phi4mini_after_5x15k",
+  "immediate": {
+    "timestamp": "2026-12-03T05:31:15+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15683,
+    "memory_free_mib": 368,
+    "utilization_gpu_pct": 42.0,
+    "temperature_c": 52,
+    "power_draw_w": 117.83
+  },
+  "after_10s": {
+    "timestamp": "2026-12-03T05:31:26+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 15683,
+    "memory_free_mib": 368,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 41,
+    "power_draw_w": 16.08
+  }
+}

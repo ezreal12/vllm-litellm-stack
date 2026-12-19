@@ -1,0 +1,28 @@
+﻿{
+    "started_at":  "2026-12-09T17:09:21.3811616+09:00",
+    "prompt_tokens_nominal":  15200,
+    "http_400_seen":  false,
+    "retried_15000":  false,
+    "warmup_done":  true,
+    "rep_done":  true,
+    "bench_exit":  [
+                       "prefix: target=15200 recorded=15200",
+                       "rep 1/1 mode=shared warm: success=5/5 ttft_p95=597.85 itl_p95=29.30 tok/s=101.52 prefill=25514.54 kv=n/a wait=n/a preempt=n/a free=875",
+                       "",
+                       "aggregate: success=5/5 ttft_p95=597.85..597.85 itl_p95=29.30..29.30 prefill=25514.54..25514.54 kv=n/a free=875 d01_all=False",
+                       "artifacts: {\"json\": \"C:\\\\Users\\\\<user>\\\\Desktop\\\\work\\\\local_llm\\\\docs\\\\research\\\\2026-12-ornith15-iquest\\\\experiments\\\\g20-sglang-iquest\\\\metrics\\\\g20-iquest-sglang-b8192-u085-r1.json\", \"requests_csv\": \"C:\\\\Users\\\\<user>\\\\Desktop\\\\work\\\\local_llm\\\\docs\\\\research\\\\2026-12-ornith15-iquest\\\\experiments\\\\g20-sglang-iquest\\\\metrics\\\\g20-iquest-sglang-b8192-u085-r1-requests.csv\", \"summary_csv\": \"C:\\\\Users\\\\<user>\\\\Desktop\\\\work\\\\local_llm\\\\docs\\\\research\\\\2026-12-ornith15-iquest\\\\experiments\\\\g20-sglang-iquest\\\\metrics\\\\g20-iquest-sglang-b8192-u085-r1-summary.csv\", \"stream_jsonl\": \"C:\\\\Users\\\\<user>\\\\Desktop\\\\work\\\\local_llm\\\\docs\\\\research\\\\2026-12-ornith15-iquest\\\\experiments\\\\g20-sglang-iquest\\\\metrics\\\\g20-iquest-sglang-b8192-u085-r1-stream.jsonl\", \"nvidia_smi_csv\": \"C:\\\\Users\\\\<user>\\\\Desktop\\\\work\\\\local_llm\\\\docs\\\\research\\\\2026-12-ornith15-iquest\\\\experiments\\\\g20-sglang-iquest\\\\metrics\\\\nvidia-smi.csv\"}",
+                       0
+                   ],
+    "bench_label":  "g20-iquest-sglang-b8192-u085-r1",
+    "bench_json":  "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\docs\\research\\2026-12-ornith15-iquest\\experiments\\g20-sglang-iquest\\metrics\\g20-iquest-sglang-b8192-u085-r1.json",
+    "bench_error":  null,
+    "exp_down":  true,
+    "prod_start":  true,
+    "prod_healthy":  true,
+    "prod_health_code":  "200",
+    "prod_recovered":  true,
+    "finished_at":  "2026-12-09T17:16:12.3695642+09:00",
+    "notes":  [
+
+              ]
+}

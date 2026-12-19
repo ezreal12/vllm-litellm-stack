@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "prefix_version": "apc-shared-prefix-v1",
+  "contract_doc": "docs/prompt-policy.md",
+  "contract_section": "APC/shared prefix 고정 바이트 계약",
+  "canonicalization": {
+    "encoding": "utf-8",
+    "bom": false,
+    "newline": "LF",
+    "json": "compact sorted-keys (json.dumps ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))",
+    "trailing_whitespace": false
+  },
+  "order": [
+    "system_prompt",
+    "tool_definitions",
+    "fixed_instructions",
+    "history_summary",
+    "recent_messages",
+    "current_user"
+  ],
+  "fixed_blocks": [
+    "system_prompt",
+    "tool_definitions",
+    "fixed_instructions"
+  ],
+  "forbidden_fixed_fields": [
+    "session_id",
+    "timestamp",
+    "nonce",
+    "request_id",
+    "model_name"
+  ],
+  "blocks": [
+    {
+      "id": "system_prompt",
+      "role": "fixed",
+      "sha256": "43857e6ee76a06cf16e87ec5fe6314f15a44468e19a50feb37b5d1013affb44f",
+      "example": "You are a coding assistant. Answer concisely."
+    },
+    {
+      "id": "tool_definitions",
+      "role": "fixed",
+      "sha256": "e9cdb7add4512ce4a1c073473bf0685b3b2d0e84429e1bac7d0615b730da63c0",
+      "example": [
+        {
+          "name": "read_file",
+          "description": "Read a file from disk",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fixed_instructions",
+      "role": "fixed",
+      "sha256": "b6a5f7bef78401f5783edc7823b7f68b16bb1ac50ca474642ae274cccb99cf54",
+      "example": "Do not invent facts. Cite file paths and line numbers."
+    },
+    {
+      "id": "history_summary",
+      "role": "variable",
+      "sha256": "b84a16d3e8b04498aa2171dfb09a3a4498b3b8a390e2046a0dd8e5c45215cedd",
+      "example": "(no prior turns)"
+    },
+    {
+      "id": "recent_messages",
+      "role": "variable",
+      "sha256": "84c18f27ae02fbd3d8637404b7fdc3737342c1ed44fed82c3d26636499a269c6",
+      "example": []
+    },
+    {
+      "id": "current_user",
+      "role": "variable",
+      "sha256": "a57401344fc3ca45f6900789d7bdacd7f2a7a1870b490088b4d49af8cade85a7",
+      "example": "What is prefix caching?"
+    }
+  ],
+  "fixed_region_sha256": "8dcf37ef4a1aa238daaa31f539dbecee753e0c30ccafa534580cf3235d394846",
+  "worked_example": {
+    "note": "The shared-prefix hash covers only the fixed region: the first three blocks in contract order. history_summary, recent_messages and current_user are appended after the fixed region and are excluded from the shared-prefix hash.",
+    "input": [
+      {
+        "block": "system_prompt",
+        "content": "You are a coding assistant. Answer concisely."
+      },
+      {
+        "block": "tool_definitions",
+        "content": [
+          {
+            "name": "read_file",
+            "description": "Read a file from disk",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "block": "fixed_instructions",
+        "content": "Do not invent facts. Cite file paths and line numbers."
+      }
+    ],
+    "canonical_bytes": "[{\"block\":\"system_prompt\",\"content\":\"You are a coding assistant. Answer concisely.\"},{\"block\":\"tool_definitions\",\"content\":[{\"description\":\"Read a file from disk\",\"name\":\"read_file\",\"parameters\":{\"properties\":{\"path\":{\"type\":\"string\"}},\"required\":[\"path\"],\"type\":\"object\"}}]},{\"block\":\"fixed_instructions\",\"content\":\"Do not invent facts. Cite file paths and line numbers.\"}]",
+    "sha256": "8dcf37ef4a1aa238daaa31f539dbecee753e0c30ccafa534580cf3235d394846"
+  },
+  "invalidation_triggers": [
+    "prefix_version bump",
+    "any byte change in system_prompt, tool_definitions or fixed_instructions",
+    "reordering the blocks or changing the block delimiter",
+    "changing a canonicalization rule (encoding, newline, JSON separators, key sorting)",
+    "adding or removing a forbidden dynamic field in the fixed region",
+    "model or tokenizer swap (the token ids behind the same bytes change)"
+  ],
+  "metrics": {
+    "stage": 2,
+    "primary": [
+      "vllm:prefix_cache_hits",
+      "vllm:prefix_cache_queries"
+    ],
+    "latency": [
+      "TTFT p95"
+    ],
+    "capacity": [
+      "vllm:kv_cache_usage_perc"
+    ],
+    "note": "Judge with hits absolute growth plus TTFT p95, not hit-rate alone: queries counts all prompt tokens while hits is capped by full blocks and request.num_tokens - 1."
+  }
+}

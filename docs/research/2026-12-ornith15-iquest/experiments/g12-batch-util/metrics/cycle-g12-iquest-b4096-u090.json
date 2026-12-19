@@ -1,0 +1,18 @@
+{
+ "kind": "iquest",
+ "batched": 4096,
+ "util": 0.9,
+ "reps": 2,
+ "tag": "g12-iquest-b4096-u090",
+ "started": "2026-12-08T01:23:50",
+ "health_s": 80.2,
+ "bench_rc": 0,
+ "valid_reps": 2,
+ "tok_total_max": 113.54437951392322,
+ "ttft_p95_max": 24492.761400002928,
+ "itl_p95_max": 29.028699999616947,
+ "free_min": 87.0,
+ "preempt_max": 0.0,
+ "prod_recovered": true,
+ "finished": "2026-12-08T01:27:25"
+}

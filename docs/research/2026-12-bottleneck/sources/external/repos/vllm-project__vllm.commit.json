@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "16463f0f386fe6260fb6c0c037f28f687c8a122b",
+    "node_id": "C_kwDOI7xeftoAKDE2NDYzZjBmMzg2ZmU2MjYwZmI2YzBjMDM3ZjI4ZjY4N2M4YTEyMmI",
+    "commit": {
+      "author": {
+        "name": "xiangdong",
+        "email": "40376367+zxd1997066@users.noreply.github.com",
+        "date": "2026-12-02T06:22:14Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-12-02T06:22:14Z"
+      },
+      "message": "[XPU][CI] Add authorized Intel CI commands for pull requests (#70991)\n\nSigned-off-by: zengxian <xiangdong.zeng@intel.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>",
+      "tree": {
+        "sha": "e94a03c9343771218d44bc8d2054af957cdc41d5",
+        "url": "https://api.github.com/repos/vllm-project/vllm/git/trees/e94a03c9343771218d44bc8d2054af957cdc41d5"
+      },
+      "url": "https://api.github.com/repos/vllm-project/vllm/git/commits/16463f0f386fe6260fb6c0c037f28f687c8a122b",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrD7kXCRC1aQ7uu5UhlAAA5Z8QAC2e/TD1LgWGhuCSrmsSApjQ\nKnIJgHXy6o9FdaxN6uEXNRHOSKhWVe2urskLdlbKcjTm8DOnQsQhjEPTdFtG8eCo\n1JQ5cjR/fQBr3yKu/t5K7hkb5BWkFeviW6SEKG3vUXePKQso0POrSX2VgCGf1j3A\nn/WTZ8sDzcbgZf8Y0P86tZxSGn45326KVxLqZHVT1yPJ4hRdI6jbSbvag5/iVCZH\n06+2GXSJG7W/YfTUQsEeRk0zHTindt35vZwJvJ4IG1UzFdte6QHyRAQsYeE6hUIT\n9McEpn+Iifoc8zKrLmVZmYkutq8CnTJRFFGQ0h+DNogZX7ycLlrgip9cmfSazWkQ\nNsuj255trVjP5+CLISNFCQB9wr0KRUX1i34dvUjhEm5+3ZBQHZ9VreorQqAGYbtW\nS5CfxFJV/NMzUSaXwUHTx+c7WJhDuoRieXjskQKPRkamLXnpWjSnEoiq4IsDogP4\n71YWrgh8p1WcbfRlIq0R5SclFf4kRWFja7aPAy8PagXqOwU1LOtGD9N1VHclH7kS\ni+/nREbdGD8lWBJzHpFlLwMdstZJSkz6C86z7AyOGMNWMyg6cWYCeKRbOzp0kNSW\n8P4+myVZj2pmKkOpWLNNILFI8Rl5bqeRRbg+mQSrIdHKUCJz6uMVzyt8Xv2Bn0TO\nzjPJX9kTrsHrxh3BZHtN\n=0qB3\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree e94a03c9343771218d44bc8d2054af957cdc41d5\nparent 1b7ddf0ef7cf16fe6fd4e6adc7c2a7f596518e84\nauthor xiangdong <40376367+zxd1997066@users.noreply.github.com> 1796192534 +0800\ncommitter GitHub <noreply@github.com> 1796192534 +0800\n\n[XPU][CI] Add authorized Intel CI commands for pull requests (#70991)\n\nSigned-off-by: zengxian <xiangdong.zeng@intel.com>\nCo-authored-by: vllm-agent <claw@inferact.ai>",
+        "verified_at": "2026-12-02T06:22:15Z"
+      }
+    },
+    "url": "https://api.github.com/repos/vllm-project/vllm/commits/16463f0f386fe6260fb6c0c037f28f687c8a122b",
+    "html_url": "https://github.com/vllm-project/vllm/commit/16463f0f386fe6260fb6c0c037f28f687c8a122b",
+    "comments_url": "https://api.github.com/repos/vllm-project/vllm/commits/16463f0f386fe6260fb6c0c037f28f687c8a122b/comments",
+    "author": {
+      "login": "zxd1997066",
+      "id": 40376367,
+      "node_id": "MDQ6VXNlcjQwMzc2MzY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40376367?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zxd1997066",
+      "html_url": "https://github.com/zxd1997066",
+      "followers_url": "https://api.github.com/users/zxd1997066/followers",
+      "following_url": "https://api.github.com/users/zxd1997066/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zxd1997066/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zxd1997066/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zxd1997066/subscriptions",
+      "organizations_url": "https://api.github.com/users/zxd1997066/orgs",
+      "repos_url": "https://api.github.com/users/zxd1997066/repos",
+      "events_url": "https://api.github.com/users/zxd1997066/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zxd1997066/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "1b7ddf0ef7cf16fe6fd4e6adc7c2a7f596518e84",
+        "url": "https://api.github.com/repos/vllm-project/vllm/commits/1b7ddf0ef7cf16fe6fd4e6adc7c2a7f596518e84",
+        "html_url": "https://github.com/vllm-project/vllm/commit/1b7ddf0ef7cf16fe6fd4e6adc7c2a7f596518e84"
+      }
+    ]
+  }
+]

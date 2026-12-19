@@ -1,0 +1,29 @@
+{
+  "index": 4,
+  "id": "py_wordcount",
+  "prompt_chars": 157,
+  "text": "```python\nimport re\nfrom collections import Counter\n\ndef word_count(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    \n    # Convert to lowercase and extract words (alphanumeric sequences)\n    words = re.findall(r'\\b[a-z0-9]+\\b', text.lower())\n    \n    return dict(Counter(words))\n``` \n\nThis function:\n- Opens the file with UTF-8 encoding\n- Converts all text to lowercase for case-insensitive counting\n- Uses regex `\\b[a-z0-9]+\\b` to extract only alphanumeric words (ignoring punctuation)\n- Returns a dictionary with word frequencies using `Counter` \n\nExample usage:\n```python\nresult = word_count('sample.txt')\nprint(result)\n# {'hello': 3, 'world': 2, 'test': 1}\n``` \n\nThe regex pattern ensures punctuation is ignored while preserving alphanumeric characters. \n\n```python\nimport re\nfrom collections import Counter\n\ndef word_count(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    \n    # Convert to lowercase and extract words (alphanumeric sequences)\n    words = re.findall(r'\\b[a-z0-9]+\\b', text.lower())\n    \n    return dict(Counter(words))\n``` \n\nThis function:\n- Opens the file with UTF-8 encoding\n- Converts all text to lowercase for case-insensitive counting\n- Uses regex `\\b[a-z0-9]+\\b` to extract only alphanumeric words (ignoring punctuation)\n- Returns a dictionary with word frequencies using `Counter` \n\nExample usage:\n```python\nresult = word_count('sample.txt')\nprint(result)\n# {'hello': 3, 'world': 2, 'test': 1}\n``` \n\nThe regex pattern ensures punctuation is ignored while preserving alphanumeric characters. \n\n```python\nimport re\nfrom collections import Counter\n\ndef word_count(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    \n    # Convert to lowercase and extract words (alphanumeric sequences)\n    words = re.findall(r'\\b[a-z0-9]+\\b', text.lower())\n    \n    return dict(Counter(words))\n``` \n\nThis function:\n- Opens the file with UTF-8 encoding\n- Converts all text to lowercase for case-insensitive counting\n- Uses regex `\\b[a-z0-9]+\\b` to extract only alphanumeric words (ignoring punctuation)\n- Returns a dictionary with word frequencies using `Counter` \n\nExample usage:\n```python\nresult = word_count('sample.txt')\nprint(result)\n# {'hello': 3, 'world': 2, 'test': 1}\n``` \n\nThe regex pattern ensures punctuation is ignored while preserving alphanumeric characters. \n\n```python\nimport re\nfrom collections import Counter\n\ndef word_count(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    \n    # Convert to lowercase and extract words (alphanumeric sequences)\n    words = re.findall(r'\\b[a-z0-9]+\\b', text.lower())\n    \n    return dict(Counter(words))\n``` \n\nThis function:\n- Opens the file with UTF-8 encoding\n- Converts all text to lowercase for case-insensitive counting\n- Uses regex `\\b[a-z0-9]+\\b` to extract only alphanumeric words (ignoring punctuation)\n- Returns a dictionary with word frequencies using `Counter` \n\nExample",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 68,
+    "total_tokens": 1092,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20985.0,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": true,
+    "no_line_repeated_10x": true,
+    "finish_reason_recorded": true
+  },
+  "pass": true,
+  "details": {
+    "chars": 2981,
+    "code_fences": 14,
+    "max_line_repeat": 7
+  }
+}

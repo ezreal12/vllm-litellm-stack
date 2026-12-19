@@ -1,0 +1,96 @@
+# Temporary compose override for Stage 2 ID7 M3: microsoft/Phi-4-mini-instruct.
+#
+# Adds a SEPARATE vLLM container (service `vllm-phi4mini`) next to the base
+# stack. The main `vllm` service is stopped before this one starts so only one
+# process owns the GPU, and the base stack is restored afterwards.
+#
+# Applied on top of infra/docker-compose.yml:
+#   docker compose -f infra/docker-compose.yml -f <this file> up -d vllm-phi4mini
+#
+# Why an override instead of editing infra/.env:
+#   * infra/.env is read-only for this task (never opened or printed here).
+#   * The first -f fixes the compose project dir to infra/, so ${VLLM_API_KEY}
+#     interpolates from infra/.env inside Docker Compose and the named volume
+#     `infra_vllm-models` (the one the main stack uses) is referenced explicitly.
+#   * Only a new service is added; the base services are not modified.
+#
+# Fixed for ID7 (do not change during the run):
+#   model microsoft/Phi-4-mini-instruct, max-model-len 32768, max-num-seqs 1,
+#   max-num-batched-tokens 2048, gpu-memory-utilization 0.90, 16-bit KV
+#   (no --kv-cache-dtype override => engine default auto = bf16),
+#   native tool calling. Prefix caching is LEFT ON (engine default) because the
+#   directive asks for cold/warm TTFT; run 0 is prefix-cold, runs 1.. are warm.
+#
+# Tool parser: `phi4_mini_json` (not assumed; read from the pinned image).
+# Evidence: vLLM 0.11.0 registers it in
+#   vllm/entrypoints/openai/tool_parsers/phi4mini_tool_parser.py:23
+# and its non-streaming extractor matches `functools\[(.*?)\]` (line 53).
+# The model's DEFAULT HF chat_template only wraps tools in <|tool|>...</|tool|>
+# and does not emit `functools[...]`, so the matching vLLM example template
+# `tool_chat_template_phi4_mini.jinja` is supplied via --chat-template. That
+# template instructs the model to emit `functools[{"name":..., "arguments":...}]`,
+# which is exactly what the phi4_mini_json parser reads.
+services:
+  vllm-phi4mini:
+    image: vllm/vllm-openai:v0.11.0
+    container_name: local-llm-vllm-phi4mini
+    restart: "no"
+    ports:
+      - "18002:8000"
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY}
+      HF_HOME: /root/.cache/huggingface
+    command:
+      - "--model"
+      - "microsoft/Phi-4-mini-instruct"
+      - "--served-model-name"
+      - "local-phi4-mini"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "1"
+      - "--max-num-batched-tokens"
+      - "2048"
+      - "--gpu-memory-utilization"
+      - "0.90"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--api-key"
+      - "${VLLM_API_KEY}"
+      - "--structured-outputs-config"
+      - '{"backend":"xgrammar"}'
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "phi4_mini_json"
+      - "--chat-template"
+      - "/templates/tool_chat_template_phi4_mini.jinja"
+    volumes:
+      - vllm-models:/root/.cache/huggingface
+      - "C:/Users/<user>/Desktop/work/<workspace>/docs/research/2026-12-bottleneck/data/stage2/models/phi4mini/tool_chat_template_phi4_mini.jinja:/templates/tool_chat_template_phi4_mini.jinja:ro"
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - >-
+          python3 -c "import os,urllib.request as u;
+          k=os.environ.get('VLLM_API_KEY') or '';
+          r=u.Request('http://127.0.0.1:8000/health',headers={'Authorization':'Bearer '+k} if k else {});
+          u.urlopen(r,timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

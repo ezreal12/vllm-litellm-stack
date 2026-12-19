@@ -1,0 +1,26 @@
+﻿{
+    "started_at":  "2026-12-09T16:01:50.5484907+09:00",
+    "production_stopped":  true,
+    "vllm_containers":  "",
+    "gpu_used_mib":  315,
+    "gpu_free_mib":  15736,
+    "compose_up":  true,
+    "container_count":  1,
+    "health_200":  true,
+    "health_seconds":  220,
+    "container_exited":  false,
+    "models_endpoint":  "{\"object\":\"list\",\"data\":[{\"id\":\"iquest14\",\"object\":\"model\",\"created\":1796799944,\"owned_by\":\"sglang\",\"root\":\"iquest14\",\"parent\":null,\"max_model_len\":16384}]}",
+    "kv_log_found":  true,
+    "task_status":  "STARTED",
+    "blocked_reason":  null,
+    "error":  null,
+    "exp_down":  true,
+    "prod_start":  true,
+    "prod_healthy":  true,
+    "prod_health_code":  "200",
+    "prod_recovered":  true,
+    "finished_at":  "2026-12-09T16:06:31.5941016+09:00",
+    "notes":  [
+
+              ]
+}

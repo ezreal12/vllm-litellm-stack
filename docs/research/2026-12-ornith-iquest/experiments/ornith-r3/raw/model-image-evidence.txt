@@ -1,0 +1,4 @@
+﻿=== model/image evidence ===
+NVIDIA GeForce RTX 5060 Ti, 610.88, 16311 MiB, 12.0
+["vllm/vllm-openai@sha256:2622f38a0aa646c15ccc27bd5033911a58fd94ac69fd8f86aba0692d77cfe5b9"] "sha256:2622f38a0aa646c15ccc27bd5033911a58fd94ac69fd8f86aba0692d77cfe5b9"
+vllm 0.19.1 bitsandbytes 0.49.2 torch 2.10.0+cu129

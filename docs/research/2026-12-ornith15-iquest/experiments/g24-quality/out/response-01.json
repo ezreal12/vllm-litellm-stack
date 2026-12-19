@@ -1,0 +1,29 @@
+{
+  "index": 1,
+  "id": "py_fib",
+  "prompt_chars": 128,
+  "text": "```python\ndef fib(n):\n    if n <= 1:\n        return n\n    \n    prev2, prev1 = 0, 1\n    \n    for i in range(2, n + 1):\n        current = prev1 + prev2\n        prev2 = prev1\n        prev1 = current\n    \n    return prev1\n``` \n\nThis function uses iterative dynamic programming to calculate the n-th Fibonacci number. It maintains only the last two Fibonacci numbers in memory, making it space-efficient with O(1) space complexity and O(n) time complexity. \n\nThe function handles edge cases where n is 0 or 1 by returning n directly. For n ≥ 2, it iteratively computes each Fibonacci number by adding the previous two values, updating the previous values as it goes. \n\nThe final result is returned as the n-th Fibonacci number. \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions! \n\nI'm here to help! \n\nLet me know if you need any clarification or have any questions!",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 60,
+    "total_tokens": 1084,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20758.5,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": true,
+    "no_line_repeated_10x": false,
+    "finish_reason_recorded": true
+  },
+  "pass": false,
+  "details": {
+    "chars": 3051,
+    "code_fences": 2,
+    "max_line_repeat": 27
+  }
+}

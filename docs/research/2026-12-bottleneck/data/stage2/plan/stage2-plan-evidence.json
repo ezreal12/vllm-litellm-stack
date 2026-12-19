@@ -1,0 +1,446 @@
+{
+  "artifact": "H-stage2-plan-evidence",
+  "run": "run_inst_af82cb368efc40538611_64",
+  "task": "w0 · wave 1 · profile write",
+  "created": "2026-12-03",
+  "scope": "read-only planning evidence; no server change, no experiment, no docker/HTTP/DB access",
+  "verdict_rule": "PASS/FAIL/BLOCKED is decided by Verifier-Team-Member reading the raw sources directly; this file is plan evidence, not a verdict.",
+  "id_source": {
+    "path": "docs/JOURNAL.md",
+    "lines": "192-201",
+    "sections": ["5.2 실행 승인 후 (ID4-ID7)", "5.3 조건부 (ID8-ID10)"]
+  },
+  "definitions": [
+    {
+      "id": 4,
+      "text": "APC 적중률·TTFT 측정: 공유 prefix 8k/12k/16k에서 prefix_cache_hits/queries, TTFT, KV 사용량.",
+      "source": "docs/JOURNAL.md:192",
+      "section": "5.2"
+    },
+    {
+      "id": 5,
+      "text": "compaction on/off: 16 vs 8, 입력 토큰·TTFT·tool_calls 보존·품질.",
+      "source": "docs/JOURNAL.md:193",
+      "section": "5.2"
+    },
+    {
+      "id": 6,
+      "text": "5×15k·util 0.70 확인: free 3,697 MiB, TTFT가 여전히 21초대인지.",
+      "source": "docs/JOURNAL.md:194",
+      "section": "5.2"
+    },
+    {
+      "id": 7,
+      "text": "3B/4B 모델 평가: Coder-3B(비상업), Qwen3-4B, Phi-4-mini의 prefill TTFT와 tool_calls 형식.",
+      "source": "docs/JOURNAL.md:195",
+      "section": "5.2"
+    },
+    {
+      "id": 8,
+      "text": "FP8/NVFP4 커널 스모크: vLLM 0.11.0이 sm_120 경로를 실제로 타는지.",
+      "source": "docs/JOURNAL.md:199",
+      "section": "5.3"
+    },
+    {
+      "id": 9,
+      "text": "KV 오프로드: 네이티브 경로가 생기면.",
+      "source": "docs/JOURNAL.md:200",
+      "section": "5.3"
+    },
+    {
+      "id": 10,
+      "text": "TP=2/GPU: 요구가 5×32k로 확정될 때만.",
+      "source": "docs/JOURNAL.md:201",
+      "section": "5.3"
+    }
+  ],
+  "thresholds": [
+    {
+      "id": 4,
+      "metric": "prefix_cache_hits 절대 증가 + TTFT p95",
+      "pass": "동일 고정 prefix(8k/12k/16k) 반복 시 vllm:prefix_cache_hits가 증가하고, 5×15k TTFT p95가 20,000 ms 이하(= 기존 21,300-21,400 ms 대비 약 7% 이상 감소)",
+      "fail": "hits가 증가하지 않음(APC off/evict/reset/prompt_logprobs), 또는 hits는 증가하나 TTFT p95가 20,000 ms를 넘음",
+      "baseline": "5동시 15k급 TTFT 21,300-21,400 ms",
+      "baseline_source": "docs/research/2026-12-bottleneck/A-baseline.md:27,61; docs/JOURNAL.md:1700-1705",
+      "threshold_source": "docs/research/2026-12-bottleneck/A-requirements.md:65,81; docs/research/2026-12-bottleneck/G-decisions.md:48 (U02 7% 개선 경로)",
+      "arithmetic": "21,300→20,000 = 1,300 ms = 6.10%; 21,400→20,000 = 1,400 ms = 6.54%; 7% of 21,300 = 1,491 ms, of 21,400 = 1,498 ms",
+      "note": "7%는 필요 하한 6.1-6.5%에 여유를 둔 계획 임계다. APC는 full block 단위·마지막 토큰 재계산 때문에 적중률 100%가 구조적으로 불가능하므로 적중률 단독 판정을 금지한다.",
+      "status": "미측정 (Stage 2 실행 전)"
+    },
+    {
+      "id": 5,
+      "metric": "입력 prompt_tokens p50 절감 + tool_calls 보존 + 품질",
+      "pass": "compaction on(16 또는 8)에서 off 대비 prompt_tokens p50가 10% 이상 감소하고, tool_calls 보존이 확인되며, 에이전트 과제 품질이 off 대비 악화되지 않음",
+      "fail": "입력 토큰 절감 <10%, tool_calls 누락, 또는 품질 회귀",
+      "baseline": "on 8,962 vs off 10,106 = -11.3% (prompt_tokens p50); complete p50 Δ+0.522%(노이즈); TTFT p50 Δ-3.628%",
+      "baseline_source": "docs/research/2026-12-bottleneck/C-compaction.md:51-53",
+      "threshold_source": "이 계획 문서가 정한 합격선(10%). C-compaction.md에 '10%' 문자가 있는 것은 아니다. 근거 측정 -11.3%가 이 임계를 1.3pp 초과한다.",
+      "arithmetic": "10,106 - 8,962 = 1,144; 1,144 / 10,106 = 11.32%",
+      "note": "코드 기본값은 16, 정책 문서는 8로 불일치한다. 품질·tool_calls 보존은 미측정이며, -11.3%는 16을 넘는 세션에서만 나온 값이다.",
+      "status": "미측정 (품질·tool_calls), 기존 측정은 토큰 절감만"
+    },
+    {
+      "id": 6,
+      "metric": "5×15k·util 0.70에서 성공률·TTFT·free·KV",
+      "pass": "5스트림 모두 HTTP 200, TTFT p95 ≤ 25,000 ms(D01), 부하 후 free ≥ 1,024 MiB, kv_cache_usage_perc ≤ 0.85",
+      "fail": "5스트림 중 하나라도 실패, TTFT p95 > 25,000 ms, free < 1,024 MiB, 또는 kv usage > 0.85",
+      "baseline": "util 0.70 KV 105,232 tokens, 5동시 부하 후 free 3,697 MiB (C01, 3동시 24k); 5×15k 필요 KV 76,800 tokens(프롬프트만, 산술)",
+      "baseline_source": "docs/research/2026-12-bottleneck/A-baseline.md:25-26; docs/research/2026-12-bottleneck/A-requirements.md:37,41-47; infra/README.md:232-234",
+      "threshold_source": "docs/JOURNAL.md:194 (ID6 정의); docs/JOURNAL.md:185 (D01 TTFT 25초); infra/README.md:230,232-234",
+      "arithmetic": "5 × 15,360 = 76,800; 105,232 - 76,800 = +28,432 tokens (프롬프트 KV만). 디코드 KV를 더하면 여유가 줄어든다.",
+      "note": "5×15k 정확 토큰 TTFT는 미측정. 가장 가까운 기존 측정은 5동시 24k 명목·실토큰 14,924(util 0.90) 21.3-21.4s다. util 0.70에서 5동시 15k는 미측정이다.",
+      "status": "미측정"
+    },
+    {
+      "id": 7,
+      "metric": "3B/4B 후보의 prefill TTFT와 tool_calls 형식",
+      "pass": "후보 모델이 5×15k(또는 32k)에서 기존 baseline 대비 prefill TTFT를 개선하고, tool_calls JSON 형식이 유효하며, 라이선스가 사용 목적과 맞음",
+      "fail": "TTFT 개선 없음, tool_calls 형식 실패, KV 예산 초과, 또는 라이선스 부적합",
+      "baseline": "M1 Coder-3B 36 KiB/token·5×32k 5.625 GiB·Qwen Research(비상업); M2 Qwen3-4B 144 KiB/token·22.5 GiB·Apache-2.0; M3 Phi-4-mini 128 KiB/token·20.0 GiB·MIT; M4 Gemma-3-4B 136 KiB/token(full-attn 상한)·21.25 GiB·Gemma Terms; M7 현 baseline 56 KiB/token·8.75 GiB·Apache-2.0",
+      "baseline_source": "docs/research/2026-12-bottleneck/D-models.md:25-31,41-47,69",
+      "threshold_source": "docs/JOURNAL.md:195 (ID7 정의); infra/README.md:210-213,232 (14.4GB 예산·free 1,024MiB)",
+      "arithmetic": "5 × 32,768 = 163,840 tokens; KV GiB = KV/token × 163,840. M2/M3/M4는 bf16 KV만으로 14.4GB 예산을 넘는다.",
+      "note": "모델 교체는 이번 작업에서 결정하지 않는다. M1은 상업 사용 시 탈락. M4는 SWA 실효 KV 미확인. M5 Llama-3.2-3B는 config 401로 KV 미확인.",
+      "status": "미측정 (모델 로드·TTFT·tool_calls 실행 전)"
+    },
+    {
+      "id": 8,
+      "metric": "sm_120에서 FP8/NVFP4 커널 경로 진입 스모크",
+      "pass": "vLLM 0.11.0이 해당 플래그로 기동하고, 기동 로그가 sm_120 경로를 보이며, 단일 스모크 요청이 HTTP 200과 유효 출력을 반환",
+      "fail": "기동 실패, 경로 미진입, HTTP 비200, 또는 품질 가드레일 미달",
+      "baseline": "sm_120 전용 커널은 존재하나 vLLM 0.11.0 실제 경로는 미확인. FP8 KV 30k 하드검색 82% vs BF16 88%",
+      "baseline_source": "docs/JOURNAL.md:100; docs/research/2026-12-bottleneck/D-kv-compression.md:40,71; docs/research/2026-12-bottleneck/G-decisions.md:50 (U04)",
+      "threshold_source": "docs/JOURNAL.md:199 (ID8 정의); docs/JOURNAL.md:205 (fp8 KV 기각)",
+      "arithmetic": "없음(이진 스모크). 성능 수치는 미측정.",
+      "note": "fp8 KV는 품질 24/30→8/30으로 이미 기각(D03). ID8은 커널 경로 확인이지 fp8 KV 채택 결정이 아니다.",
+      "status": "blockers_present (verdict_pending_verifier)"
+    },
+    {
+      "id": 9,
+      "metric": "KV 오프로드 경로·TTFT 비용",
+      "pass": "vLLM 0.11.0 네이티브 KV 오프로드 경로가 존재하고, 용량 증가 대비 TTFT 증가가 SLO 안에 듦",
+      "fail": "네이티브 경로 없음, 또는 PCIe 병목으로 TTFT SLO 초과",
+      "baseline": "vLLM 0.11.0은 OffloadingConnector/LMCache 커넥터 경로만 있고 '설정만 켜는' 네이티브 KV 오프로드는 없음. PCIe 5.0 64GB/s는 HBM의 약 2%; 50GB KV 회수 800ms vs HBM 15ms",
+      "baseline_source": "docs/research/2026-12-bottleneck/D-kv-compression.md:31,54,64,70,92; docs/JOURNAL.md:200",
+      "threshold_source": "docs/JOURNAL.md:200 (ID9 정의); infra/README.md:231-234",
+      "arithmetic": "50GB / 64GB/s ≈ 0.78s (PCIe); 50GB / HBM 대역폭 ≈ 15ms (문서 인용)",
+      "note": "TTFT 비용은 이 카드·이 PCIe 링크에서 미측정.",
+      "status": "blockers_present (verdict_pending_verifier)"
+    },
+    {
+      "id": 10,
+      "metric": "TP=2 기동·5×32k 적재·TTFT/큐",
+      "pass": "TP=2로 vLLM이 healthy, 5×32k KV가 적재되고, TTFT/큐 p95가 SLO 안에 듦",
+      "fail": "TP=2 기동 실패, KV 부족, 또는 TTFT/큐 SLO 초과",
+      "baseline": "단일 16GB GPU, 5×32k KV 8.75 GiB(M7). 5×32k TTFT 49.39-49.40s, 큐 p95 57.5/105/105s",
+      "baseline_source": "docs/research/2026-12-bottleneck/A-baseline.md:29; docs/research/2026-12-bottleneck/D-models.md:42,49; infra/README.md:326-329",
+      "threshold_source": "docs/JOURNAL.md:201 (ID10 정의); docs/JOURNAL.md:207 (5×32k 기본 약속 제외)",
+      "arithmetic": "5 × 32,768 = 163,840 tokens; M7 56 KiB/token × 163,840 = 8.75 GiB",
+      "note": "TP=2 구매는 이번 작업에서 결정하지 않는다. WSL2에서 vLLM TP 경로는 검증 기록이 없다.",
+      "status": "blockers_present (verdict_pending_verifier)"
+    }
+  ],
+  "baselines": [
+    {
+      "id": "B1",
+      "workload": "단일 웜 512/256",
+      "config": "C01, util0.70, seqs3, 16-bit",
+      "concurrency": 1,
+      "ttft": "144.152 / 156.278 / 154.779 ms (중앙 154.779)",
+      "queue_p95": "미측정",
+      "itl_p95": "미측정",
+      "kv": "105,232 tokens",
+      "free_after_load": "3,697 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:25"
+    },
+    {
+      "id": "B2",
+      "workload": "3동시 24k nominal",
+      "config": "C01, util0.70, seqs3, 16-bit",
+      "concurrency": 3,
+      "ttft": "약 5.8 s",
+      "queue_p95": "미측정",
+      "itl_p95": "21.341 / 21.231 / 21.219 ms (중앙 21.231)",
+      "kv": "105,232 tokens",
+      "free_after_load": "3,697 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:26"
+    },
+    {
+      "id": "B3",
+      "workload": "5동시 24k nominal → 실토큰 14,924",
+      "config": "Instruct, util0.90, seqs5, batch 2048",
+      "concurrency": 5,
+      "ttft": "21.3~21.4 s",
+      "queue_p95": "5 s",
+      "itl_p95": "26.758 ms",
+      "kv": "kv peak 0.0911 (비율)",
+      "free_after_load": "미측정",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:27; docs/JOURNAL.md:1700-1705"
+    },
+    {
+      "id": "B4",
+      "workload": "5동시 24k nominal (Q4)",
+      "config": "Instruct, util0.90",
+      "concurrency": 5,
+      "ttft": "29,928.65 ms (p50)",
+      "queue_p95": "미측정",
+      "itl_p95": "27.14 ms",
+      "kv": "165,456 tokens (boot)",
+      "free_after_load": "306 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:28"
+    },
+    {
+      "id": "B5",
+      "workload": "5동시 32k 실토큰 32,103",
+      "config": "Instruct, util0.90",
+      "concurrency": 5,
+      "ttft": "49.39 / 49.40 / 49.40 s (p50)",
+      "queue_p95": "57.5 / 105 / 105 s",
+      "itl_p95": "1,187.8 / 1,186.0 / 1,189.4 ms",
+      "kv": "kv usage 0.8666 / 0.9038 / 0.9721",
+      "free_after_load": "미측정",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:29"
+    },
+    {
+      "id": "B6",
+      "workload": "5동시 24k, fp8 KV",
+      "config": "C01, util0.55, fp8",
+      "concurrency": 5,
+      "ttft": "7,489.61 / 423.73 / 450.28 ms",
+      "queue_p95": "미측정",
+      "itl_p95": "21.78 / 21.32 / 21.67 ms",
+      "kv": "120,976 tokens",
+      "free_after_load": "6,017 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:30"
+    },
+    {
+      "id": "B7",
+      "workload": "5동시 24k, ngram off",
+      "config": "C01, util0.55, 16-bit",
+      "concurrency": 5,
+      "ttft": "5,613 / 5,460 / 5,524 ms",
+      "queue_p95": "미측정",
+      "itl_p95": "26.27 / 26.27 / 26.35 ms",
+      "kv": "미측정",
+      "free_after_load": "6,021 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:31"
+    },
+    {
+      "id": "B8",
+      "workload": "util 사다리 3동시 24k",
+      "config": "C01, util0.60/0.65/0.70, seqs3",
+      "concurrency": 3,
+      "ttft": "미측정",
+      "queue_p95": "미측정",
+      "itl_p95": "미측정",
+      "kv": "75,392 / 90,304 / 105,232 tokens",
+      "free_after_load": "5,321 / 4,481 / 3,697 MiB",
+      "source": "docs/research/2026-12-bottleneck/A-baseline.md:32"
+    },
+    {
+      "id": "DIST",
+      "workload": "opencode 전체 DB 프롬프트 분포 (all_projects)",
+      "config": "prompt/input tokens only",
+      "concurrency": null,
+      "ttft": "미측정",
+      "queue_p95": "미측정",
+      "itl_p95": "미측정",
+      "kv": "p50 1,066.0; p95 16,204.5 tokens; total_requests 22,511; total_sessions 772",
+      "free_after_load": "미측정",
+      "source": "docs/research/2026-12-bottleneck/data/opencode_distribution.json:34-35,37; docs/research/2026-12-bottleneck/H-opencode-distribution.md:36"
+    }
+  ],
+  "model_license_kv": [
+    {
+      "id": "M1",
+      "model": "Qwen2.5-Coder-3B-Instruct",
+      "params": "3.09B",
+      "kv_per_token": "36 KiB",
+      "kv_5x32k": "5.625 GiB",
+      "license": "Qwen Research (비상업)",
+      "tool_call_evidence": "카드에 tool-call 명시 없음 → 미확인",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:25,41,69"
+    },
+    {
+      "id": "M2",
+      "model": "Qwen3-4B",
+      "params": "4.0B",
+      "kv_per_token": "144 KiB",
+      "kv_5x32k": "22.5 GiB",
+      "license": "Apache-2.0",
+      "tool_call_evidence": "카드가 tool calling 명시",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:26,45"
+    },
+    {
+      "id": "M3",
+      "model": "Phi-4-mini-instruct",
+      "params": "3.8B",
+      "kv_per_token": "128 KiB",
+      "kv_5x32k": "20.0 GiB",
+      "license": "MIT",
+      "tool_call_evidence": "Tool-enabled function-calling format 명시",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:27,43"
+    },
+    {
+      "id": "M4",
+      "model": "Gemma-3-4B-IT",
+      "params": "4.30B",
+      "kv_per_token": "136 KiB (full-attn 가정 상한)",
+      "kv_5x32k": "21.25 GiB",
+      "license": "Gemma Terms",
+      "tool_call_evidence": "카드에 tool-call 수치 없음 → 미확인",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:28,44"
+    },
+    {
+      "id": "M5",
+      "model": "Llama-3.2-3B-Instruct",
+      "params": "3.21B",
+      "kv_per_token": "미확인 (config 401)",
+      "kv_5x32k": "미확인",
+      "license": "Llama 3.2 Community",
+      "tool_call_evidence": "단일 tool call 제약 명시",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:29,47,75"
+    },
+    {
+      "id": "M7",
+      "model": "Qwen2.5-7B-Instruct (현 baseline)",
+      "params": "7.61B",
+      "kv_per_token": "56 KiB",
+      "kv_5x32k": "8.75 GiB",
+      "license": "Apache-2.0",
+      "tool_call_evidence": "JSON·구조화 출력 강조, tool-call 명시 미확인",
+      "source": "docs/research/2026-12-bottleneck/D-models.md:31,42,49"
+    }
+  ],
+  "blockers": [
+    {
+      "id": 8,
+      "status": "blockers_present (verdict_pending_verifier)",
+      "reasons": [
+        "fp8 KV는 품질 24/30→8/30으로 이미 기각(D03). ID8 스모크는 fp8 KV 채택 결정과 분리해야 한다.",
+        "sm_120에서 vLLM 0.11.0의 FP8/NVFP4 실제 경로는 미확인(U04).",
+        "서버 플래그 변경·재기동이 필요하고, 이 Task는 서버 변경 0건·실험 금지다.",
+        "실행 시 같은 Task 안에 원복 절차와 docker compose ps·phase2_check.py 확인이 필요하다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:100",
+        "docs/JOURNAL.md:199",
+        "docs/JOURNAL.md:205",
+        "docs/research/2026-12-bottleneck/G-decisions.md:50",
+        "docs/research/2026-12-bottleneck/D-kv-compression.md:71"
+      ],
+      "unblock": "사용자 실행 승인 + 실험 플래그/컨테이너 격리 + 원복 절차 + 30k 하드검색 품질 가드레일"
+    },
+    {
+      "id": 9,
+      "status": "blockers_present (verdict_pending_verifier)",
+      "reasons": [
+        "vLLM 0.11.0에 '설정만 켜는' 네이티브 KV 오프로드가 없다. OffloadingConnector/LMCache 커넥터 경로뿐이다.",
+        "PCIe 5.0 64GB/s는 HBM의 약 2%이고, 50GB KV 회수는 HBM 15ms vs CPU DRAM 800ms다.",
+        "이 카드·이 PCIe 링크에서 TTFT 비용이 미측정이다.",
+        "설정 변경·서버 재기동이 필요하고 이 Task는 실행 금지다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:200",
+        "docs/research/2026-12-bottleneck/D-kv-compression.md:31,54,64,70,92"
+      ],
+      "unblock": "vLLM 네이티브 KV 오프로드 경로 등장 + 실행 승인 + 원복/측정 계획"
+    },
+    {
+      "id": 10,
+      "status": "blockers_present (verdict_pending_verifier)",
+      "reasons": [
+        "ID10은 '요구가 5×32k로 확정될 때만'인데, 5×32k는 기본 약속에서 제외됐다(D02).",
+        "TP=2는 GPU 2장 구매가 전제이며, 이번 작업에서 구매를 결정하지 않는다.",
+        "WSL2에서 vLLM TP 경로는 검증 기록이 없다(SGLang TP=2 SIGFPE 사례만 있음).",
+        "하드웨어·서버 구성 변경이 필요하고 이 Task는 실행 금지다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:201",
+        "docs/JOURNAL.md:207",
+        "docs/research/2026-12-bottleneck/G-decisions.md:32",
+        "infra/README.md:326-329"
+      ],
+      "unblock": "5×32k 요구 확정 + 사용자 구매 승인 + TP=2 선검증(1·4단계) + 원복 절차"
+    },
+    {
+      "id": 7,
+      "status": "PLANNED / EVALUATION ONLY",
+      "reasons": [
+        "모델 교체는 이번 작업에서 결정하지 않는다(D06 보류).",
+        "M1은 비상업 라이선스라 상업 사용 시 탈락한다.",
+        "M2/M3/M4는 bf16 KV만으로 5×32k 14.4GB 예산을 넘는다. fp8 KV는 기각됐다.",
+        "M4 SWA 실효 KV, M5 Llama config는 미확인이다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:195",
+        "docs/research/2026-12-bottleneck/D-models.md:41-47,69-71,75-79",
+        "docs/research/2026-12-bottleneck/G-decisions.md:31"
+      ],
+      "unblock": "사용자 모델 교체 승인 + 라이선스 확인 + fp8 KV 예외 또는 슬롯/컨텍스트 조정 승인"
+    },
+    {
+      "id": 6,
+      "status": "PLANNED / UNMEASURED",
+      "reasons": [
+        "5×15k 정확 토큰 TTFT는 미측정이다.",
+        "util 0.70에서 5동시 15k는 미측정이다.",
+        "util 변경은 서버 재기동이 필요하다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:194",
+        "docs/research/2026-12-bottleneck/A-baseline.md:27,64",
+        "docs/research/2026-12-bottleneck/A-requirements.md:47"
+      ],
+      "unblock": "실행 승인 + util 0.90→0.70 변경/원복 절차 + 5×15k 하네스"
+    },
+    {
+      "id": 4,
+      "status": "PLANNED / UNMEASURED",
+      "reasons": [
+        "APC 효능(hits·TTFT p95)은 Stage 2 ID4 전까지 미확인이다.",
+        "APC는 V1 기본 on이라 설정 변경은 없지만, 측정에는 서버 부하·메트릭 수집이 필요하다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:192",
+        "docs/research/2026-12-bottleneck/B-apc.md:88-93",
+        "docs/research/2026-12-bottleneck/H-stage1-completion.md:132"
+      ],
+      "unblock": "실행 승인 + 8k/12k/16k 고정 prefix 하네스 + Prometheus prefix_cache_hits/queries 수집"
+    },
+    {
+      "id": 5,
+      "status": "PLANNED / UNMEASURED",
+      "reasons": [
+        "품질·tool_calls 보존은 on/off 비교가 없다.",
+        "훅은 컨테이너 쓰기 레이어에 docker cp로 들어가 있어 force-recreate 시 사라질 수 있다."
+      ],
+      "sources": [
+        "docs/JOURNAL.md:193",
+        "docs/research/2026-12-bottleneck/C-compaction.md:45,68-73"
+      ],
+      "unblock": "실행 승인 + 과제 세트 품질 비교 + 훅 재주입/영구 마운트 절차"
+    }
+  ],
+  "rollback_and_verification": {
+    "applies_to": "모든 서버 변경 실험(ID6 util, ID8 flags, ID10 TP, ID4 APC flag, ID5 compaction env)",
+    "pre_change": [
+      "docker compose config > <artifact>.before.txt (비밀값 출력 금지)",
+      "docker compose ps > <artifact>.before.txt",
+      "변경 대상 .env/compose 값의 현재 값을 기록(키 값은 기록하지 않음)"
+    ],
+    "post_test": [
+      "변경 값을 원래 값으로 되돌린다.",
+      "docker compose up -d 로 재기동한다.",
+      "docker compose ps 로 vllm healthy, litellm Up, prometheus Up 확인.",
+      "python infra/scripts/phase2_check.py 실행, exit 0 확인(AGENTS.md §2의 10/10).",
+      "원복 후 git diff -- infra 가 비어 있음을 확인한다."
+    ],
+    "forbidden": [
+      "커밋·푸시·강제 리셋·볼륨 삭제",
+      "사용자 승인 없는 운영 기본값(model, util, KV dtype, slots, batch) 영구 변경",
+      "infra/.env 또는 API 키 읽기/출력"
+    ],
+    "this_task": "서버 변경 0건. 따라서 docker compose ps·phase2_check.py는 실행 대상이 아니다. 증거: git status --porcelain -- infra 출력 없음."
+  }
+}

@@ -1,0 +1,6749 @@
+{
+  "schema_version": "1.0",
+  "tool": "bench_5x15k",
+  "label": "g16-iquest-vllm0202-b8192-u085-r1",
+  "timestamp": "2026-12-09T03:14:22.830267+00:00",
+  "command": ".opencode\\state\\ornith15-iquest\\bench_5x15k_fix.py --base-url http://127.0.0.1:18012/v1 --vllm-base-url http://127.0.0.1:18012 --model iquest14 --streams 5 --prompt-tokens 15320 --shared-overhead 23 --max-tokens 1024 --reps 1 --prompt-mode shared --cold-reset none --trace --cold-mode warm --label g16-iquest-vllm0202-b8192-u085-r1 --out-dir docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics",
+  "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\.opencode\\state\\ornith15-iquest\\bench_5x15k_fix.py",
+  "script_sha256": "6f7b8a0db13a8fe77b56ffa3d41bf16738129d38dee48de07de06a5e0df321d9",
+  "config": {
+    "base_url": "http://127.0.0.1:18012/v1",
+    "vllm_base_url": "http://127.0.0.1:18012",
+    "model": "iquest14",
+    "streams": 5,
+    "prompt_tokens_nominal": 15320,
+    "prompt_prefix_tokens_actual": 15320,
+    "max_tokens": 1024,
+    "reps": 1,
+    "prompt_mode": "shared",
+    "cold_mode": "warm",
+    "cold_reset": "none",
+    "timeout_s": 600.0,
+    "trace_enabled": true,
+    "gpu_sampling": true
+  },
+  "runs": [
+    {
+      "streams": 5,
+      "success": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "prompt_tokens_nominal": 15320,
+      "prompt_prefix_tokens_actual": 15320,
+      "prompt_tokens_p50": 15320.0,
+      "output_tokens_p50": 198.0,
+      "output_tokens_p95": 301.2,
+      "ttft_ms_p50": 678.5875000059605,
+      "ttft_ms_p95": 739.5006400067359,
+      "ttft_ms_min": 620.1834999956191,
+      "ttft_ms_max": 739.9788000038825,
+      "itl_ms_p50": 24.27439999883063,
+      "itl_ms_p95": 28.847159989527427,
+      "tok_per_s_stream_min": 23.589805856696128,
+      "tok_per_s_stream_max": 37.93214947637501,
+      "tok_per_s_total": 109.06638809023265,
+      "prefill_tok_s": 81199.86182486008,
+      "prefill_tok_s_source": "metrics",
+      "queue_ms_p95": 300.0,
+      "kv_cache_usage_peak": 0.24968851233491152,
+      "waiting_max": 0.0,
+      "preempt_count": 0.0,
+      "vram_free_after_mib": 612.0,
+      "finish_reason_counts": {
+        "stop": 5
+      },
+      "http_5xx": 0,
+      "connection_errors": 0,
+      "rep": 0,
+      "cold": false,
+      "cache_state": "warm",
+      "prompt_mode": "shared",
+      "wall_s": 8.545254099997692,
+      "vram_free_min_mib": 612.0,
+      "d01": {
+        "overall": false,
+        "checks": {
+          "concurrency": {
+            "value": 5,
+            "threshold": 5,
+            "pass": true
+          },
+          "prompt_tokens": {
+            "value": 15320.0,
+            "threshold": 15360,
+            "pass": true
+          },
+          "output_tokens": {
+            "value": 301.2,
+            "threshold": 1024,
+            "pass": false
+          },
+          "success": {
+            "value": 1.0,
+            "threshold": 1.0,
+            "pass": true
+          },
+          "ttft_p95": {
+            "value": 739.5006400067359,
+            "threshold": 25000.0,
+            "pass": true
+          },
+          "free_mib": {
+            "value": 612.0,
+            "threshold": 1024,
+            "pass": false
+          }
+        }
+      },
+      "trace": [
+        {
+          "t_ms": 620.1834999956191,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 679.4636000122409,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 676.7970999935642,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 678.5875000059605,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 740.2837999979965,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 741.5738000127021,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 737.5880000181496,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 739.0101000200957,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 739.9788000038825,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 769.5093000074849,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 768.5273000097368,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 765.5670000240207,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 767.753200023435,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 767.0224000175949,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 798.0932999926154,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 797.0933000033256,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 795.4910999978893,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 794.1729000012856,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 796.3542000215966,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 823.9072000142187,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 825.654799991753,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 826.8214999989141,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 824.889700015774,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 822.7891999995336,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 851.6882999974769,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 853.4956999938004,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 850.5582000070717,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 854.7284000087529,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 852.79640002409,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 881.1963000043761,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 883.2260000053793,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 882.1649999881629,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 880.5580000043847,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 879.2454000213183,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 908.798000018578,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 910.5848000035621,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 907.6469000137877,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 911.809599987464,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 909.8741000052541,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 937.0754999981727,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 938.8260999985505,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 939.9900000134949,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 938.0588000058196,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 935.9631000261288,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 965.5323000042699,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 964.3114000209607,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 968.4693999879528,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 966.5427000145428,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 967.4866999848746,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 996.5957000094932,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 993.8987000205088,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 992.6089000073262,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 994.7860000247601,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 995.6913999922108,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1022.9930000205059,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1024.802500003716,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1021.8737000250258,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1024.055000016233,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1026.08290000353,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1053.5784999956377,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1052.5632000062615,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1050.9577000048012,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1051.7982000019401,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1049.7048000106588,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1080.300300003728,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1081.2072000117041,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1082.1633999876212,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1083.3477000123821,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1079.300500015961,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1107.745999994222,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1110.6581999920309,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1108.752900006948,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1109.6931000065524,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1106.7331000231206,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1136.6784000128973,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1137.5631000264548,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1139.6013000048697,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1138.5605999967083,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1135.5863000208046,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1166.074300010223,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1165.3916999930516,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1168.2479000010062,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1164.217000012286,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1167.2924000013154,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1195.0287999934517,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1196.207000000868,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1193.505200004438,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1194.326299999375,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1192.2235000238288,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1224.901800014777,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1223.8847999833524,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1222.2843000199646,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1223.121400020318,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1221.0270000214223,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1250.623200001428,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1251.5154000138864,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1253.5526000137907,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1252.5065999943763,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1249.5367000228725,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1278.871100017568,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1281.7223999882117,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1280.6865999882575,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1277.724000014132,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1279.9166000040714,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1307.4948000139557,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1309.233400010271,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1310.4399000003468,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1306.3784000114538,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1308.5534000128973,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1338.6113000160549,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1335.9441000211518,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1337.6534999988507,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1334.688200004166,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1336.8681000138167,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1364.7621000127401,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1363.4968000114895,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1367.664399993373,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1365.7382000237703,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1366.6480999963824,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1395.6147000135388,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1394.582699984312,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1393.7621000222862,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1393.024000019068,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1391.7078000085894,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1421.3074000144843,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1424.169100006111,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1422.268200025428,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1423.2001999916974,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1420.2360000053886,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1449.2524999950547,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1448.0146999994759,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1452.1918999962509,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1451.1536000063643,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1450.3184000204783,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1478.028900019126,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1480.8820000034757,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1476.8253000220284,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1479.0438000054564,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1479.9615000083577,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1506.4325999992434,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1508.1722000031732,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1509.3089000147302,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1507.395600026939,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1505.3169000020716,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1537.7092999988236,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1536.7027999891434,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1535.1011000166181,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1535.9530000132509,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1533.8606000004802,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1563.9334000006784,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1564.8342000204138,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1562.7725000085775,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1565.8269999839831,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1566.9926000118721,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1592.147000017576,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1590.9077000105754,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1595.0776000099722,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1593.1481000152417,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1594.057599984808,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1620.2607000013813,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1618.9916000002995,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1621.251900010975,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1623.2706000155304,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1622.2238999907859,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1649.084300006507,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1650.0114000227768,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1652.0436000137124,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1651.010800007498,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1648.0369000055362,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1680.7272000005469,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1679.7379000054207,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1678.9176000165753,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1678.1700999999885,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1676.8540000193752,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1708.9182999916375,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1706.2516000005417,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1704.9478000262752,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1707.1385000017472,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1708.0759000091348,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1734.3926000175998,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1737.213399988832,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1733.171100000618,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1736.2293000041973,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1735.4246000177227,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1763.2182000088505,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1766.059999994468,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1762.0115000172518,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1765.076699986821,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1764.2367000225931,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1791.777100006584,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1794.6094000071753,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1790.5431000108365,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1793.6271000071429,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1792.820800008485,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1823.6586000130046,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1821.013300010236,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1819.742000021506,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1821.9385000120383,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1822.9019999853335,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1848.4774999960791,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1850.2198999922257,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1851.3923000136856,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1847.3394000029657,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1849.5197000156622,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1876.6479000041727,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1879.5366999984253,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1877.6513000193518,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1878.5701000015251,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1875.6026000191923,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1905.261200008681,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1907.0044000109192,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1904.0464000136126,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1906.2288000131957,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1908.2535000052303,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1935.1605999981984,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1933.6011999985203,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1936.440899997251,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1932.3875000118278,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1934.578500018688,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1962.0300999959,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1964.9196999962442,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1960.8592000149656,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1963.9216999930795,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1963.090800010832,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1993.2951999944635,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1990.6360000022687,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1991.511600004742,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1989.4155000220053,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 1992.4864000058733,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2019.5722999924328,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2018.3268000255339,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2021.4024999877438,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2022.5445000105537,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2020.6054000009317,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2047.445100004552,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2050.317499990342,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2046.3344000163488,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2048.5401000187267,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2049.4693999935407,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2075.916200003121,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2078.771100001177,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2077.728100004606,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2076.899300009245,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2074.79380001314,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2107.5547999935225,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2106.54720000457,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2104.931800015038,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2103.6234000057448,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2105.8070000144653,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2132.9367000143975,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2135.849499987671,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2134.8532999982126,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2134.022400015965,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2131.9386000104714,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2164.6696999960113,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2161.99960000813,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2163.7618000095244,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2160.812900023302,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2162.9938000114635,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2190.2512999949977,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2193.1075000029523,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2192.0847999863327,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2189.1111000149976,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2191.2953999999445,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2217.594600020675,
+          "index": 4,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2221.821999992244,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2219.092900020769,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2219.9013000063132,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2220.8268000104,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2247.712800017325,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2250.554900005227,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2249.524599988945,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2248.7080999999307,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2278.6915999895427,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2277.7178999967873,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2276.145900017582,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2276.9984000187833,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2302.4128999968525,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2299.7579000075348,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2301.4814000052866,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2300.6532000144944,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2324.5352000230923,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2326.6188999987207,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2325.577499985229,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2323.9633000048343,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2350.6126000138465,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2348.718799999915,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2349.6428999933414,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2348.033899994334,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2374.809400003869,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2372.9240000247955,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2373.865500005195,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2372.2457000112627,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2396.5900000184774,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2399.4438000081573,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2398.3920000027865,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2397.5592000060715,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2420.9083000023384,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2420.213400007924,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2423.042600014014,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2421.9892999972217,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2445.022700005211,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2447.0728999876883,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2444.38210001681,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2446.0825999849476,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2471.122499991907,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2470.124899991788,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2469.3134000117425,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2468.581599998288,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2493.2251000136603,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2494.168500008527,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2492.5619999994524,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2495.3862999973353,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2519.588900002418,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2517.7242000063416,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2517.0029000146315,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2518.7214000034146,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2541.699900000822,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2541.016600007424,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2543.804299988551,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2542.759300005855,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2565.551800013054,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2566.5599000058137,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2564.953199995216,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2567.757699987851,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2589.889100025175,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2589.207400014857,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2590.9162999887485,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2592.062600015197,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2616.3085000007413,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2613.6568000074476,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2615.389199985657,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2614.5630000100937,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2638.7834000051953,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2639.781600009883,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2638.175300002331,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2640.971399989212,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2662.9383000254165,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2664.9972000159323,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2663.9470999944024,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2662.339000002248,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2687.127600016538,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2689.239200000884,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2686.5534000098705,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2688.270599988755,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2713.0916999885812,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2712.073300004704,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2710.4841000109445,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2711.31020001485,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2734.5560000103433,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2737.389499990968,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2735.463900025934,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2736.4035999926273,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2759.0270999935456,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2759.892600006424,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2760.8303999877535,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2761.9895999960136,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2784.788799996022,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2785.964300011983,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2783.2790999964345,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2784.116000024369,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2809.965899999952,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2808.9679999975488,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2808.1493000208866,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2807.4080999940634,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2832.131000002846,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2834.2139000014868,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2831.5368000185117,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2833.2433000032324,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2856.1576000065543,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2855.491599999368,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2858.306600013748,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2857.253900001524,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2880.340300005628,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2882.407900004182,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2881.3745999941602,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2879.7518000064883,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2903.8055000128224,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2906.6329000052065,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2904.722600011155,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2905.6434000085574,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2928.674399998272,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2930.7449999905657,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2928.035799995996,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2929.7421000082977,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2953.172000008635,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2952.472500008298,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2954.204999987269,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2955.3446999925654,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2977.665500016883,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2978.6479999893345,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2979.792500002077,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 2977.075800008606,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3002.372299990384,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3003.5676000115927,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3000.866500020493,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3001.689600001555,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3025.8897000167053,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3026.8669000070076,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3025.267699995311,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3028.0714000109583,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3050.0161000236403,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3049.3324999988545,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3052.1376999968197,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3051.0948000010103,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3076.26609998988,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3075.2621999999974,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3073.658500012243,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3074.4887000182644,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3099.3052999838255,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3100.502899993444,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3097.8017000015825,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3098.631500004558,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3121.531300013885,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3122.3825000051875,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3124.3809000006877,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3123.336399992695,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3146.03669999633,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3147.7727000019513,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3148.9263999974355,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3147.002400015481,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3171.326100011356,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3173.366900009569,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3172.323899983894,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3170.7076000166126,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3194.692200020654,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3195.539100008318,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3197.541600005934,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3196.4646999840625,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3219.243400002597,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3218.610300013097,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3220.3172000008635,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3221.4392999885604,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3245.8942999946885,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3244.8884999903385,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3244.067300023744,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3243.326199997682,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3267.328500020085,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3269.055599987041,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3268.25760002248,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3270.2873999951407,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3292.231300001731,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3293.180200009374,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3294.3382000084966,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3291.6243000072427,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3318.552200013073,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3315.8734000171535,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3316.7031000193674,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3317.6192000100855,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3341.5656999859493,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3342.749500006903,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3340.827800013358,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3340.075899992371,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3366.0543999867514,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3367.275399999926,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3364.5680000190623,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3365.3801000036765,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3388.7112000084016,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3389.6817000058945,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3390.8383999951184,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3388.1205999932718,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3412.939700006973,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3413.9150000119116,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3412.315599998692,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3415.120699995896,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3439.3459999992047,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3438.340499997139,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3436.745500017423,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3437.5753000203986,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3461.557600006927,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3460.8760999981314,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3463.683200010564,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3462.619199999608,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3486.8075999838766,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3488.02620000788,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3485.334700002568,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3486.1747000250034,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3509.9267000041436,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3510.8852999983355,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3509.314599999925,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3512.154500000179,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3534.75150000304,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3533.162000006996,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3534.010200004559,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3536.035700002685,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3558.96669998765,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3560.1425000058953,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3557.4405000079423,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3558.2758000236936,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3582.3136000253726,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3583.284599997569,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3584.4454999896698,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3581.7258000024594,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3606.5376000187825,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3608.6508999869693,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3607.6143000100274,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3605.998700018972,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3630.666100012604,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3632.722600013949,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3630.0298999994993,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3631.7277000052854,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3656.9243000121787,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3655.925600003684,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3655.1147999998648,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3654.3721000198275,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3680.240599991521,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3678.6765000142623,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3681.493899988709,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3679.5689999999013,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3703.7151000113226,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3705.760699987877,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3703.0329999979585,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3704.715900006704,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3729.901000013342,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3728.8976999989245,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3727.2828000131994,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3728.1326000229456,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3753.359399997862,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3751.769599999534,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3754.5771000150125,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3752.6598000258673,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3775.795699999435,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3776.6549000225496,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3777.5955999968573,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3778.731800004607,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3802.653399994597,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3801.6883000091184,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3800.0871000112966,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3800.9190000011586,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3826.6837999981362,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3824.021600012202,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3824.8504000075627,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3825.7839999860153,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3848.9221000054386,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3849.885500007076,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3851.07699999935,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3848.374799999874,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3873.021300008986,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3875.0946999934968,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3872.397800005274,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3874.0988000063226,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3899.3236999958754,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3898.3295999933034,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3897.5151000195183,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3896.77630001097,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3923.443200008478,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3922.459399997024,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3921.6559000196867,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3920.9165000065695,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3945.3043000248726,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3944.62600001134,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3947.4430000118446,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3946.4292000047863,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3969.159900007071,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3972.024299990153,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3970.9960999898612,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3970.1639999984764,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3993.928000010783,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3995.9721000050195,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3993.245100020431,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 3994.9330000090413,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4019.02649999829,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4020.2235000033397,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4018.3225000218954,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4017.5917000160553,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4042.5699000188615,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4041.874899994582,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4044.7095000126865,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4043.7162999878637,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4066.7609000229277,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4068.855599995004,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4067.8470999991987,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4066.2612000014633,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4090.878500021063,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4093.7501000007614,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4092.736299993703,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4091.9587000098545,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4115.990899997996,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4117.20979999518,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4114.564200019231,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4115.42560000089,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4140.591000003042,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4142.7665000082925,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4141.801199992187,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4140.229300013743,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4164.055900007952,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4166.138000000501,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4165.11589998845,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4163.5466000007,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4186.953900003573,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4187.846900022123,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4188.825799996266,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4190.013100014767,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4215.315200010082,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4214.323099993635,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4213.537100004032,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4212.849500006996,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4236.809300025925,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4238.984399999026,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4237.983400002122,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4236.405700008618,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4260.840100003406,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4260.176900017541,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4263.005899993004,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4261.980699986452,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4286.789500009036,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4285.228699998697,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4288.078899990069,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4286.18640001514,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4309.13540002075,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4310.043000004953,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4312.139699992258,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4311.121300008381,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4333.772500016494,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4334.789599990472,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4335.960900003556,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4333.3123000047635,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4358.274900005199,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4360.390199988615,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4359.407499985537,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4357.832700014114,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4383.681900013471,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4382.702300004894,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4381.899800006067,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4381.163300015032,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4405.31010000268,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4406.276800000342,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4408.312499988824,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4407.2592000011355,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4430.74670000351,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4430.05650001578,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4431.796799995936,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4432.952100003604,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4456.357899995055,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4453.7057999987155,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4454.5602000143845,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4455.491200002143,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4479.720700008329,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4478.161200007889,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4479.019100021105,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4481.047100009164,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4502.82920000609,
+          "index": 2,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4502.15179999941,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4504.969900008291,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4503.919399983715,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4528.343499987386,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4529.583299998194,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4526.938399998471,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4550.403000001097,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4553.238899999997,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4552.200100006303,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4574.315200006822,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4576.093100011349,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4577.267199987546,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4600.297400000272,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4601.532700005919,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4598.847500019474,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4622.925000003306,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4625.766599987401,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4624.743299995316,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4649.007700005313,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4650.201300013578,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4647.491900017485,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4673.3222999901045,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4671.724700019695,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4674.559200007934,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4697.146399994381,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4698.398400010774,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4695.709199993871,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4721.022799989441,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4722.19580001547,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4719.503700005589,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4746.86469999142,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4744.214200007264,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4745.938699983526,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4769.8918000096455,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4771.072400006233,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4768.40960001573,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4792.369700007839,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4794.110199989518,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4795.255800010636,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4816.522200009786,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4818.262999993749,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4819.42899999558,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4842.468799994094,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4843.660599988652,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4840.965400013374,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4867.894299997715,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4865.223400003742,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4866.938199993456,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4891.853900015121,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4890.964999998687,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4889.367600000696,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4915.812299994286,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4914.794499985874,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4913.20640000049,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4940.605999989202,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4939.593799994327,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4937.998900015373,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4963.141899992479,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4964.31229999871,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4961.603500007186,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4987.62010000064,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4986.034200002905,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 4988.850299996557,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5011.829399998533,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5013.114200002747,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5010.418399993796,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5036.200800008373,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5037.408100004541,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5034.731399995508,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5059.902200009674,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5061.086900008377,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5058.387400000356,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5082.463300001109,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5085.288000002038,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5084.233000001404,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5108.234799990896,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5109.425700007705,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5106.715900008567,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5131.049999996321,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5133.888100011973,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5132.840200007195,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5156.440799997654,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5157.6528000005055,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5154.952900018543,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5178.9637000183575,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5180.717299983371,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5181.861799996113,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5205.050899996422,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5203.486200014595,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5206.307399988873,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5229.05080000055,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5230.240700009745,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5227.526600006968,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5251.471199997468,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5253.208599984646,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5254.363399988506,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5277.732299990021,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5278.95430001081,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5276.4290000195615,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5302.026699995622,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5300.441600003978,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5303.22870000964,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5326.017999992473,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5327.2207000118215,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5324.518200010061,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5351.260900002671,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5350.352799985558,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5348.778000014136,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5375.476199988043,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5374.459999991814,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5372.865900018951,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5398.751300002914,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5399.9289000057615,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5397.240199992666,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5422.704800002975,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5421.118400001433,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5423.928400006844,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5448.021099990001,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5445.382500009146,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5447.100299992599,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5471.9537000055425,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5470.955500000855,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5469.368799997028,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5493.465100007597,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5495.2355999848805,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5496.437099995092,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5519.475300010527,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5517.888200003654,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5520.716800005175,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5545.2860000077635,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5544.304100010777,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5542.714000010164,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5568.521100009093,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5567.495900002541,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5565.900500019779,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5593.099699995946,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5592.099700006656,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5590.482900006464,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5615.9252999932505,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5617.118499998469,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5614.415699994424,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5640.405899990583,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5638.83270000224,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5641.665400005877,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5665.51019999315,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5664.4833000027575,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5662.891300016781,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5689.834099990549,
+          "index": 0,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5688.809299987042,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5687.207000009948,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5713.874300010502,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5712.397099996451,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5737.0595000102185,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5735.478999995394,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5760.002199996961,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5758.445500017842,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5781.989599985536,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5780.387100006919,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5804.724799992982,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5803.158900002018,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5827.240399987204,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5825.656900007743,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5848.315200011712,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5850.054599985015,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5870.5523000098765,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5872.292499989271,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5894.878799997969,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5893.305700010387,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5916.134500002954,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5917.871899990132,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5939.964299992425,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5938.376000005519,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5960.793100006413,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5962.537599989446,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5985.05680001108,
+          "index": 1,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 5983.472499996424,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6006.497199996375,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6028.516499995021,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6050.824700010708,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6072.9117000009865,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6095.131600013701,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6116.998700017575,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6139.344499999424,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6161.698400013847,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6183.913600019878,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6206.1491000058595,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6228.304300020682,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6250.693600013619,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6272.962799994275,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6294.935000012629,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6318.873000011081,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6339.914600015618,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6362.034699996002,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6384.08519999939,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6406.492900016019,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6428.74900001334,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6450.885199999902,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6473.3367000008,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6495.211400004337,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6517.3846000107005,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6539.520999998786,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6562.010499997996,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6584.005900018383,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6606.2121000140905,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6628.619499999331,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6651.000100013334,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6672.762500005774,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6695.030200004112,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6717.3752000089735,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6739.67390001053,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6761.522700020578,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6784.199899993837,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6806.277199997567,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6828.643700020621,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6851.120000006631,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6873.430100007681,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6895.589499996277,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6918.010599998524,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6939.984299999196,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6962.278499995591,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 6984.261900011916,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7006.42560000415,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7028.834299999289,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7050.924100010889,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7073.266000021249,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7095.394300005864,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7117.719500005478,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7139.906399999745,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7162.161000014748,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7184.279400011292,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7206.673400010914,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7228.987700014841,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7250.826700008474,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7273.597000021255,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7295.435800013365,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7317.531000007875,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7339.665800012881,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7362.075200013351,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7384.263500018278,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7406.714200013084,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7429.199200007133,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7451.146500010509,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7473.221599997487,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7495.706100016832,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7518.141300010029,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7540.379400015809,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7562.340300006326,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7584.4210000068415,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7606.716900016181,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7629.094700008864,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7651.327300001867,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7673.758699995233,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7696.465400018496,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7718.282200017711,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7740.784800000256,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7762.517399998615,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7784.77960001328,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7806.853100017179,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7828.913300007116,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7851.294299995061,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7873.3277000137605,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7895.726500020828,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7918.214900011662,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7940.728300018236,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7962.6625000091735,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 7984.927600016817,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8007.462800014764,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8029.600300011225,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8051.648699998623,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8073.742000007769,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8096.209600014845,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8118.040000001201,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8140.80580000882,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8162.889100000029,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8184.922999993432,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8206.958800001303,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8229.07450000639,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8251.461700012442,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8273.92070001224,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8295.864600018831,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8318.333500006702,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8340.502300008666,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8362.821899994742,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8385.638800013112,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8407.316400000127,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8429.484099993715,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8452.135800005635,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8474.4989000028,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8496.556199999759,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        },
+        {
+          "t_ms": 8518.886200006818,
+          "index": 3,
+          "delta_content": "tok",
+          "finish_reason": null
+        }
+      ],
+      "requests": [
+        {
+          "index": 0,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "prompt_tokens": 15320,
+          "output_tokens": 198,
+          "ttft_ms": 620.1834999956191,
+          "e2e_ms": 5715.196400007699,
+          "itl_ms": [
+            59.28010001662187,
+            62.11020000046119,
+            27.93549999478273,
+            28.583999985130504,
+            28.72820000629872,
+            27.906900009838864,
+            28.497599996626377,
+            28.583599982084706,
+            28.18040002603084,
+            28.47939997445792,
+            28.126300021540374,
+            29.487199994036928,
+            27.4955999921076,
+            29.769200016744435,
+            27.31049997964874,
+            28.94310001283884,
+            28.6465999961365,
+            27.95909999986179,
+            28.694800013909116,
+            28.650799999013543,
+            28.16979997442104,
+            28.717500012135133,
+            28.17140001570806,
+            29.053099977318197,
+            27.95030002016574,
+            28.554399992572144,
+            28.0227999901399,
+            28.690100007224828,
+            28.426900011254475,
+            28.400399984093383,
+            29.283300013048574,
+            28.084999998100102,
+            28.193000005558133,
+            28.77299999818206,
+            28.68359998683445,
+            28.191099991090596,
+            28.295099997194484,
+            28.84660000563599,
+            28.549400012707338,
+            29.049200005829334,
+            27.733700000680983,
+            28.14439998473972,
+            28.716800006804988,
+            28.1873999920208,
+            28.478799998993054,
+            28.37549999821931,
+            29.249300016090274,
+            27.772999979788437,
+            28.453600010834634,
+            28.783699992345646,
+            28.294699994148687,
+            28.82020000834018,
+            28.43780000694096,
+            28.714499989291653,
+            28.73290001298301,
+            28.136699984315783,
+            23.721300007309765,
+            24.206000001868233,
+            23.993700015125796,
+            24.196799990022555,
+            24.63440000428818,
+            23.5988000058569,
+            24.03029997367412,
+            24.04960000421852,
+            24.263800005428493,
+            24.202600005082786,
+            24.21539998613298,
+            23.953399999300018,
+            24.304900027345866,
+            24.245899985544384,
+            24.6628999884706,
+            24.02580002672039,
+            24.24199998495169,
+            23.85249998769723,
+            24.297800002386793,
+            24.600100005045533,
+            23.974700015969574,
+            24.001599987968802,
+            24.24800000153482,
+            24.092700012261048,
+            24.1012999904342,
+            24.225000001024455,
+            24.112099985359237,
+            24.599700001999736,
+            24.44780000951141,
+            23.77510000951588,
+            24.503799999365583,
+            24.066299985861406,
+            24.128399993060157,
+            24.236800003563985,
+            23.878000007243827,
+            24.54549999674782,
+            24.44050001213327,
+            24.174699996365234,
+            23.897699982626364,
+            24.455000006128103,
+            24.39310000045225,
+            24.05080001335591,
+            24.21400000457652,
+            24.1972999938298,
+            24.525899993022904,
+            23.562999995192513,
+            24.282300000777468,
+            24.225300003308803,
+            24.337200011359528,
+            24.34299999731593,
+            24.128299992298707,
+            23.881200002506375,
+            24.106800003210083,
+            24.302999983774498,
+            24.205399997299537,
+            24.07170002697967,
+            24.201699998229742,
+            24.5695999765303,
+            24.266799999168143,
+            24.140300025464967,
+            24.67610000167042,
+            24.15469998959452,
+            23.921599989989772,
+            24.0304000035394,
+            24.3932000012137,
+            24.017699994146824,
+            24.229000002378598,
+            24.119500012602657,
+            23.999800003366545,
+            24.58129997830838,
+            23.947800014866516,
+            24.251399998320267,
+            24.486000009346753,
+            24.146099982317537,
+            24.894500005757436,
+            23.45969999441877,
+            25.556700013112277,
+            23.371499992208555,
+            23.875100014265627,
+            25.302099995315075,
+            23.669199988944456,
+            24.02149999397807,
+            25.07299999706447,
+            24.060800002189353,
+            23.82120001129806,
+            24.429299985058606,
+            23.291700024856254,
+            24.630599975353107,
+            24.639600014779717,
+            23.405799991451204,
+            24.689200014108792,
+            23.922799999127164,
+            24.613399989902973,
+            23.655600001802668,
+            24.028299987548962,
+            24.26550001837313,
+            24.233899981481954,
+            24.43470002617687,
+            24.357899994356558,
+            23.83920000283979,
+            23.7974000046961,
+            24.6688999759499,
+            24.207700014812872,
+            24.183400004403666,
+            24.173199984943494,
+            24.23159999307245,
+            24.233700009062886,
+            23.959600017406046,
+            23.958399979164824,
+            24.793699994916096,
+            23.706300009507686,
+            24.537999997846782,
+            24.263900006189942,
+            24.2939000017941,
+            23.67880000383593,
+            24.201099993661046,
+            24.137700005667284,
+            24.462400004267693,
+            23.76469998853281,
+            24.208999995607883,
+            24.445599992759526,
+            23.933300020871684,
+            24.122699978761375,
+            24.590900022303686,
+            24.27439999883063,
+            23.992000002181157,
+            24.040199990849942,
+            24.21529998537153,
+            24.4527000177186,
+            23.999500001082197,
+            24.092699983157218,
+            23.93260001554154,
+            24.48339998954907,
+            24.279700010083616,
+            24.56920000258833,
+            23.235100001329556,
+            24.578599986853078,
+            24.018800002522767,
+            24.546900007408112,
+            23.84479998727329,
+            24.323899997398257
+          ],
+          "tok_per_s": 34.64447870938141,
+          "finish_reason": "stop",
+          "stream_chunks": 200,
+          "first_token_at": "2026-12-09T03:14:14.827278+00:00",
+          "last_token_at": "2026-12-09T03:14:19.896430+00:00",
+          "prefill_tok_s_client": 24702.366315950392
+        },
+        {
+          "index": 1,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "prompt_tokens": 15320,
+          "output_tokens": 210,
+          "ttft_ms": 678.5875000059605,
+          "e2e_ms": 6008.355600002687,
+          "itl_ms": [
+            61.696299992036074,
+            28.243500011740252,
+            28.565999993588775,
+            28.561499988427386,
+            27.84090000204742,
+            28.669299994362518,
+            28.419800015399233,
+            28.241299994988367,
+            28.660599986324087,
+            28.204700007336214,
+            29.111100011505187,
+            27.76070000254549,
+            29.600199981359765,
+            27.52970001893118,
+            28.86749999015592,
+            28.731800004607067,
+            27.736399992136285,
+            28.855999989900738,
+            28.62180001102388,
+            28.17999999388121,
+            28.546800022013485,
+            28.42009998857975,
+            28.994599997531623,
+            27.934599987929687,
+            28.617500007385388,
+            27.95340001466684,
+            28.807900001993403,
+            28.210699994815513,
+            28.530599985970184,
+            29.124199994839728,
+            28.23060000082478,
+            28.166300005977973,
+            28.786900016712025,
+            28.727099997922778,
+            28.338000003714114,
+            28.1533999950625,
+            28.847399982623756,
+            28.55040002032183,
+            29.27489997819066,
+            27.31790000689216,
+            28.350200009299442,
+            28.434300009394065,
+            28.15619998727925,
+            28.76109999488108,
+            28.564700012793764,
+            28.916099981870502,
+            28.066900005796924,
+            28.25870001106523,
+            28.819099999964237,
+            28.30609999364242,
+            28.908500011311844,
+            28.322999976808205,
+            28.742000024067238,
+            28.697799978544936,
+            28.19330000784248,
+            23.76350000849925,
+            24.096099979942665,
+            24.065400008112192,
+            24.2226000118535,
+            24.5264999975916,
+            23.59729999443516,
+            24.093299987725914,
+            24.042300006840378,
+            24.04360001673922,
+            24.55289999488741,
+            24.037900002440438,
+            23.80059999995865,
+            24.356399982934818,
+            24.47289999690838,
+            24.392400024225935,
+            24.165499984519556,
+            24.32349999435246,
+            23.802700015949085,
+            24.330299987923354,
+            24.426799995126203,
+            23.958400008268654,
+            24.179200001526624,
+            24.275300005683675,
+            24.010599998291582,
+            24.12069999263622,
+            24.26880001439713,
+            24.098699999740347,
+            24.46289997897111,
+            24.443000002065673,
+            23.724300001049414,
+            24.494600016623735,
+            24.227899994002655,
+            24.167399998987094,
+            24.043099983828142,
+            24.031100008869544,
+            24.43630000925623,
+            24.551199981942773,
+            24.140800000168383,
+            23.85250001680106,
+            24.571299989474937,
+            24.167099996702746,
+            24.124600022332743,
+            24.43900000071153,
+            23.946499975863844,
+            24.488700000802055,
+            23.62730001914315,
+            24.23330000601709,
+            24.42549998522736,
+            24.278700002469122,
+            24.18839998426847,
+            24.07770001445897,
+            23.866200004704297,
+            24.21519998461008,
+            24.317900009918958,
+            24.32970001245849,
+            24.113399995258078,
+            24.197899998398498,
+            24.314999987836927,
+            24.475300015183166,
+            24.181799992220476,
+            24.461699998937547,
+            24.23619999899529,
+            24.092700012261048,
+            24.095699976896867,
+            24.10150002106093,
+            24.213299999246374,
+            24.230799986980855,
+            24.129800003720447,
+            23.969800007762387,
+            24.566899985074997,
+            23.93690001918003,
+            24.093499989248812,
+            24.689799989573658,
+            24.13080001133494,
+            24.88919999450445,
+            23.254600004293025,
+            25.810299994191155,
+            23.31469999626279,
+            23.70990000781603,
+            25.497299997368827,
+            23.660300008486956,
+            23.99729998433031,
+            24.808800022583455,
+            24.331799999345094,
+            23.668299982091412,
+            24.617899995064363,
+            23.294800019357353,
+            24.556899996241555,
+            24.537599994800985,
+            23.694400006206706,
+            24.229500006185845,
+            24.198699975386262,
+            24.4241000036709,
+            23.85660001891665,
+            23.893000005045906,
+            24.204299988923594,
+            24.445899995043874,
+            24.26440000999719,
+            24.31459998479113,
+            23.82410000427626,
+            23.876399995060638,
+            24.91589999408461,
+            23.9531000261195,
+            24.21839997987263,
+            24.152800004230812,
+            24.205800000345334,
+            24.469399999361485,
+            24.026800005231053,
+            23.829499987186864,
+            24.79930000845343,
+            23.548099998151883,
+            24.478200008161366,
+            24.20929999789223,
+            24.371400009840727,
+            23.7014000013005,
+            24.3307999917306,
+            24.0017999894917,
+            24.605400016298518,
+            23.60059999045916,
+            24.276499985717237,
+            24.333600013051182,
+            23.999900004127994,
+            24.157799984095618,
+            24.52370000537485,
+            24.294400005601346,
+            23.991299996851012,
+            24.334799993084744,
+            24.10720000625588,
+            24.291300011100248,
+            23.953500000061467,
+            24.395499989623204,
+            23.85520000825636,
+            24.280099984025583,
+            24.239700025646016,
+            24.82880000025034,
+            23.191799991764128,
+            24.603800004115328,
+            23.82559998659417,
+            24.48059999733232,
+            24.07740001217462,
+            24.325999984284863,
+            25.065000023460016,
+            23.185199999716133,
+            22.94269998674281,
+            21.987399988574907,
+            22.73520000744611,
+            22.515599994221702,
+            22.814199997810647,
+            22.237900004256517,
+            22.586300008697435,
+            22.99309999216348,
+            22.09240000229329,
+            22.573299997020513,
+            22.51920002163388
+          ],
+          "tok_per_s": 34.951326782307305,
+          "finish_reason": "stop",
+          "stream_chunks": 212,
+          "first_token_at": "2026-12-09T03:14:14.886917+00:00",
+          "last_token_at": "2026-12-09T03:14:20.192667+00:00",
+          "prefill_tok_s_client": 22576.30740304741
+        },
+        {
+          "index": 2,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "prompt_tokens": 15320,
+          "output_tokens": 147,
+          "ttft_ms": 739.9788000038825,
+          "e2e_ms": 4527.653199998895,
+          "itl_ms": [
+            27.77440001955256,
+            28.60099999816157,
+            28.53549999417737,
+            27.906700008315966,
+            28.399899980286136,
+            28.67780000087805,
+            28.1847000005655,
+            28.48390000872314,
+            28.243300010217354,
+            29.26899999147281,
+            27.74319998570718,
+            29.409000009763986,
+            27.545699995243922,
+            28.810200019506738,
+            28.511199983768165,
+            28.251999989151955,
+            28.79510002094321,
+            28.393999993568286,
+            28.401199990184978,
+            28.636800008825958,
+            28.3147000009194,
+            28.870100009953603,
+            28.023899998515844,
+            28.50610000314191,
+            28.050199995050207,
+            28.72539998497814,
+            28.35180002148263,
+            28.557399986311793,
+            28.881200007162988,
+            28.313899994827807,
+            28.103799995733425,
+            28.75950001180172,
+            28.90619999379851,
+            28.220899985171854,
+            28.286100015975535,
+            28.812100004870445,
+            28.584099985891953,
+            29.117700003553182,
+            27.581200003623962,
+            28.131600003689528,
+            28.577499993843958,
+            28.349700005492195,
+            28.512299992144108,
+            28.420799993909895,
+            29.093799996189773,
+            27.934700017794967,
+            28.35919999051839,
+            28.90770000522025,
+            28.215400001499802,
+            28.97139999549836,
+            28.30159998848103,
+            28.605900006368756,
+            28.80679999361746,
+            28.290300018852577,
+            23.654799995711073,
+            23.88200000859797,
+            24.183599976822734,
+            24.20520002488047,
+            24.635199981275946,
+            23.349099996266887,
+            24.11440000287257,
+            24.29070000653155,
+            23.91170000191778,
+            24.499099992681295,
+            23.975699994480237,
+            23.851900012232363,
+            24.337300012120977,
+            24.673899984918535,
+            24.220399995101616,
+            24.15490002022125,
+            24.189299991121516,
+            24.18259999831207,
+            24.153700011083856,
+            24.42869998048991,
+            24.223400017945096,
+            24.0332999965176,
+            23.981699981959537,
+            24.026600003708154,
+            24.18269999907352,
+            24.382300005527213,
+            23.95179998711683,
+            24.497600010363385,
+            24.493500008247793,
+            24.02409998467192,
+            24.200100015150383,
+            24.126400006935,
+            24.472599994624034,
+            24.14279998629354,
+            23.751000000629574,
+            24.61990001029335,
+            24.32369999587536,
+            24.212999996962026,
+            23.7042999942787,
+            24.823900021146983,
+            24.19029999873601,
+            23.97369997925125,
+            24.47180001763627,
+            24.12469999399036,
+            24.552299990318716,
+            23.331100004725158,
+            24.22849999857135,
+            24.635600013425574,
+            23.982299986528233,
+            24.6171000180766,
+            23.751999979140237,
+            24.08350000041537,
+            24.26560001913458,
+            24.03780000167899,
+            24.22399999340996,
+            24.128499993821606,
+            24.448699987260625,
+            24.454200000036508,
+            24.146100011421368,
+            24.417500011622906,
+            24.527200002921745,
+            23.995099996682256,
+            24.26409997860901,
+            23.931400006404147,
+            24.07169999787584,
+            24.099200003547594,
+            24.49380001053214,
+            24.140800000168383,
+            23.648400005185977,
+            24.85969997360371,
+            23.764000012306497,
+            24.39450001111254,
+            24.247399996966124,
+            24.191000004066154,
+            25.19779998692684,
+            23.46689999103546,
+            25.165400002151728,
+            23.464900004910305,
+            23.791000014171004,
+            25.690199981909245,
+            23.272200021892786,
+            24.030799977481365,
+            25.346300011733547,
+            23.85659998981282,
+            23.72950001154095,
+            24.502399988705292,
+            23.624900000868365,
+            24.37699999427423,
+            24.469900003168732,
+            23.813500010874122,
+            24.458900006720796,
+            23.810099984984845
+          ],
+          "tok_per_s": 32.4671509734968,
+          "finish_reason": "stop",
+          "stream_chunks": 149,
+          "first_token_at": "2026-12-09T03:14:14.948980+00:00",
+          "last_token_at": "2026-12-09T03:14:18.711945+00:00",
+          "prefill_tok_s_client": 20703.295824042012
+        },
+        {
+          "index": 3,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "prompt_tokens": 15320,
+          "output_tokens": 324,
+          "ttft_ms": 676.7970999935642,
+          "e2e_ms": 8541.567100008251,
+          "itl_ms": [
+            62.21300002653152,
+            28.012299997499213,
+            28.468699980294332,
+            28.416100016329437,
+            27.781099983258173,
+            28.869700006907806,
+            28.240000014193356,
+            28.277499979594722,
+            28.456800006097183,
+            28.366400016238913,
+            29.09429999999702,
+            27.964699984295294,
+            29.342599998926744,
+            27.445699990494177,
+            28.932400018675253,
+            28.71329998015426,
+            28.11350001138635,
+            28.779100015526637,
+            28.338899981463328,
+            28.247900016140193,
+            28.623699996387586,
+            28.449300007196143,
+            28.817999991588295,
+            28.261900006327778,
+            28.283399995416403,
+            27.945099980570376,
+            28.776400024071336,
+            28.40369998011738,
+            28.668500017374754,
+            28.832299984060228,
+            28.213600016897544,
+            28.113699983805418,
+            28.823600005125627,
+            29.085799993481487,
+            28.081500000553206,
+            28.141000017058104,
+            28.825599991250783,
+            28.558899997733533,
+            29.236200003651902,
+            27.464199985843152,
+            28.170400008093566,
+            28.613300004508346,
+            28.33999998983927,
+            28.42889999737963,
+            28.605900006368756,
+            28.936299990164116,
+            27.872800012119114,
+            28.471099998569116,
+            29.01560001191683,
+            28.004899999359623,
+            29.06289999373257,
+            28.251699986867607,
+            28.841600025771186,
+            28.61989999655634,
+            28.433100000256673,
+            23.611999989952892,
+            24.205399997299537,
+            24.070599989499897,
+            24.211800016928464,
+            24.34430000721477,
+            23.623399989446625,
+            24.168700008885935,
+            24.199499981477857,
+            23.980400001164526,
+            24.440900015179068,
+            24.01369999279268,
+            23.93659998779185,
+            24.254200019640848,
+            24.44939999259077,
+            24.518499994883314,
+            24.1636999999173,
+            24.214400007622316,
+            23.930700001074,
+            24.071899999398738,
+            24.471099983202294,
+            24.252000002888963,
+            24.128999997628853,
+            24.128700024448335,
+            23.954799980856478,
+            24.260200007120147,
+            24.05370000633411,
+            24.23029998317361,
+            24.436700012302026,
+            24.60330000030808,
+            23.790700011886656,
+            24.401199974818155,
+            24.064800003543496,
+            24.326000013388693,
+            24.143199989339337,
+            23.7296000123024,
+            24.505399982444942,
+            24.670900020282716,
+            23.984600004041567,
+            23.918099992442876,
+            24.71589998458512,
+            24.00230002240278,
+            24.295799987157807,
+            24.249100009910762,
+            24.202499975217506,
+            24.492100026691332,
+            23.552599974209443,
+            24.195000005420297,
+            24.429900018731132,
+            24.13059998070821,
+            24.458600004436448,
+            23.97989999735728,
+            23.847400007070974,
+            24.278500000946224,
+            24.285299994517118,
+            24.272900016512722,
+            24.031199980527163,
+            24.342200020328164,
+            24.30439999443479,
+            24.356499983696267,
+            24.249800015240908,
+            24.486799986334518,
+            24.026099999900907,
+            24.291400011861697,
+            23.934500000905246,
+            24.35319998767227,
+            24.02300000539981,
+            24.37850000569597,
+            24.140199995599687,
+            23.709500004770234,
+            24.53389999573119,
+            24.08520001336001,
+            24.346599995624274,
+            24.28319997852668,
+            24.386300006881356,
+            24.617300019599497,
+            23.685699998168275,
+            25.665099994512275,
+            23.31729998695664,
+            23.407300002872944,
+            25.89560000342317,
+            23.55620000162162,
+            23.771200008923188,
+            25.051799981156364,
+            23.906700022052974,
+            24.17689998401329,
+            24.52040000935085,
+            23.33060000091791,
+            24.146799987647682,
+            24.746400013100356,
+            23.64929998293519,
+            24.4554000091739,
+            23.990599991520867,
+            24.786599999060854,
+            23.464600002625957,
+            23.912200005725026,
+            24.53230001265183,
+            24.07749998383224,
+            24.566900014178827,
+            24.232800002209842,
+            23.984499974176288,
+            23.7945000117179,
+            24.710500001674518,
+            24.195400008466095,
+            23.960099992109463,
+            24.152500001946464,
+            24.443200003588572,
+            24.257999990368262,
+            24.14419999695383,
+            23.83879999979399,
+            24.792500014882535,
+            23.604599991813302,
+            24.430699995718896,
+            24.38419999089092,
+            24.31300000171177,
+            23.656000004848465,
+            24.07590000075288,
+            24.25260000745766,
+            24.3340999877546,
+            23.90290002222173,
+            24.01079999981448,
+            24.522499996237457,
+            24.04039999237284,
+            23.944599990500137,
+            24.95780002209358,
+            24.012599984416738,
+            24.076600006083027,
+            24.25980000407435,
+            24.08790000481531,
+            24.374299973715097,
+            23.878200008766726,
+            24.26410000771284,
+            23.986299987882376,
+            24.096300010569394,
+            24.423099996056408,
+            24.82580000651069,
+            23.186500009614974,
+            24.582399986684322,
+            23.932799987960607,
+            24.41700000781566,
+            24.058600014541298,
+            24.315699993167073,
+            25.1900999865029,
+            23.08189999894239,
+            22.9665000224486,
+            21.941599989077076,
+            22.771799995098263,
+            22.49800000572577,
+            22.65830000396818,
+            22.237099998164922,
+            22.753400000510737,
+            22.82879999256693,
+            22.241500002564862,
+            22.417100000893697,
+            22.679399990011007,
+            23.024699999950826,
+            22.019299998646602,
+            22.308200015686452,
+            22.086999990278855,
+            22.21990001271479,
+            21.86710000387393,
+            22.345799981849268,
+            22.353900014422834,
+            22.2152000060305,
+            22.235499985981733,
+            22.155200014822185,
+            22.389299992937595,
+            22.269199980655685,
+            21.97220001835376,
+            23.937999998452142,
+            21.04160000453703,
+            22.12009998038411,
+            22.05050000338815,
+            22.40770001662895,
+            22.256099997321144,
+            22.136199986562133,
+            22.451500000897795,
+            21.874700003536418,
+            22.173200006363913,
+            22.13639998808503,
+            22.48949999921024,
+            21.995400020387024,
+            22.20619999570772,
+            22.407399985240772,
+            22.380600014002994,
+            21.762399992439896,
+            22.267699998337775,
+            22.345000004861504,
+            22.298700001556426,
+            21.848800010047853,
+            22.67719997325912,
+            22.07730000372976,
+            22.36650002305396,
+            22.476299986010417,
+            22.31010000105016,
+            22.159399988595396,
+            22.42110000224784,
+            21.97370000067167,
+            22.294199996395037,
+            21.983400016324595,
+            22.163699992233887,
+            22.408699995139614,
+            22.089800011599436,
+            22.341900010360405,
+            22.128299984615296,
+            22.325199999613687,
+            22.18689999426715,
+            22.254600015003234,
+            22.118399996543303,
+            22.393999999621883,
+            22.3143000039272,
+            21.83899999363348,
+            22.770300012780353,
+            21.83879999211058,
+            22.09519999451004,
+            22.134800005005673,
+            22.40940000046976,
+            22.18830000492744,
+            22.4506999948062,
+            22.48499999404885,
+            21.947300003375858,
+            22.075099986977875,
+            22.484500019345433,
+            22.435199993196875,
+            22.238100005779415,
+            21.960899990517646,
+            22.080700000515208,
+            22.295900009339675,
+            22.377799992682412,
+            22.232599993003532,
+            22.43139999336563,
+            22.706700023263693,
+            21.81679999921471,
+            22.50259998254478,
+            21.732599998358637,
+            22.262200014665723,
+            22.073500003898516,
+            22.060199989937246,
+            22.38099998794496,
+            22.033400018699467,
+            22.39880000706762,
+            22.488399990834296,
+            22.513400006573647,
+            21.934199990937486,
+            22.265100007643923,
+            22.53519999794662,
+            22.137499996460974,
+            22.048399987397715,
+            22.093300009146333,
+            22.467600007075816,
+            21.830399986356497,
+            22.765800007618964,
+            22.08329999120906,
+            22.033899993402883,
+            22.03580000787042,
+            22.115700005088,
+            22.38720000605099,
+            22.458999999798834,
+            21.94390000659041,
+            22.468899987870827,
+            22.168800001963973,
+            22.319599986076355,
+            22.81690001836978,
+            21.677599987015128,
+            22.16769999358803,
+            22.651700011920184,
+            22.36309999716468,
+            22.057299996959046,
+            22.330000007059425
+          ],
+          "tok_per_s": 37.93214947637501,
+          "finish_reason": "stop",
+          "stream_chunks": 326,
+          "first_token_at": "2026-12-09T03:14:14.886409+00:00",
+          "last_token_at": "2026-12-09T03:14:22.726403+00:00",
+          "prefill_tok_s_client": 22636.030798810574
+        },
+        {
+          "index": 4,
+          "ok": true,
+          "status": 200,
+          "error": null,
+          "prompt_tokens": 15320,
+          "output_tokens": 53,
+          "ttft_ms": 737.5880000181496,
+          "e2e_ms": 2246.733200008748,
+          "itl_ms": [
+            27.979000005871058,
+            28.605899977264926,
+            28.616299998247996,
+            27.769000007538125,
+            28.687200014246628,
+            28.401499992469326,
+            28.31620001234114,
+            28.348299994831905,
+            28.297499986365438,
+            29.2648000176996,
+            27.831099985633045,
+            29.595700005302206,
+            27.432600007159635,
+            28.853199997683987,
+            28.63069999148138,
+            28.006500011542812,
+            28.803499997593462,
+            28.509700001450256,
+            28.18729999125935,
+            28.65439999732189,
+            28.309799992712215,
+            28.808600007323548,
+            28.21099999709986,
+            28.52819999679923,
+            27.77869999408722,
+            28.810600022552535,
+            28.491599980043247,
+            28.543699998408556,
+            28.91190000809729,
+            28.135200001997873,
+            28.08389998972416,
+            29.04530000523664,
+            28.81710001383908,
+            28.093800006899983,
+            28.223299974342808,
+            28.840400016633794,
+            28.531599993584678,
+            29.198900010669604,
+            27.597399981459603,
+            28.26320001622662,
+            28.44379999442026,
+            28.341099998215213,
+            28.471700003137812,
+            28.55630000703968,
+            28.911300003528595,
+            28.007599990814924,
+            28.459399996791035,
+            28.829599992604926,
+            28.31520000472665,
+            28.874300012830645,
+            28.298199991695583,
+            28.483500005677342
+          ],
+          "tok_per_s": 23.589805856696128,
+          "finish_reason": "stop",
+          "stream_chunks": 55,
+          "first_token_at": "2026-12-09T03:14:14.948425+00:00",
+          "last_token_at": "2026-12-09T03:14:16.427709+00:00",
+          "prefill_tok_s_client": 20770.402988691552
+        }
+      ]
+    }
+  ],
+  "aggregate": {
+    "reps": 1,
+    "streams_total": 5,
+    "success_total": 5,
+    "failed_total": 0,
+    "success_rate": 1.0,
+    "ttft_ms_p95_min": 739.5006400067359,
+    "ttft_ms_p95_max": 739.5006400067359,
+    "itl_ms_p95_min": 28.847159989527427,
+    "itl_ms_p95_max": 28.847159989527427,
+    "tok_per_s_total_min": 109.06638809023265,
+    "tok_per_s_total_max": 109.06638809023265,
+    "prefill_tok_s_min": 81199.86182486008,
+    "prefill_tok_s_max": 81199.86182486008,
+    "kv_cache_usage_peak_max": 0.24968851233491152,
+    "waiting_max_peak": 0.0,
+    "preempt_count_max": 0.0,
+    "vram_free_min_mib": 612.0,
+    "d01_all_reps_pass": false,
+    "valid_reps": 1
+  },
+  "d01_thresholds": {
+    "streams": 5,
+    "prompt_tokens": 15360,
+    "output_tokens": 1024,
+    "ttft_ms_p95": 25000.0,
+    "free_mib": 1024
+  },
+  "trace_enabled": true,
+  "artifacts": {
+    "json": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics\\g16-iquest-vllm0202-b8192-u085-r1.json",
+    "requests_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics\\g16-iquest-vllm0202-b8192-u085-r1-requests.csv",
+    "summary_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics\\g16-iquest-vllm0202-b8192-u085-r1-summary.csv",
+    "stream_jsonl": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics\\g16-iquest-vllm0202-b8192-u085-r1-stream.jsonl",
+    "nvidia_smi_csv": "docs\\research\\2026-12-ornith15-iquest\\experiments\\g16-iquest-vllm0202\\metrics\\nvidia-smi.csv"
+  }
+}

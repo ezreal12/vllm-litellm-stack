@@ -1,0 +1,3 @@
+=== nvidia-smi --query-gpu=name,memory.total,memory.used,driver_version,pstate,power.limit,power.draw,temperature.gpu,clocks.current.memory,clocks.max.memory --format=csv === 
+name, memory.total [MiB], memory.used [MiB], driver_version, pstate, power.limit [W], power.draw [W], temperature.gpu, clocks.current.memory [MHz], clocks.max.memory [MHz]
+NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 1047 MiB, 610.88, P8, 180.00 W, 16.92 W, 31, 405 MHz, 14001 MHz

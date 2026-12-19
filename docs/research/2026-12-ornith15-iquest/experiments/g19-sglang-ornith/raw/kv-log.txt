@@ -1,0 +1,26 @@
+﻿
+raw\startup.log:8:    + FullyQualifiedErrorId : NativeCommandError
+raw\startup.log:16:param_path=None, kv_cache_dtype='auto', enable_fp32_lm_head=False, modelopt_quant=None, modelopt_che
+ckpoint_restore_pat
+raw\startup.log:33:ld_secs=0.0, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None,
+ enable_trace=False
+raw\startup.log:76:n_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, triton_attention_split_tile_size
+=None, num_continuo
+raw\startup.log:87:e_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, disaggregation_decode_enable_
+offload_kvcache=Fal
+raw\startup.log:96:[2026-12-09 06:38:46] Ignore import error when loading sglang.srt.multimodal.processors.glmasr: cann
+ot import name 'Glm
+raw\startup.log:105:[2026-12-09 06:38:58] Ignore import error when loading sglang.srt.models.glm_ocr: No module named '
+transformers.models.
+raw\startup.log:107:[2026-12-09 06:38:58] Ignore import error when loading sglang.srt.models.glm_ocr_nextn: No module n
+amed 'transformers.m
+raw\startup.log:109:[2026-12-09 06:38:58] Ignore import error when loading sglang.srt.models.glmasr: cannot import name
+ 'GlmAsrConfig' from
+raw\startup.log:133:[2026-12-09 06:39:21] Using KV cache dtype: torch.bfloat16
+raw\startup.log:154:  File "/sgl-workspace/sglang/python/sglang/srt/model_executor/model_runner_kv_cache_mixin.py", lin
+e 416, in init_memor
+raw\startup.log:156:    raise RuntimeError(
+raw\startup.log:157:RuntimeError: Not enough memory. Please try to increase --mem-fraction-static. Current value: self.
+server_args.mem_frac
+
+

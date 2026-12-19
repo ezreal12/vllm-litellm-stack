@@ -1,0 +1,217 @@
+{
+  "experiment": "Stage 2 ID6 - 5x15k at GPU_MEM_UTIL=0.70",
+  "harness": "infra/scripts/measure_5stream_v3.py via data/stage2/util070/run_direct_vllm.py (direct vLLM :18000)",
+  "control": "prefix caching disabled in BOTH arms so the harness's fixed shared prefix is not deduped; this emulates 5 disjoint 15k prompts (the 5x15k worst case, plan arithmetic 5x15360=76800 tokens)",
+  "prompt_tokens_nominal": 15360,
+  "actual_prompt_tokens_per_stream": [
+    15306,
+    15307,
+    15305
+  ],
+  "max_tokens": 256,
+  "repeats": 3,
+  "arms": {
+    "util0.70": {
+      "arm": "util0.70_apcoff",
+      "measure_json": "util070_15k_apcoff.json",
+      "free_json": "util070_apcoff_free10s.json",
+      "timestamp": "2026-12-03T03:53:42.687348+09:00",
+      "command": "docs/research/2026-12-bottleneck/data/stage2/util070/run_direct_vllm.py --streams 5 --prompt-tokens 15360 --max-tokens 256 --repeats 3 --no-cold-reset --base-url http://127.0.0.1:18000/v1 --vllm-base-url http://127.0.0.1:18000 --model=local-7b --out docs/research/2026-12-bottleneck/data/stage2/util070/util070_15k_apcoff.json",
+      "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+      "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\scripts\\measure_5stream_v3.py",
+      "script_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+      "config": {
+        "base_url": "http://127.0.0.1:18000/v1",
+        "vllm_base_url": "http://127.0.0.1:18000",
+        "model": "local-7b",
+        "streams": 5,
+        "prompt_tokens_nominal": 15360,
+        "prompt_prefix_tokens_actual": 15281,
+        "max_tokens": 256,
+        "repeats": 3,
+        "cold_reset": false,
+        "timeout_s": 300
+      },
+      "applied_flags_note": {
+        "changed_engine_flags": [],
+        "prefix_caching": "engine default (enable_prefix_caching not set or changed)",
+        "kv_cache_dtype": "engine default (not changed)",
+        "model": "local-7b",
+        "note": "No serving flags were modified; the cache is cleared only by restarting the vLLM container."
+      },
+      "pool_kv_tokens": 105232,
+      "idle_free_mib": 3898,
+      "success_total": 15,
+      "streams_total": 15,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_per_run": [
+        15306,
+        15307,
+        15305
+      ],
+      "ttft_ms_p50_runs": [
+        17900.46890004305,
+        18051.119400013704,
+        18048.2980000088
+      ],
+      "ttft_ms_p95_runs": [
+        28510.61565998243,
+        28698.313459998462,
+        28685.323059977964
+      ],
+      "ttft_ms_p95_worst": 28698.313459998462,
+      "itl_ms_p95_runs": [
+        767.341489973478,
+        782.2530750272563,
+        770.2421399648299
+      ],
+      "itl_ms_p95_worst": 782.2530750272563,
+      "kv_cache_usage_peak_frac_runs": [
+        0.7358576642335766,
+        0.7350973236009732,
+        0.7350973236009732
+      ],
+      "kv_cache_usage_peak_frac_worst": 0.7358576642335766,
+      "kv_peak_tokens_worst": 77436,
+      "queue_time_p95_s_runs": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "tok_per_s_total_runs": [
+        27.268643193097418,
+        23.95704544993307,
+        25.734805721456787
+      ],
+      "tok_per_s_stream_min_runs": [
+        4.668966248521633,
+        3.9295590865476173,
+        4.51841976007117
+      ],
+      "prefix_cache_hits_delta_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prefix_cache_queries_delta_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "free_immediate_mib": 3480,
+      "free_after_10s_mib": 3480,
+      "free_sample_timestamps": [
+        "2026-12-03T03:54:18+0900",
+        "2026-12-03T03:54:28+0900"
+      ]
+    },
+    "util0.90": {
+      "arm": "util0.90_apcoff",
+      "measure_json": "util090_baseline_15k_apcoff.json",
+      "free_json": "util090_apcoff_free10s.json",
+      "timestamp": "2026-12-03T03:59:43.012053+09:00",
+      "command": "docs/research/2026-12-bottleneck/data/stage2/util070/run_direct_vllm.py --streams 5 --prompt-tokens 15360 --max-tokens 256 --repeats 3 --no-cold-reset --base-url http://127.0.0.1:18000/v1 --vllm-base-url http://127.0.0.1:18000 --model=local-7b --out docs/research/2026-12-bottleneck/data/stage2/util070/util090_baseline_15k_apcoff.json",
+      "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+      "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\scripts\\measure_5stream_v3.py",
+      "script_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+      "config": {
+        "base_url": "http://127.0.0.1:18000/v1",
+        "vllm_base_url": "http://127.0.0.1:18000",
+        "model": "local-7b",
+        "streams": 5,
+        "prompt_tokens_nominal": 15360,
+        "prompt_prefix_tokens_actual": 15281,
+        "max_tokens": 256,
+        "repeats": 3,
+        "cold_reset": false,
+        "timeout_s": 300
+      },
+      "applied_flags_note": {
+        "changed_engine_flags": [],
+        "prefix_caching": "engine default (enable_prefix_caching not set or changed)",
+        "kv_cache_dtype": "engine default (not changed)",
+        "model": "local-7b",
+        "note": "No serving flags were modified; the cache is cleared only by restarting the vLLM container."
+      },
+      "pool_kv_tokens": 164880,
+      "idle_free_mib": 594,
+      "success_total": 15,
+      "streams_total": 15,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_per_run": [
+        15305,
+        15304,
+        15305
+      ],
+      "ttft_ms_p50_runs": [
+        17904.17900000466,
+        18008.428999979515,
+        18049.901400052477
+      ],
+      "ttft_ms_p95_runs": [
+        28555.42824000586,
+        28636.038620001636,
+        28666.245820000768
+      ],
+      "ttft_ms_p95_worst": 28666.245820000768,
+      "itl_ms_p95_runs": [
+        766.2016949761892,
+        767.3119999817573,
+        766.641559987329
+      ],
+      "itl_ms_p95_worst": 767.3119999817573,
+      "kv_cache_usage_peak_frac_runs": [
+        0.4703027950310559,
+        0.47020574534161486,
+        0.46962344720496896
+      ],
+      "kv_cache_usage_peak_frac_worst": 0.4703027950310559,
+      "kv_peak_tokens_worst": 77544,
+      "queue_time_p95_s_runs": [
+        30.0,
+        30.0,
+        30.0
+      ],
+      "tok_per_s_total_runs": [
+        26.47089963218836,
+        26.018015325072717,
+        25.60207441848001
+      ],
+      "tok_per_s_stream_min_runs": [
+        5.186103211785506,
+        4.831023437413645,
+        4.702238079913784
+      ],
+      "prefix_cache_hits_delta_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prefix_cache_queries_delta_runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "free_immediate_mib": 176,
+      "free_after_10s_mib": 176,
+      "free_sample_timestamps": [
+        "2026-12-03T03:59:57+0900",
+        "2026-12-03T04:00:07+0900"
+      ]
+    }
+  },
+  "free_3697_claim_check": {
+    "claim_free_mib": 3697,
+    "observed_util070_free_after_10s_mib": 3480,
+    "delta_mib": -217,
+    "delta_pct": -5.9,
+    "claim_context": "C01 3-concurrent 24k, util0.70 (A-baseline.md:25-26); this run is 5-concurrent 15k APC-off",
+    "gate_free_ge_1024": true
+  },
+  "delta_util070_minus_util090": {
+    "ttft_ms_p95_worst": 32.1,
+    "itl_ms_p95_worst": 14.9,
+    "free_after_10s_mib": 3304,
+    "kv_peak_tokens_worst": -108
+  }
+}

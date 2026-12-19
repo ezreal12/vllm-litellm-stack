@@ -1,0 +1,197 @@
+{
+  "py_fib": {
+    "prompt": "Write a Python function fib(n) that returns the n-th Fibonacci number using iterative dynamic programming. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 2556.8,
+    "finish_reason": "stop",
+    "content": "```python\ndef fib(n):\n    if n <= 1:\n        return n\n    \n    prev2, prev1 = 0, 1\n    \n    for i in range(2, n + 1):\n        current = prev1 + prev2\n        prev2, prev1 = prev1, current\n    \n    return prev1\n```",
+    "reasoning": "",
+    "content_chars": 213,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true,
+      "has_def_fib": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "py_dedupe": {
+    "prompt": "Write a Python function dedupe(items) that removes duplicates while preserving first-seen order. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 1882.3,
+    "finish_reason": "stop",
+    "content": "```python\ndef dedupe(items):\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```",
+    "reasoning": "",
+    "content_chars": 194,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true,
+      "has_def_dedupe": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "py_regex_email": {
+    "prompt": "Write a Python function extract_emails(text) that returns all email addresses using a regular expression. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 1643.8,
+    "finish_reason": "stop",
+    "content": "```python\nimport re\n\ndef extract_emails(text):\n    pattern = r'\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b'\n    return re.findall(pattern, text)\n```",
+    "reasoning": "",
+    "content_chars": 156,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true,
+      "has_def_extract_emails": true,
+      "has_re": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "py_wordcount": {
+    "prompt": "Write a Python function word_count(path) that returns a dict of word frequencies from a UTF-8 text file, ignoring punctuation and case. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 2394.8,
+    "finish_reason": "stop",
+    "content": "```python\nimport re\nfrom collections import Counter\n\ndef word_count(path):\n    with open(path, 'r', encoding='utf-8') as f:\n        text = f.read()\n    \n    # Remove punctuation and convert to lowercase\n    words = re.findall(r'\\b[a-z]+\\b', text.lower())\n    \n    return dict(Counter(words))\n```",
+    "reasoning": "",
+    "content_chars": 295,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "py_retry": {
+    "prompt": "Write a Python decorator retry(times=3, delay=0.5) that retries a function on any Exception and re-raises the last error. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 5801.3,
+    "finish_reason": "stop",
+    "content": "```python\nimport time\nfrom functools import wraps\n\ndef retry(times=3, delay=0.5):\n    def decorator(func):\n        @wraps(func)\n        def wrapper(*args, **kwargs):\n            last_error = None\n            for attempt in range(times):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    last_error = e\n                    if attempt < times - 1:\n                        time.sleep(delay)\n            raise last_error\n        return wrapper\n    return decorator\n```",
+    "reasoning": "",
+    "content_chars": 543,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true,
+      "has_decorator": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "py_bst": {
+    "prompt": "Write a Python class BST with insert(value) and contains(value) methods for an unbalanced binary search tree. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 12619.6,
+    "finish_reason": "stop",
+    "content": "```python\nclass BST:\n    class Node:\n        def __init__(self, value):\n            self.value = value\n            self.left = None\n            self.right = None\n    \n    def __init__(self):\n        self.root = None\n    \n    def insert(self, value):\n        if self.root is None:\n            self.root = self.Node(value)\n        else:\n            self._insert_recursive(self.root, value)\n    \n    def _insert_recursive(self, node, value):\n        if value < node.value:\n            if node.left is None:\n                node.left = self.Node(value)\n            else:\n                self._insert_recursive(node.left, value)\n        else:\n            if node.right is None:\n                node.right = self.Node(value)\n            else:\n                self._insert_recursive(node.right, value)\n    \n    def contains(self, value):\n        return self._contains_recursive(self.root, value)\n    \n    def _contains_recursive(self, node, value):\n        if node is None:\n            return False\n        if value == node.value:\n            return True\n        elif value < node.value:\n            return self._contains_recursive(node.left, value)\n        else:\n            return self._contains_recursive(node.right, value)\n```",
+    "reasoning": "",
+    "content_chars": 1223,
+    "reasoning_chars": 0,
+    "checks": {
+      "python_syntax": true,
+      "has_class_bst": true,
+      "has_insert_contains": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "js_debounce": {
+    "prompt": "Write a JavaScript debounce(fn, wait) helper. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 2337.4,
+    "finish_reason": "stop",
+    "content": "```javascript\nfunction debounce(fn, wait) {\n  let timeoutId;\n  \n  return function(...args) {\n    const context = this;\n    \n    // Clear any existing timeout\n    clearTimeout(timeoutId);\n    \n    // Set new timeout\n    timeoutId = setTimeout(() => {\n      fn.apply(context, args);\n    }, wait);\n  };\n}\n```",
+    "reasoning": "",
+    "content_chars": 305,
+    "reasoning_chars": 0,
+    "checks": {
+      "has_debounce": true,
+      "has_settimeout": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "ts_interface": {
+    "prompt": "Define a TypeScript interface ApiResult<T> with ok: boolean, data?: T, error?: string, then an async function fetchJson<T>(url: string): Promise<ApiResult<T>>. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 4506.2,
+    "finish_reason": "stop",
+    "content": "```typescript\ninterface ApiResult<T> {\n  ok: boolean;\n  data?: T;\n  error?: string;\n}\n\nasync function fetchJson<T>(url: string): Promise<ApiResult<T>> {\n  const response = await fetch(url);\n  \n  if (!response.ok) {\n    return {\n      ok: false,\n      error: `HTTP error! status: ${response.status}`\n    };\n  }\n  \n  try {\n    const data = await response.json();\n    return {\n      ok: true,\n      data\n    };\n  } catch (error) {\n    return {\n      ok: false,\n      error: error instanceof Error ? error.message : 'Failed to parse JSON'\n    };\n  }\n}\n```",
+    "reasoning": "",
+    "content_chars": 551,
+    "reasoning_chars": 0,
+    "checks": {
+      "has_apiresult": true,
+      "has_fetchjson": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "go_http": {
+    "prompt": "Write a Go HTTP handler healthHandler that responds 200 with JSON {\"status\":\"ok\"}. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 2044.6,
+    "finish_reason": "stop",
+    "content": "```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc healthHandler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n}\n```",
+    "reasoning": "",
+    "content_chars": 271,
+    "reasoning_chars": 0,
+    "checks": {
+      "has_package_main": true,
+      "has_net_http": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "rust_parse": {
+    "prompt": "Write a Rust function parse_port(s: &str) -> Result<u16, String> that parses a TCP port and rejects 0. Output only the code.",
+    "status": 200,
+    "elapsed_ms": 2339.7,
+    "finish_reason": "stop",
+    "content": "```rust\nfn parse_port(s: &str) -> Result<u16, String> {\n    let port = s.trim().parse::<u16>().map_err(|_| format!(\"Invalid port number: {}\", s))?;\n    \n    if port == 0 {\n        return Err(\"Port cannot be 0\".to_string());\n    }\n    \n    Ok(port)\n}\n```",
+    "reasoning": "",
+    "content_chars": 253,
+    "reasoning_chars": 0,
+    "checks": {
+      "has_result": true,
+      "has_parse": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "sql_groupby": {
+    "prompt": "Given tables orders(id, customer_id, total) and customers(id, name), write one SQL query returning each customer name and their total order sum, highest first, only customers with at least 2 orders. Output only the SQL.",
+    "status": 200,
+    "elapsed_ms": 2281.5,
+    "finish_reason": "stop",
+    "content": "```sql\nSELECT \n    c.name, \n    SUM(o.total) AS total_order_sum\nFROM \n    customers c\nJOIN \n    orders o ON c.id = o.customer_id\nGROUP BY \n    c.id, c.name\nHAVING \n    COUNT(o.id) >= 2\nORDER BY \n    total_order_sum DESC;\n```",
+    "reasoning": "",
+    "content_chars": 224,
+    "reasoning_chars": 0,
+    "checks": {
+      "has_select": true,
+      "has_group_by": true,
+      "has_having": true,
+      "has_order_by": true
+    },
+    "all_checks": true,
+    "error": null
+  },
+  "bugfix_offbyone": {
+    "prompt": "This Python loop is supposed to sum all elements of a list but skips the last one: def total(xs):\\n    s = 0\\n    for i in range(len(xs) - 1):\\n        s += xs[i]\\n    return s\\nExplain the bug in one sentence and give the corrected function. Output only the explanation and code.",
+    "status": 200,
+    "elapsed_ms": 1886.0,
+    "finish_reason": "stop",
+    "content": "The bug is that the loop iterates up to `len(xs) - 1`, which includes the last element, instead of stopping before it. The corrected function is:\n\n```python\ndef total(xs):\n    s = 0\n    for i in range(len(xs)):\n        s += xs[i]\n    return s\n```",
+    "reasoning": "",
+    "content_chars": 246,
+    "reasoning_chars": 0,
+    "checks": {
+      "mentions_bug": true,
+      "has_def_total": true
+    },
+    "all_checks": true,
+    "error": null
+  }
+}

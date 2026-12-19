@@ -1,0 +1,29 @@
+{
+  "index": 9,
+  "id": "go_http",
+  "prompt_chars": 104,
+  "text": "```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc healthHandler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n}\n``` \n\nThis handler:\n- Sets the Content-Type header to `application/json`\n- Returns HTTP status code 200\n- Responds with JSON `{\"status\":\"ok\"}` \n\nYou can register it with your HTTP server:\n```go\nhttp.HandleFunc(\"/health\", healthHandler)\n``` \n\nOr use it with a custom handler:\n```go\nhttp.HandleFunc(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n    healthHandler(w, r)\n})\n``` \n\nThe handler is idempotent and thread-safe, making it suitable for high-traffic health check endpoints. \n\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc healthHandler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n}\n``` \n\nThis handler:\n- Sets the Content-Type header to `application/json`\n- Returns HTTP status code 200\n- Responds with JSON `{\"status\":\"ok\"}`\n\nYou can register it with your HTTP server:\n```go\nhttp.HandleFunc(\"/health\", healthHandler)\n```\n\nOr use it with a custom handler:\n```go\nhttp.HandleFunc(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n    healthHandler(w, r)\n})\n```\n\nThe handler is idempotent and thread-safe, making it suitable for high-traffic health check endpoints. \n\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc healthHandler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n}\n```\n\nThis handler:\n- Sets the Content-Type header to `application/json`\n- Returns HTTP status code 200\n- Responds with JSON `{\"status\":\"ok\"}`\n\nYou can register it with your HTTP server:\n```go\nhttp.HandleFunc(\"/health\", healthHandler)\n```\n\nOr use it with a custom handler:\n```go\nhttp.HandleFunc(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n    healthHandler(w, r)\n})\n```\n\nThe handler is idempotent and thread-safe, making it suitable for high-traffic health check endpoints. \n\n```go\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc healthHandler(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tjson.NewEncoder(w).Encode(map[string]string{\"status\": \"ok\"})\n}\n```\n\nThis handler:\n- Sets the Content-Type header to `application/json`\n- Returns HTTP status code 200\n- Responds with JSON `{\"status\":\"ok\"}`\n\nYou can register it with your HTTP server:\n```go\nhttp.HandleFunc(\"/health\", healthHandler)\n```\n\nOr use it with a custom handler:\n```go\nhttp.HandleFunc(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n    healthHandler(w, r)\n})\n```\n\nThe handler is idempotent and thread-safe, making it suitable for high-traffic health check endpoints. \n\n```go\npackage main\n\nimport (\n",
+  "finish_reason": "length",
+  "usage": {
+    "prompt_tokens": 57,
+    "total_tokens": 1081,
+    "completion_tokens": 1024,
+    "prompt_tokens_details": null,
+    "reasoning_tokens": 0
+  },
+  "elapsed_ms": 20697.2,
+  "error": null,
+  "checks": {
+    "non_empty": true,
+    "has_code_fence": true,
+    "last_code_fence_closed": false,
+    "no_line_repeated_10x": false,
+    "finish_reason_recorded": true
+  },
+  "pass": false,
+  "details": {
+    "chars": 3062,
+    "code_fences": 25,
+    "max_line_repeat": 13
+  }
+}

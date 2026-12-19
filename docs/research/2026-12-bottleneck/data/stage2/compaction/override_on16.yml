@@ -1,0 +1,6 @@
+services:
+  litellm:
+    environment:
+      HISTORY_COMPACTION_ENABLED: "1"
+      HISTORY_MAX_MESSAGES: "16"
+      HISTORY_SUMMARY_CHARS: "240"

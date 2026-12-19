@@ -1,0 +1,21 @@
+﻿{
+    "started_at":  "2026-12-09T17:33:21.2243925+09:00",
+    "prompt_tokens_nominal":  15200,
+    "http_400_seen":  false,
+    "retried_15000":  false,
+    "warmup_done":  true,
+    "rep_done":  true,
+    "bench_exit":  0,
+    "bench_label":  "g21-iquest-sglang-b8192-u085-r1",
+    "bench_json":  "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\docs\\research\\2026-12-ornith15-iquest\\experiments\\g21-sglang-iquest-u085\\metrics\\g21-iquest-sglang-b8192-u085-r1.json",
+    "bench_error":  null,
+    "exp_down":  true,
+    "prod_start":  true,
+    "prod_healthy":  true,
+    "prod_health_code":  "200",
+    "prod_recovered":  true,
+    "finished_at":  "2026-12-09T17:40:15.4728959+09:00",
+    "notes":  [
+
+              ]
+}

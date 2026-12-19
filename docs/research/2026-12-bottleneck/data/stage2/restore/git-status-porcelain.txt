@@ -1,0 +1,25 @@
+ M docs/JOURNAL.md
+ M docs/prompt-policy.md
+ M infra/litellm/history_compaction.py
+?? .opencode/state/scratch-02/inspect.py
+?? .opencode/state/scratch-02/inspect2.py
+?? .opencode/state/scratch-05/
+?? .opencode/state/scratch-06/
+?? .opencode/state/scratch-07/recompute.py
+?? .opencode/state/verifier-team-stage2-r1/
+?? docs/research/2026-12-bottleneck/H-stage2-apc.md
+?? docs/research/2026-12-bottleneck/H-stage2-compaction.md
+?? docs/research/2026-12-bottleneck/H-stage2-completion.md
+?? docs/research/2026-12-bottleneck/H-stage2-conditional.md
+?? docs/research/2026-12-bottleneck/H-stage2-coverage-matrix.md
+?? docs/research/2026-12-bottleneck/H-stage2-execution-manifest.md
+?? docs/research/2026-12-bottleneck/H-stage2-models-coder3b.md
+?? docs/research/2026-12-bottleneck/H-stage2-models-phi4mini.md
+?? docs/research/2026-12-bottleneck/H-stage2-models-qwen3-4b.md
+?? docs/research/2026-12-bottleneck/H-stage2-plan-evidence.md
+?? docs/research/2026-12-bottleneck/H-stage2-preflight.md
+?? docs/research/2026-12-bottleneck/H-stage2-restore.md
+?? docs/research/2026-12-bottleneck/H-stage2-util070.md
+?? docs/research/2026-12-bottleneck/data/stage2/
+?? infra/scripts/measure_5stream_v3.py
+STATUS_EXIT=0 

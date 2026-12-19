@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "C:\Users\<user>\Desktop\work\<workspace>\docs\research\16gb-agents\measured\w02\bw_test.py", line 12, in <module>
+    name = torch.cuda.get_device_name(0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py", line 666, in get_device_name
+    return get_device_properties(device).name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py", line 699, in get_device_properties
+    _lazy_init()  # will define _get_device_properties
+    ^^^^^^^^^^^^
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python312\Lib\site-packages\torch\cuda\__init__.py", line 484, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled

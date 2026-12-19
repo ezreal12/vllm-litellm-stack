@@ -1,0 +1,2 @@
+timestamp, index, name, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%], temperature.gpu, power.draw [W], clocks.current.sm [MHz]
+2026/12/08 01:35:53.585, 0, NVIDIA GeForce RTX 5060 Ti, 16311 MiB, 14972 MiB, 1079 MiB, 0 %, 36, 15.71 W, 202 MHz

@@ -1,0 +1,226 @@
+{
+  "schema": "stage2-id7-coder3b-summary/v1",
+  "task": "w5a · wave 5 · Stage 2 ID7 M1",
+  "run": "run_inst_af82cb368efc40538611_64",
+  "captured_at": "2026-12-03T05:58:48+0900",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5060 Ti",
+    "memory_total_mib": 16311,
+    "memory_free_mib": 552,
+    "memory_used_mib": 15499,
+    "driver_version": "610.88",
+    "compute_cap": "12.0"
+  },
+  "image": {
+    "tag": "vllm/vllm-openai:v0.11.0",
+    "id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c"
+  },
+  "container": {
+    "name": "local-llm-vllm-coder3b",
+    "port_host": 18001,
+    "state_after_restore": "stopped (logs preserved)",
+    "removed": false
+  },
+  "license": {
+    "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "license": "Qwen Research License (non-commercial)",
+    "commercial_use": false,
+    "sources": [
+      "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/raw/main/README.md (fetched 2026-12-03)",
+      "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/raw/main/LICENSE (fetched 2026-12-03)",
+      "docs/research/2026-12-bottleneck/D-models.md:25,69"
+    ],
+    "verbatim": "FOR NON-COMMERCIAL PURPOSES ONLY"
+  },
+  "boot": {
+    "schema": "stage2-id7-coder3b-boot/v1",
+    "container": "local-llm-vllm-coder3b",
+    "image": "vllm/vllm-openai:v0.11.0",
+    "image_id": "sha256:014a95f21c9edf6abe0aea6b07353f96baa4ec291c427bb1176dc7c93a85845c",
+    "captured_at": "2026-12-03T04:29:24+0900",
+    "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+    "model": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "served_model_name": "local-coder3b",
+    "max_model_len": 32768,
+    "max_num_seqs": 1,
+    "max_num_batched_tokens": 2048,
+    "gpu_memory_utilization": 0.9,
+    "gpu_memory_utilization_note": "set in the override; equals the vLLM default so it is not in non-default args",
+    "dtype": "torch.bfloat16",
+    "kv_cache_dtype": "auto",
+    "enable_prefix_caching": "False",
+    "enable_auto_tool_choice": true,
+    "tool_call_parser": "hermes",
+    "structured_outputs_backend": "xgrammar",
+    "available_kv_cache_memory": 8.32,
+    "gpu_kv_cache_tokens": 242416,
+    "max_concurrency_32k": 7.4,
+    "model_loading_gib": 5.7916,
+    "weight_download_s": 106.120872,
+    "engine_init_s": 68.25,
+    "api_key_redacted": true,
+    "non_default_args_redacted": "\u001b[1;36m(APIServer pid=1)\u001b[0;0m INFO 12-02 11:18:06 [utils.py:233] non-default args: {'host': '0.0.0.0', 'api_key': ['***'], 'enable_auto_tool_choice': True, 'tool_call_parser': 'hermes', 'model': 'Qwen/Qwen2.5-Coder-3B-Instruct', 'max_model_len': 32768, 'served_model_name': ['local-coder3b'], 'enable_prefix_caching': False, 'max_num_batched_tokens': 2048, 'max_num_seqs': 1, 'structured_outputs_config': StructuredOutputsConfig(backend='xgrammar', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='')}",
+    "harness": {
+      "measure_5stream_v3_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+      "override_sha256": "119383ed91386a24d0b23b1d42b09ad18c878e9da9805c95d050174e9d52f273",
+      "probe_sha256": "c2e7061c64c39db2760759504b7af1b95f1cab29e1412b4d1beaa8a75de3e9ce"
+    }
+  },
+  "measurements": {
+    "coder3b_8k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 8174,
+      "prompt_tokens_actual_max": 8177,
+      "ttft_ms_values": [
+        1406.39,
+        1391.26,
+        1389.37,
+        1412.04,
+        1408.17
+      ],
+      "ttft_ms_p50": 1406.39,
+      "ttft_ms_p95": 1411.26,
+      "itl_ms_p95_max": 20.84,
+      "tok_per_s_total_min": 26.46,
+      "tok_per_s_total_max": 39.39,
+      "kv_cache_usage_peak_max": 0.0349,
+      "prefix_cache_hit_ratio_warm": null
+    },
+    "coder3b_15k": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15304,
+      "prompt_tokens_actual_max": 15307,
+      "ttft_ms_values": [
+        2990.76,
+        2970.02,
+        3005.24,
+        3012.4,
+        3005.22
+      ],
+      "ttft_ms_p50": 3005.22,
+      "ttft_ms_p95": 3010.97,
+      "itl_ms_p95_max": 22.21,
+      "tok_per_s_total_min": 30.57,
+      "tok_per_s_total_max": 30.99,
+      "kv_cache_usage_peak_max": 0.0644,
+      "prefix_cache_hit_ratio_warm": null
+    },
+    "coder3b_5x15k_seqs1": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15307,
+      "prompt_tokens_actual_max": 15307,
+      "ttft_ms_values": [
+        19491.64,
+        27755.52,
+        2988.72,
+        11237.42,
+        35998.88
+      ],
+      "ttft_ms_p50": 19491.64,
+      "ttft_ms_p95": 34350.21,
+      "itl_ms_p95_max": 21.51,
+      "tok_per_s_total_min": 30.94,
+      "tok_per_s_total_max": 30.94,
+      "kv_cache_usage_peak_max": 0.0644,
+      "prefix_cache_hit_ratio_warm": null
+    },
+    "baseline7b_15k_apc_on": {
+      "success": 5,
+      "total": 5,
+      "success_rate": 1.0,
+      "prompt_tokens_actual_min": 15301,
+      "prompt_tokens_actual_max": 15307,
+      "ttft_ms_values": [
+        5796.01,
+        88.3,
+        94.72,
+        73.07,
+        82.88
+      ],
+      "ttft_ms_p50": 88.3,
+      "ttft_ms_p95": 4655.75,
+      "itl_ms_p95_max": 17.87,
+      "tok_per_s_total_min": 17.17,
+      "tok_per_s_total_max": 57.2,
+      "kv_cache_usage_peak_max": 0.0941,
+      "prefix_cache_hit_ratio_warm": 0.9975381103774354
+    }
+  },
+  "tool_calls": {
+    "probe": "probe_native_coder3b.py (adapted from .opencode/state/agentic-r8/c01/tools/probe_native.py)",
+    "model": "local-coder3b",
+    "http_status": 200,
+    "native_tool_calls": 0,
+    "names": [],
+    "content_head": "```json\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Seoul\"\n  }\n}\n```",
+    "native_ok": false,
+    "note": "Coder-3B printed a JSON tool call as content text; the hermes parser did not emit message.tool_calls."
+  },
+  "five_x_15k_feasibility": {
+    "measured_run": "coder3b_5x15k.json (max-num-seqs=1, so requests serialized)",
+    "success": "5/5",
+    "ttft_ms_p95_measured": 34350.21,
+    "kv_peak_measured_pct": 0.0644,
+    "free_after_load_mib": 338,
+    "vllm_reported_max_concurrency_32k": 7.4,
+    "kv_arithmetic": {
+      "kv_per_token_kib": 36,
+      "five_by_15307_tokens_gib": 2.628,
+      "weights_gib": 5.7916,
+      "total_gib": 8.419,
+      "budget_gib": 14.336,
+      "fits": true
+    },
+    "note": "5 concurrent requests were accepted and completed 5/5; because max-num-seqs=1 they ran one at a time (serialized TTFT). The KV arithmetic and vLLM's 7.40x concurrency statement cover 5 simultaneous sequences."
+  },
+  "baseline_comparison": {
+    "canon_l04": {
+      "prompt_tokens": 16039,
+      "ttft_ms": 6354,
+      "source": "docs/CANON.md:39 (L-04)"
+    },
+    "direct_7b_15k_this_run": {
+      "prompt_tokens": 15301,
+      "cold_ttft_ms": 5796.01,
+      "warm_ttft_ms_p50": 85.59,
+      "warm_ttft_ms_p95": 93.76,
+      "warm_success": 4,
+      "apc_on": true
+    },
+    "coder3b_15k_cold_ttft_ms_p50": 3005.22,
+    "ratio_7b_cold_over_coder3b_p50": 1.929
+  },
+  "restore": {
+    "compose_ps": "compose_ps_final.log",
+    "phase2_check": "phase2_check_final.log",
+    "phase2_result": "OK (10 pass, 0 fail, 0 skip)",
+    "vllm_health": "healthy"
+  },
+  "unmeasured": [
+    "5x15k with max-num-seqs=5 (only seqs=1 serialized run measured)",
+    "output p95 1,024 tokens (all runs used max_tokens=256)",
+    "5x32k, fp8 KV, TP=2, production model replacement (out of scope, not decided)"
+  ],
+  "security": {
+    "infra_env_printed": false,
+    "api_key_written": false,
+    "boot_log_key_redacted": true,
+    "note": "vLLM v0.11.0 prints --api-key in its non-default args line; captured logs are redacted."
+  },
+  "file_sha256": {
+    "baseline7b_15k.json": "7c414f1a1ad6ae59c95c420d268cda2f4444eb7bc17158cff80dd2e516f4579f",
+    "boot_facts.json": "9b3fb1055fddad0d742ee8c2071223b9559c28f2788ae80ab9d67eefaca60add",
+    "coder3b_15k.json": "a78572c4f48b6a34c41f72e86e1bd53cd0bd1045adc3b9f1ed89b724de7f7202",
+    "coder3b_5x15k.json": "f1df956f174af2fa816a672ff191377ab9b5175f450dc7c4b2bb246265500d41",
+    "coder3b_8k.json": "2fe736b80c8a27ed0e635ed1c23e18d15c24026a22a398b6fc8d5583690b7036",
+    "free_after_5x15k.json": "92ec69ac6ad1449b1642cc941cce0904bf25a294dc914978cb7d3d91d34dc2ae",
+    "tool_calls_probe.json": "85bef4337d1edae4b7a3e9227dff7807a0607a260d5542909d1f9ae3f41599d3"
+  }
+}

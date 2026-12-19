@@ -1,0 +1,21 @@
+﻿# b16384 cycle 2026-12-04 10:06:14
+## stop prod
+local-llm-vllm
+
+## smi after stop
+301, 15750
+
+## up b16384
+docker :  Network iquest-r3_default Creating 
+위치 줄:1 문자:398
++ ... 6384'; $l+=(docker compose -p iquest-r3 -f .opencode\state\ornith-iqu ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Network iquest-r3_default Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Network iquest-r3_default Created 
+ Container iquest-r3-vllm Creating 
+ Container iquest-r3-vllm Created 
+ Container iquest-r3-vllm Starting 
+ Container iquest-r3-vllm Started 
+

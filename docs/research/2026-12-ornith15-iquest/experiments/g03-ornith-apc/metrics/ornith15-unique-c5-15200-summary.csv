@@ -1,0 +1,4 @@
+rep,cold,cache_state,prompt_mode,streams,success,failed,ttft_ms_p50,ttft_ms_p95,itl_ms_p50,itl_ms_p95,tok_per_s_total,prefill_tok_s,kv_cache_usage_peak,waiting_max,preempt_count,vram_free_min_mib,vram_free_after_mib,d01_overall
+0,True,cold,unique,5,0,5,,,,,0.0,,0.0,0.0,0.0,334.0,334.0,False
+1,False,warm,unique,5,0,5,,,,,0.0,,0.0,0.0,0.0,340.0,340.0,False
+2,False,warm,unique,5,0,5,,,,,0.0,,0.0,0.0,0.0,341.0,341.0,False

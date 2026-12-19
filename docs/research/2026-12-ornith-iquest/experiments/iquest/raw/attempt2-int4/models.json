@@ -1,0 +1,30 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "iquest-14b-int4",
+      "object": "model",
+      "created": 1796339995,
+      "owned_by": "vllm",
+      "root": "/models/IQuest-Coder-V1-14B-Instruct-int4",
+      "parent": null,
+      "max_model_len": 32768,
+      "permission": [
+        {
+          "id": "modelperm-9c4c6aef707dbc11",
+          "object": "model_permission",
+          "created": 1796339995,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    }
+  ]
+}

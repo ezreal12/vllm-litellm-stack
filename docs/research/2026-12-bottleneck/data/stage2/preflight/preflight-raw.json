@@ -1,0 +1,122 @@
+{
+  "artifact": "H-stage2-preflight-raw",
+  "run": "run_inst_af82cb368efc40538611_64",
+  "task": "w1 · wave 1 · profile write",
+  "captured_at": "2026-12-03T02:25:23.3293765+09:00",
+  "scope": "read-only preflight; no config change, no container start, no HTTP probe, infra/.env not read",
+  "secrets": "none recorded; docker-compose.yml and .env.example contain env-var references only",
+  "host": {
+    "platform": "win32",
+    "repo_root": "C:\\Users\\<user>\\Desktop\\work\\<workspace>"
+  },
+  "git": {
+    "sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+    "commit_date": "2026-12-03 01:45:11 +0900",
+    "subject": "chore: commit stage 1 application and pending research artifacts",
+    "worktree_status": [
+      "?? docs/research/2026-12-bottleneck/H-stage2-plan-evidence.md",
+      "?? docs/research/2026-12-bottleneck/data/stage2/"
+    ]
+  },
+  "gpu": {
+    "count": 1,
+    "list": "GPU 0: NVIDIA GeForce RTX 5060 Ti (UUID: GPU-1118a397-b741-b89b-fcd5-4870452c8433)",
+    "query": {
+      "name": "NVIDIA GeForce RTX 5060 Ti",
+      "memory_total_mib": 16311,
+      "memory_free_mib": 15387,
+      "driver_version": "610.88",
+      "compute_cap": "12.0"
+    }
+  },
+  "docker": {
+    "client_path": "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe",
+    "contexts": [
+      {"name": "default", "endpoint": "npipe:////./pipe/docker_engine", "error": ""},
+      {"name": "desktop-linux", "endpoint": "npipe:////./pipe/dockerDesktopLinuxEngine", "error": "", "active": true}
+    ],
+    "daemon_reachable": false,
+    "daemon_error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+    "commands": [
+      {
+        "cmd": "docker compose ps",
+        "cwd": "repo root",
+        "result": "error",
+        "output": "no configuration file provided: not found"
+      },
+      {
+        "cmd": "docker compose -f infra/docker-compose.yml ps",
+        "cwd": "repo root",
+        "result": "error",
+        "output": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+      },
+      {
+        "cmd": "docker compose -f infra/docker-compose.yml logs --tail 40 vllm",
+        "cwd": "repo root",
+        "result": "error",
+        "output": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; ... The system cannot find the file specified."
+      },
+      {
+        "cmd": "docker volume ls",
+        "cwd": "repo root",
+        "result": "error",
+        "output": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; ... The system cannot find the file specified."
+      }
+    ],
+    "services_observed": "none (daemon down)"
+  },
+  "vllm_declared_config": {
+    "source": "infra/docker-compose.yml",
+    "image": "vllm/vllm-openai:v0.11.0",
+    "container_name": "local-llm-vllm",
+    "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+    "served_model_name": {"declared": "${MODEL_NAME}", "actual": "미열람 (infra/.env)", "example_default": "local-7b", "example_source": "infra/.env.example:24"},
+    "max_model_len": {"declared": "${MAX_MODEL_LEN}", "actual": "미열람 (infra/.env)", "example_default": 32768, "example_source": "infra/.env.example:27"},
+    "max_num_seqs": {"declared": "${MAX_NUM_SEQS}", "actual": "미열람 (infra/.env)", "example_default": 5, "example_source": "infra/.env.example:30"},
+    "max_num_batched_tokens": 2048,
+    "gpu_memory_utilization": {"declared": "${GPU_MEM_UTIL}", "actual": "미열람 (infra/.env)", "example_default": 0.90, "example_source": "infra/.env.example:33"},
+    "kv_cache_dtype": "unset -> engine default (README records bf16)",
+    "prefix_caching": "unset -> engine default (README records on for vLLM V1 APC)",
+    "other_args": ["--host 0.0.0.0", "--port 8000", "--api-key ${VLLM_API_KEY}", "--structured-outputs-config {\"backend\":\"xgrammar\"}"],
+    "gpu_reservation": "deploy.resources.reservations.devices count: all",
+    "hf_home_in_container": "/root/.cache/huggingface",
+    "model_volume": "named volume vllm-models:/root/.cache/huggingface"
+  },
+  "hf_cache": {
+    "serving_cache": {
+      "type": "docker named volume",
+      "volume": "vllm-models",
+      "status": "미측정 — docker daemon unreachable"
+    },
+    "host_default_cache": {
+      "path": "%USERPROFILE%\\.cache\\huggingface\\hub",
+      "entries": [
+        ".locks",
+        "CACHEDIR.TAG",
+        "models--answerdotai--ModernBERT-base",
+        "models--chopratejas--kompress-v2-base",
+        "models--convaiinnovations--laya",
+        "models--microsoft--mdeberta-v3-base",
+        "models--roberta-large"
+      ],
+      "checked_models": [
+        {"repo": "Qwen/Qwen2.5-Coder-3B-Instruct", "dir": "models--Qwen--Qwen2.5-Coder-3B-Instruct", "status": "MISSING"},
+        {"repo": "Qwen/Qwen3-4B", "dir": "models--Qwen--Qwen3-4B", "status": "MISSING"},
+        {"repo": "microsoft/Phi-4-mini-instruct", "dir": "models--microsoft--Phi-4-mini-instruct", "status": "MISSING"}
+      ],
+      "note": "host default cache is not the vLLM serving cache; absence here does not prove absence inside the named volume"
+    }
+  },
+  "start_command_recorded_not_run": {
+    "prerequisite": "start Docker Desktop so the desktop-linux engine answers on npipe:////./pipe/dockerDesktopLinuxEngine",
+    "from_repo_root": "cd infra && docker compose up -d",
+    "recommended_wrapper": "cd infra && powershell -NoProfile -ExecutionPolicy Bypass -File scripts\\up.ps1",
+    "health_wait": "until vllm healthy (healthcheck start_period 300s)",
+    "source": "infra/README.md §실행 순서 4) / 4-1); infra/docker-compose.yml healthcheck"
+  },
+  "not_run": {
+    "phase2_check.py": "not executed — server/docker unavailable; script also reads infra/.env, which this task excludes",
+    "http_probe": "not executed — task is preflight-only; no HTTP call to the vLLM server",
+    "warmup.py": "not executed — nothing is running"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "label": "util070_apcoff_free10s",
+  "immediate": {
+    "timestamp": "2026-12-03T03:54:18+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 12571,
+    "memory_free_mib": 3480,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 37,
+    "power_draw_w": 15.28
+  },
+  "after_10s": {
+    "timestamp": "2026-12-03T03:54:28+0900",
+    "memory_total_mib": 16311,
+    "memory_used_mib": 12571,
+    "memory_free_mib": 3480,
+    "utilization_gpu_pct": 0.0,
+    "temperature_c": 37,
+    "power_draw_w": 15.22
+  }
+}

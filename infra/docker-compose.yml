@@ -1,0 +1,129 @@
+# Local LLM inference stack (LAN-only)
+# Specs, image tags and flags are pinned in this file. Values that differ per
+# host (ports, keys) come from infra/.env, which is created from .env.example.
+#
+# Usage:
+#   copy .env.example .env   (then fill in the keys)
+#   docker compose up -d
+#
+# Before the first start, confirm the vLLM OpenAI-server flag names against the
+# pinned image (see infra/README.md, "--help verification" section).
+
+services:
+  vllm:
+    image: vllm/vllm-openai:v0.11.0
+    container_name: local-llm-vllm
+    restart: unless-stopped
+    ports:
+      - "${VLLM_PORT}:8000"
+    environment:
+      VLLM_API_KEY: ${VLLM_API_KEY}
+      HF_HOME: /root/.cache/huggingface
+    command:
+      - "--model"
+      - "Qwen/Qwen2.5-Coder-7B-Instruct-AWQ"
+      - "--served-model-name"
+      - "${MODEL_NAME}"
+      - "--max-model-len"
+      - "${MAX_MODEL_LEN}"
+      - "--max-num-seqs"
+      - "${MAX_NUM_SEQS}"
+      - "--max-num-batched-tokens"
+      - "2048"
+      - "--gpu-memory-utilization"
+      - "${GPU_MEM_UTIL}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--api-key"
+      - "${VLLM_API_KEY}"
+      - "--structured-outputs-config"
+      - '{"backend":"xgrammar"}'
+      # Qwen2.5 uses Hermes-style tool calls. Keep the parser enabled so the
+      # OpenAI-compatible endpoint can emit message.tool_calls.
+      - "--enable-auto-tool-choice"
+      - "--tool-call-parser"
+      - "hermes"
+    volumes:
+      # Model weights live in a named volume, never on a Windows host path.
+      - vllm-models:/root/.cache/huggingface
+    healthcheck:
+      # /health is polled with the bearer key so the check also passes on
+      # builds that put the API-key middleware in front of every route.
+      test:
+        - "CMD-SHELL"
+        - >-
+          python3 -c "import os,urllib.request as u;
+          k=os.environ.get('VLLM_API_KEY') or '';
+          r=u.Request('http://127.0.0.1:8000/health',headers={'Authorization':'Bearer '+k} if k else {});
+          u.urlopen(r,timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities:
+                - gpu
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: local-llm-litellm
+    restart: unless-stopped
+    ports:
+      - "${LITELLM_PORT}:4000"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      VLLM_API_KEY: ${VLLM_API_KEY}
+      VLLM_BASE_URL: "http://vllm:8000/v1"
+      MODEL_NAME: ${MODEL_NAME}
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    command:
+      - "--config"
+      - "/app/config.yaml"
+      - "--port"
+      - "4000"
+      - "--host"
+      - "0.0.0.0"
+    depends_on:
+      vllm:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  prometheus:
+    image: prom/prometheus:v3.0.0
+    container_name: local-llm-prometheus
+    restart: unless-stopped
+    ports:
+      - "${PROM_PORT}:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prom-data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.listen-address=0.0.0.0:9090"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  vllm-models:
+  prom-data:

@@ -1,0 +1,291 @@
+{
+  "ok_count": 5,
+  "total": 5,
+  "probes": [
+    {
+      "probe": 1,
+      "expected_tool": "read_file",
+      "status": 200,
+      "elapsed_ms": 1086.2,
+      "tool_calls": 1,
+      "first_tool": "read_file",
+      "args_valid_json": true,
+      "finish_reason": "tool_calls",
+      "ok": true,
+      "error": null,
+      "response": {
+        "id": "chatcmpl-801b8d2e63569345",
+        "object": "chat.completion",
+        "created": 1796346106,
+        "model": "iquest-14b-int4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-a5fe663ad4e34669",
+                  "type": "function",
+                  "function": {
+                    "name": "read_file",
+                    "arguments": "{\"path\": \"/etc/hostname\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 525,
+          "total_tokens": 554,
+          "completion_tokens": 29,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "probe": 2,
+      "expected_tool": "list_directory",
+      "status": 200,
+      "elapsed_ms": 579.8,
+      "tool_calls": 1,
+      "first_tool": "list_directory",
+      "args_valid_json": true,
+      "finish_reason": "tool_calls",
+      "ok": true,
+      "error": null,
+      "response": {
+        "id": "chatcmpl-bb9ffe497cbfb4c7",
+        "object": "chat.completion",
+        "created": 1796346107,
+        "model": "iquest-14b-int4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-86e26293da9d7cb4",
+                  "type": "function",
+                  "function": {
+                    "name": "list_directory",
+                    "arguments": "{\"path\": \"/workspace\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 517,
+          "total_tokens": 544,
+          "completion_tokens": 27,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "probe": 3,
+      "expected_tool": "get_weather",
+      "status": 200,
+      "elapsed_ms": 825.9,
+      "tool_calls": 1,
+      "first_tool": "get_weather",
+      "args_valid_json": true,
+      "finish_reason": "tool_calls",
+      "ok": true,
+      "error": null,
+      "response": {
+        "id": "chatcmpl-a76bc0ce419511f1",
+        "object": "chat.completion",
+        "created": 1796346107,
+        "model": "iquest-14b-int4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-af7140e8c631c689",
+                  "type": "function",
+                  "function": {
+                    "name": "get_weather",
+                    "arguments": "{\"city\": \"Seoul\", \"unit\": \"celsius\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 525,
+          "total_tokens": 564,
+          "completion_tokens": 39,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "probe": 4,
+      "expected_tool": "search_code",
+      "status": 200,
+      "elapsed_ms": 791.9,
+      "tool_calls": 1,
+      "first_tool": "search_code",
+      "args_valid_json": true,
+      "finish_reason": "tool_calls",
+      "ok": true,
+      "error": null,
+      "response": {
+        "id": "chatcmpl-9119ef8fcdb9aa73",
+        "object": "chat.completion",
+        "created": 1796346108,
+        "model": "iquest-14b-int4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-93e6323a0693f9c8",
+                  "type": "function",
+                  "function": {
+                    "name": "search_code",
+                    "arguments": "{\"query\": \"TODO\", \"path\": \"/workspace\"}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 520,
+          "total_tokens": 557,
+          "completion_tokens": 37,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    },
+    {
+      "probe": 5,
+      "expected_tool": "run_tests",
+      "status": 200,
+      "elapsed_ms": 897.4,
+      "tool_calls": 1,
+      "first_tool": "run_tests",
+      "args_valid_json": true,
+      "finish_reason": "tool_calls",
+      "ok": true,
+      "error": null,
+      "response": {
+        "id": "chatcmpl-bff302da73c9f03d",
+        "object": "chat.completion",
+        "created": 1796346109,
+        "model": "iquest-14b-int4",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": null,
+              "refusal": null,
+              "annotations": null,
+              "audio": null,
+              "function_call": null,
+              "tool_calls": [
+                {
+                  "id": "chatcmpl-tool-bb767df9b627fb5a",
+                  "type": "function",
+                  "function": {
+                    "name": "run_tests",
+                    "arguments": "{\"suite\": \"unit_tests\", \"timeout_s\": 60}"
+                  }
+                }
+              ],
+              "reasoning": null
+            },
+            "logprobs": null,
+            "finish_reason": "tool_calls",
+            "stop_reason": null,
+            "token_ids": null
+          }
+        ],
+        "service_tier": null,
+        "system_fingerprint": null,
+        "usage": {
+          "prompt_tokens": 514,
+          "total_tokens": 556,
+          "completion_tokens": 42,
+          "prompt_tokens_details": null
+        },
+        "prompt_logprobs": null,
+        "prompt_token_ids": null,
+        "kv_transfer_params": null
+      }
+    }
+  ]
+}

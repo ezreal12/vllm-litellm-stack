@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-03T04:26:09+0900",
+  "direct": {
+    "label": "direct_vllm_coder3b",
+    "base_url": "http://127.0.0.1:18001/v1",
+    "models_status": 200,
+    "model_ids": [
+      "local-coder3b"
+    ],
+    "chat_status": 200,
+    "chat_ms": 300.8,
+    "chat_content_head": "ok",
+    "tools_status": 200,
+    "tools_ms": 580.0,
+    "tools_tool_calls": 0,
+    "tools_names": [],
+    "tools_arguments": [],
+    "tools_content_head": "```json\n{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city\": \"Seoul\"\n  }\n}\n```",
+    "ready": true
+  },
+  "direct_native_tools_ok": false,
+  "ready": true
+}

@@ -1,0 +1,59 @@
+{
+  "probe": "ID8 fp8 kv cache smoke",
+  "base_url": "http://127.0.0.1:18001",
+  "probe_id": "fcf1cb8c-1787-4c57-aceb-05bf9caaab64",
+  "started_at_unix": 1796244354.163,
+  "health_ok": true,
+  "health_wait_s": 66.28,
+  "health_last": "status=200 body=b''",
+  "prompts": [
+    {
+      "status": 200,
+      "latency_s": 2.558,
+      "content": "OK",
+      "content_repr": "'OK'",
+      "valid_utf8": true,
+      "non_empty": true,
+      "usage": {
+        "prompt_tokens": 36,
+        "total_tokens": 38,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "id": "p1",
+      "prompt": "Reply with exactly one word: OK"
+    },
+    {
+      "status": 200,
+      "latency_s": 0.064,
+      "content": "4",
+      "content_repr": "'4'",
+      "valid_utf8": true,
+      "non_empty": true,
+      "usage": {
+        "prompt_tokens": 42,
+        "total_tokens": 44,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "id": "p2",
+      "prompt": "What is 2+2? Answer with only the number."
+    },
+    {
+      "status": 200,
+      "latency_s": 0.072,
+      "content": "Red",
+      "content_repr": "'Red'",
+      "valid_utf8": true,
+      "non_empty": true,
+      "usage": {
+        "prompt_tokens": 38,
+        "total_tokens": 40,
+        "completion_tokens": 2,
+        "prompt_tokens_details": null
+      },
+      "id": "p3",
+      "prompt": "Name one primary color. One word only."
+    }
+  ]
+}

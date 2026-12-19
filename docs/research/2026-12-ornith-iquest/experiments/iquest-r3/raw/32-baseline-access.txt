@@ -1,0 +1,4 @@
+﻿# baseline access check 2026-12-04 10:04:49
+## litellm 14000 /v1/models no key
+error=원격 서버에서 (401) 권한이 없음 오류를 반환했습니다.
+code=401

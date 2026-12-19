@@ -1,0 +1,23 @@
+===TEARDOWN_RESTORE_LONG 2026-12-04  8:29:06.03=== 
+--nvidia before-- 
+15382 MiB, 669 MiB
+--compose down-- 
+ Container iquest-exp-vllm Stopping 
+ Container iquest-exp-vllm Stopped 
+ Container iquest-exp-vllm Removing 
+ Container iquest-exp-vllm Removed 
+ Network iquest-exp_default Removing 
+ Network iquest-exp_default Removed 
+--vllm-- 
+iquest-dl-int4 Exited (0) 13 minutes ago
+iquest-dl-base Exited (0) 24 minutes ago
+local-llm-vllm-phi4mini Exited (0) 27 hours ago
+local-llm-vllm-qwen3-4b Exited (0) 27 hours ago
+local-llm-vllm Exited (0) 4 minutes ago
+local-llm-vllm-coder3b Exited (0) 28 hours ago
+--nvidia after-- 
+285 MiB, 15766 MiB
+--start prod-- 
+local-llm-vllm
+--ps-- 
+local-llm-vllm Up 1 second (health: starting) 0.0.0.0:18000->8000/tcp, [::]:18000->8000/tcp

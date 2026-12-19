@@ -1,0 +1,103 @@
+{
+  "tool": "measure_5stream_v3",
+  "timestamp": "2026-12-03T04:28:02.354870+09:00",
+  "command": "docs/research/2026-12-bottleneck/data/stage2/models/coder3b/run_direct_vllm.py --streams 5 --prompt-tokens 15360 --max-tokens 256 --repeats 1 --no-cold-reset --vllm-container=local-llm-vllm-coder3b --base-url=http://127.0.0.1:18001/v1 --vllm-base-url=http://127.0.0.1:18001 --model=local-coder3b --out=docs/research/2026-12-bottleneck/data/stage2/models/coder3b/coder3b_5x15k.json",
+  "git_sha": "f04d2acd3fa3bf2e989a9663f6c40e72d4266ec4",
+  "script_path": "C:\\Users\\<user>\\Desktop\\work\\<workspace>\\infra\\scripts\\measure_5stream_v3.py",
+  "script_sha256": "c7a5f4421b2a820d72a243e515b54d43df6081db1aad8812c339e4849e67fdbb",
+  "config": {
+    "base_url": "http://127.0.0.1:18001/v1",
+    "vllm_base_url": "http://127.0.0.1:18001",
+    "model": "local-coder3b",
+    "streams": 5,
+    "prompt_tokens_nominal": 15360,
+    "prompt_prefix_tokens_actual": 15281,
+    "max_tokens": 256,
+    "repeats": 1,
+    "cold_reset": false,
+    "timeout_s": 300
+  },
+  "applied_flags": {
+    "changed_engine_flags": [],
+    "prefix_caching": "engine default (enable_prefix_caching not set or changed)",
+    "kv_cache_dtype": "engine default (not changed)",
+    "model": "local-coder3b",
+    "note": "No serving flags were modified; the cache is cleared only by restarting the vLLM container."
+  },
+  "reset": {
+    "performed": false,
+    "service": "vllm",
+    "container": "local-llm-vllm-coder3b",
+    "command": "docker compose restart vllm",
+    "duration_s": null,
+    "exit_code": null,
+    "health": "healthy",
+    "error": null
+  },
+  "prewarm": {
+    "ok": true,
+    "attempt": 1,
+    "skipped": false
+  },
+  "runs": [
+    {
+      "streams": 5,
+      "success": 5,
+      "failed": 0,
+      "prompt_tokens_actual": 15307,
+      "ttft_ms_p50": 19491.63549998775,
+      "ttft_ms_p95": 34350.2124199993,
+      "itl_ms_p50": 20.79859998775646,
+      "itl_ms_p95": 21.505940018687397,
+      "tok_per_s_stream_max": 30.83854967609694,
+      "tok_per_s_stream_min": 6.193221539823983,
+      "tok_per_s_total": 30.93898898566114,
+      "request_queue_time_p95_s": 30.0,
+      "kv_cache_usage_peak": 0.0643564356435643,
+      "run_index": 0,
+      "repeats": 1,
+      "cold": true,
+      "prompt_prefix_tokens_actual": 15281,
+      "ttft_values_ms": [
+        19491.63549998775,
+        27755.52369997604,
+        2988.7247000006028,
+        11237.419900018722,
+        35998.88460000511
+      ],
+      "prefix_cache_hits_delta": 0.0,
+      "prefix_cache_queries_delta": 0.0,
+      "prefix_cache_hit_ratio": null
+    }
+  ],
+  "aggregate": {
+    "repeats": 1,
+    "streams_total": 5,
+    "success_total": 5,
+    "failed_total": 0,
+    "success_rate": 1.0,
+    "ttft_ms_p95_min": 34350.2124199993,
+    "ttft_ms_p95_max": 34350.2124199993,
+    "itl_ms_p95_min": 21.505940018687397,
+    "itl_ms_p95_max": 21.505940018687397,
+    "request_queue_time_p95_s_max": 30.0,
+    "kv_cache_usage_peak_max": 0.0643564356435643,
+    "tok_per_s_total_min": 30.93898898566114,
+    "tok_per_s_total_max": 30.93898898566114,
+    "cold_ttft_ms_p95": 34350.2124199993,
+    "warm_ttft_ms_p95": null,
+    "ttft_improvement_pct": null,
+    "warm_prefix_cache_hits_delta": null,
+    "warm_prefix_cache_queries_delta": null,
+    "warm_prefix_cache_hit_ratio": null,
+    "thresholds": {
+      "target_size": 16384,
+      "improvement_pct_required": 7.0,
+      "warm_ttft_p95_abs_ms": 20000.0,
+      "is_threshold_size": false
+    },
+    "pass_7pct": false,
+    "pass_hits": false,
+    "pass_16k_absolute": false
+  }
+}

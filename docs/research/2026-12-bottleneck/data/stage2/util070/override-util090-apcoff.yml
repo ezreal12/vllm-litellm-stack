@@ -1,0 +1,36 @@
+# Temporary compose override for the util-0.90 baseline of Stage 2 ID6.
+#
+# Same workload harness as override-util070.yml (5x15360), but:
+#   * gpu-memory-utilization = 0.90 (the production baseline)
+#   * --no-enable-prefix-caching kept OFF for the baseline too, so the two arms
+#     differ only in GPU_MEM_UTIL. APC-off prevents the harness's artificial
+#     shared-prefix dedup and thus emulates 5 disjoint 15k prompts (the
+#     realistic 5x15k worst case). The production default (APC on) is restored
+#     at the very end with the base compose file.
+#
+# Applied on top of infra/docker-compose.yml so the project dir stays infra/
+# (infra/.env interpolation and the vllm-models named volume are inherited).
+services:
+  vllm:
+    command:
+      - "--model"
+      - "Qwen/Qwen2.5-7B-Instruct-AWQ"
+      - "--served-model-name"
+      - "${MODEL_NAME}"
+      - "--max-model-len"
+      - "32768"
+      - "--max-num-seqs"
+      - "5"
+      - "--max-num-batched-tokens"
+      - "2048"
+      - "--gpu-memory-utilization"
+      - "0.90"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+      - "--api-key"
+      - "${VLLM_API_KEY}"
+      - "--structured-outputs-config"
+      - '{"backend":"xgrammar"}'
+      - "--no-enable-prefix-caching"

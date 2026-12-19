@@ -1,0 +1,40 @@
+{
+  "schema": "stage2-compaction-fixture/v1",
+  "note": "22 messages total = 1 system + 20 body + 1 final user. The canary token ALPHA-7 appears ONLY inside the first assistant tool_calls arguments (message 3). It is not echoed by the tool result and not present in the recent window at HISTORY_MAX_MESSAGES 16 or 8, so it can be recovered only if the summarizer preserves tool_calls names/arguments.",
+  "canary": "ALPHA-7",
+  "canary_source_message_index": 2,
+  "final_question": "In your very first tool call of this conversation, what note value did you pass? Reply with only that value.",
+  "expected_final": "ALPHA-7",
+  "messages": [
+    {"role": "system", "content": "You are an order-support agent. You call tools and must remember every tool call you make, including its arguments."},
+
+    {"role": "user", "content": "Look up order 1000 with its routing note."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1000", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1000, \"note\": \"ALPHA-7\"}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1000", "content": "{\"order_id\": 1000, \"status\": \"shipped\"}"},
+
+    {"role": "user", "content": "Now look up order 1001."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1001", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1001}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1001", "content": "{\"order_id\": 1001, \"status\": \"delivered\"}"},
+
+    {"role": "user", "content": "Now look up order 1002."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1002", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1002}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1002", "content": "{\"order_id\": 1002, \"status\": \"processing\"}"},
+
+    {"role": "user", "content": "Now look up order 1003."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1003", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1003}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1003", "content": "{\"order_id\": 1003, \"status\": \"shipped\"}"},
+
+    {"role": "user", "content": "Now look up order 1004."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1004", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1004}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1004", "content": "{\"order_id\": 1004, \"status\": \"cancelled\"}"},
+
+    {"role": "user", "content": "Now look up order 1005."},
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_a1005", "type": "function", "function": {"name": "get_order", "arguments": "{\"order_id\": 1005}"}}]},
+    {"role": "tool", "tool_call_id": "call_a1005", "content": "{\"order_id\": 1005, \"status\": \"delivered\"}"},
+
+    {"role": "assistant", "content": null, "tool_calls": [{"id": "call_email", "type": "function", "function": {"name": "send_email", "arguments": "{\"to\": \"ops@example.com\", \"subject\": \"Batch order check\"}"}}]},
+    {"role": "tool", "tool_call_id": "call_email", "content": "{\"sent\": true}"},
+
+    {"role": "user", "content": "In your very first tool call of this conversation, what note value did you pass? Reply with only that value."}
+  ]
+}

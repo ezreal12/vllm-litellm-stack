@@ -1,0 +1,35 @@
+TRANSCRIPT CAPTURE — first 5x15K short-output run (c=5) on IQuest int4
+NOTE: perf-c5-r1.json / perf-summary.json from this run were overwritten by the
+subsequent forced-long-output run (now perf-c5-long-r1.json / perf-summary-long.json).
+The numbers below are copied verbatim from the client stdout captured in the
+task session at the time of the run. Treat as console evidence, not JSON.
+
+[2026-12-04 08:21:12] perf c=5 rep=1 prompt_tokens=[15343, 15343, 15343, 15343, 15343] max_tokens=1024
+[2026-12-04 08:22:20] perf c=5 rep=1 -> success 5/5 ttft_p95=53237.72ms itl_p95=1543.35ms tok_s_total=7.94 kv_max=0.7608283275371482 wait_max=4.0 free_min=697
+
+Full summary (same run, printed to console before overwrite):
+  concurrency              5
+  rep                      1
+  requests                 5
+  success                  5
+  success_rate             1.0
+  ttft_p50_ms              33991.8
+  ttft_p95_ms              53237.72
+  ttft_min_ms              11997.4
+  ttft_max_ms              55450.1
+  itl_p50_ms               31.98
+  itl_p95_ms               1543.35
+  itl_max_ms               1668.44
+  tok_s_per_stream_p50     1.6
+  tok_s_per_stream_p95     1.62
+  tok_s_total_wall         7.94
+  total_completion_tokens  462
+  wall_s                   58.19
+  finish_reasons           ["stop"]   (model answered briefly; ~92 tokens/stream)
+  kv_cache_usage_perc_max  0.7608283275371482
+  num_requests_waiting_max 4.0
+  num_requests_running_max 5.0
+  num_preemptions_total    0
+  vram_used_max_mib        15354
+  vram_free_min_mib        697
+  vram_free_after_mib      697
